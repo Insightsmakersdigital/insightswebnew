@@ -59,7 +59,7 @@ export default function SiteChrome() {
           el,
           () => {
             revealedEls.add(el);
-            animate(el, { opacity: [0, 1], y: [56, 0] }, { duration: revealDuration, easing: easeReveal });
+            animate(el, { opacity: [0, 1], transform: ["translateY(56px)", "translateY(0px)"] }, { duration: revealDuration, easing: easeReveal });
           },
           inViewOptions
         );
@@ -74,7 +74,7 @@ export default function SiteChrome() {
           line,
           () => {
             revealedEls.add(line);
-            animate(span, { y: ["110%", "0%"] }, { duration: revealDuration, easing: easeReveal, delay });
+            animate(span, { transform: ["translateY(110%)", "translateY(0%)"] }, { duration: revealDuration, easing: easeReveal, delay });
           },
           inViewOptions
         );
@@ -87,7 +87,7 @@ export default function SiteChrome() {
           group,
           () => {
             revealedEls.add(group);
-            animate(words, { y: ["110%", "0%"] }, { duration: revealDuration, easing: easeReveal, delay: stagger(0.055) });
+            animate(words, { transform: ["translateY(110%)", "translateY(0%)"] }, { duration: revealDuration, easing: easeReveal, delay: stagger(0.055) });
           },
           { amount: 0.3 }
         );
@@ -97,15 +97,15 @@ export default function SiteChrome() {
     const revealFallbackId = window.setTimeout(
       () => {
         document.querySelectorAll<HTMLElement>(".reveal").forEach((el) => {
-          if (!revealedEls.has(el)) animate(el, { opacity: 1, y: 0 }, { duration: 0 });
+          if (!revealedEls.has(el)) animate(el, { opacity: 1, transform: "none" }, { duration: 0 });
         });
         document.querySelectorAll<HTMLElement>(".reveal-line").forEach((line) => {
           const span = line.querySelector<HTMLElement>("span");
-          if (span && !revealedEls.has(line)) animate(span, { y: "0%" }, { duration: 0 });
+          if (span && !revealedEls.has(line)) animate(span, { transform: "none" }, { duration: 0 });
         });
         document.querySelectorAll<HTMLElement>(".reveal-words").forEach((group) => {
           const words = group.querySelectorAll<HTMLElement>(".word-mask > span");
-          if (words.length && !revealedEls.has(group)) animate(words, { y: "0%" }, { duration: 0 });
+          if (words.length && !revealedEls.has(group)) animate(words, { transform: "none" }, { duration: 0 });
         });
       },
       reduceMotion ? 0 : 2500

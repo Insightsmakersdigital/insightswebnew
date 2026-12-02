@@ -620,7 +620,17 @@ class InfiniteGridMenu {
     this.#updateProjectionMatrix(gl);
   }
 
+  // Loop is only alive while the canvas is on screen (and the component is
+  // mounted) -- before this it ran forever, even after leaving the page.
+  setActive(active) {
+    if (active === this.active) return;
+    this.active = active;
+    if (active) this.rafId = requestAnimationFrame(t => this.run(t));
+    else cancelAnimationFrame(this.rafId);
+  }
+
   run(time = 0) {
+    if (!this.active) return;
     this.#deltaTime = Math.min(32, time - this.#time);
     this.#time = time;
     this.#deltaFrames = this.#deltaTime / this.TARGET_FRAME_DURATION;
@@ -629,7 +639,7 @@ class InfiniteGridMenu {
     this.#animate(this.#deltaTime);
     this.#render();
 
-    requestAnimationFrame(t => this.run(t));
+    this.rafId = requestAnimationFrame(t => this.run(t));
   }
 
   #init(onInit) {
@@ -976,10 +986,13 @@ export default function InfiniteMenu({ items = [], scale = 1.0 }) {
         items.length ? items : defaultItems,
         handleActiveItem,
         setIsMoving,
-        sk => sk.run(),
+        () => {},
         scale
       );
     }
+
+    const io = new IntersectionObserver(([entry]) => sketch?.setActive(entry.isIntersecting));
+    if (canvas) io.observe(canvas);
 
     const handleResize = () => {
       if (sketch) {
@@ -992,6 +1005,8 @@ export default function InfiniteMenu({ items = [], scale = 1.0 }) {
 
     return () => {
       window.removeEventListener('resize', handleResize);
+      io.disconnect();
+      sketch?.setActive(false);
     };
   }, [items, scale]);
 

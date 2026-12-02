@@ -148,11 +148,17 @@ export default function ServiceHoverList({ rows }: { rows: Row[] }) {
         currentX += (targetX - currentX) * CONFIG.lerp;
         currentY += (targetY - currentY) * CONFIG.lerp;
         gsap.set(imageLayer, { x: currentX, y: currentY });
+        // Idle once the image has caught up with the cursor -- restarted
+        // by the next mousemove -- instead of ticking every frame forever.
+        if (Math.abs(targetX - currentX) < 0.05 && Math.abs(targetY - currentY) < 0.05) {
+          rafId = 0;
+          return;
+        }
         rafId = requestAnimationFrame(tick);
       };
-      rafId = requestAnimationFrame(tick);
 
       const onMouseMove = (e: MouseEvent) => {
+        if (!rafId) rafId = requestAnimationFrame(tick);
         const bounds = stage.getBoundingClientRect();
         const x = (e.clientX - bounds.left) / bounds.width - 0.5;
         const y = (e.clientY - bounds.top) / bounds.height - 0.5;
