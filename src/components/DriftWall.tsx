@@ -221,8 +221,21 @@ const DriftWall = ({
       rafRef.current = requestAnimationFrame(animate);
     };
 
-    rafRef.current = requestAnimationFrame(animate);
+    // Only animate while the wall is on screen.
+    const el = containerRef.current;
+    const io = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        if (rafRef.current === null) rafRef.current = requestAnimationFrame(animate);
+      } else if (rafRef.current !== null) {
+        cancelAnimationFrame(rafRef.current);
+        rafRef.current = null;
+        lastTsRef.current = null;
+      }
+    });
+    if (el) io.observe(el);
+    else rafRef.current = requestAnimationFrame(animate);
     return () => {
+      io.disconnect();
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
       rafRef.current = null;
       lastTsRef.current = null;
