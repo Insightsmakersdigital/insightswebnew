@@ -1711,3 +1711,155 @@ export const PROCESS = [
   { step: "We Build", body: "Executing identity, web platforms, and campaigns with precision." },
   { step: "We Measure", body: "Tracking metrics transparently and optimizing continuously." },
 ];
+
+// Home-page client voices. `name` is optional -- without it the row and
+// attribution fall back to the company. `key` must be an exact substring of `quote` -- it's the
+// phrase set in full ink while the rest of the quote stays dimmed.
+// `logo` reuses the client's existing Instagram / web-app icon.
+export interface Testimonial {
+  id: string;
+  name?: string;
+  role?: string;
+  company: string;
+  place: string;
+  service: string;
+  logo: string;
+  quote: string;
+  key: string;
+}
+
+export const TESTIMONIALS: Testimonial[] = [
+  {
+    id: "rafeek",
+    name: "Rafeek",
+    company: "Beyond Borders",
+    place: "Kerala",
+    service: "Performance marketing",
+    logo: "/images/instagram/beyond-borders/logo.png",
+    quote:
+      "Within a few weeks our counsellors were on calls from morning to night. The enquiries didn't stop coming, and they were parents and students who already trusted us before the first call.",
+    key: "The enquiries didn't stop coming",
+  },
+  {
+    id: "nadirsha",
+    name: "Nadirsha",
+    company: "Beyond Borders",
+    place: "Kerala",
+    service: "Web & app",
+    logo: "/images/work-webapp/beyond-borders-web-app/icon.webp",
+    quote:
+      "We were getting so many leads that spreadsheets stopped working. They built us an app to track every student, loan and payment, so not one enquiry slips through anymore.",
+    key: "so many leads that spreadsheets stopped working",
+  },
+  {
+    id: "kalam",
+    name: "Kalam",
+    company: "IKON Engineering",
+    place: "Sharjah",
+    service: "Website",
+    logo: "/images/work-webapp/ikon-engineering/icon.webp",
+    quote:
+      "We're a machine shop. We know our work, not how to describe it. They turned our capabilities and industries into a website we now send clients instead of a brochure.",
+    key: "a website we now send clients instead of a brochure",
+  },
+  {
+    id: "hasif",
+    name: "Hasif",
+    company: "Dezwell",
+    place: "Dubai",
+    service: "Brand & website",
+    logo: "/images/work-webapp/dezwell-website/icon.webp",
+    quote:
+      "Refurbished is a hard word to sell. They built the brand and the site around our quality checks, so buyers trust the laptop before they ever hold it.",
+    key: "buyers trust the laptop before they ever hold it",
+  },
+  {
+    id: "arena-thrissur",
+    name: "Somaraj",
+    company: "Arena Animation Thrissur",
+    place: "Thrissur",
+    service: "Performance marketing",
+    logo: "/images/instagram/arena-animation-thrissur/logo.png",
+    quote:
+      "We had leads before, just not the right ones. Campaigns timed to admission season changed who was enquiring. The students calling now actually want to join.",
+    key: "The students calling now actually want to join.",
+  },
+  {
+    id: "arena-tvm",
+    name: "Samshaad",
+    company: "Arena Animation Thiruvananthapuram",
+    place: "Thiruvananthapuram",
+    service: "Performance marketing",
+    logo: "/images/instagram/arena-animation-thiruvananthapuram/logo.png",
+    quote:
+      "They didn't copy-paste another centre's plan onto us. Demo class promos and reels of our students' work brought people walking in through our door.",
+    key: "brought people walking in through our door",
+  },
+  {
+    id: "arena-koramangala",
+    name: "Manoj",
+    company: "Arena Animation Koramangala",
+    place: "Bengaluru",
+    service: "Social media",
+    logo: "/images/instagram/arena-animation-koramangala/logo.png",
+    quote:
+      "Bengaluru is a different crowd from Kerala, and our page finally speaks to it. Student work up front, posts every week, and admission questions landing in our DMs.",
+    key: "our page finally speaks to it",
+  },
+  {
+    id: "zica-calicut",
+    name: "Muhsin",
+    company: "Zica Calicut",
+    place: "Calicut",
+    service: "Performance marketing",
+    logo: "/images/instagram/zica-calicut-smm/logo.png",
+    quote:
+      "We were a Zee Studios academy and almost nobody in Calicut knew it. They put that name up front, and parents started taking us seriously from the first ad.",
+    key: "parents started taking us seriously from the first ad",
+  },
+  {
+    id: "sujith",
+    name: "Sujith",
+    company: "Arena Animation Kannur",
+    place: "Kannur",
+    service: "Social media",
+    logo: "/images/instagram/arena-animation-kannur/logo.png",
+    quote:
+      "I never have to chase them. Posts go out, reels arrive on time, and our page finally shows the work our students are doing in class.",
+    key: "I never have to chase them.",
+  },
+  {
+    id: "arvind",
+    name: "CA Arvind",
+    role: "Owner",
+    company: "Clear2Start",
+    place: "Kerala",
+    service: "Social media",
+    logo: "/images/instagram/clear-2-start/logo.png",
+    quote:
+      "In finance, people trust whoever explains things clearly. Their reels make tax and compliance simple, and now founders and NRIs reach out already knowing what we do.",
+    key: "founders and NRIs reach out already knowing what we do",
+  },
+  {
+    id: "govind",
+    name: "Govind",
+    company: "Golden Hill",
+    place: "Thiruvananthapuram",
+    service: "Packaging design",
+    logo: "/images/testimonials/golden-hill-logo.webp",
+    quote:
+      "We started as a small dairy in a small town, and now we're on shelves across Thiruvananthapuram. They designed our ghee, butter and curd packs to look ready for the rest of Kerala, and they're helping us get there.",
+    key: "look ready for the rest of Kerala",
+  },
+  {
+    id: "anas",
+    name: "Anas Kollaran",
+    company: "La Via Deux",
+    place: "India",
+    service: "Social media & ads",
+    logo: "/images/instagram/la-via-deux-smm/logo.png",
+    quote:
+      "Matching outfits for couples is a product you usually have to explain. Their reels show it in a second, and our ads reach couples planning a wedding, an anniversary or a trip.",
+    key: "Their reels show it in a second",
+  },
+];
