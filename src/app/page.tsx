@@ -88,10 +88,6 @@ const teamStats = [
 ];
 
 // Distinct cities across the client voices, for the section's header count.
-// "Kerala" / "India" are regions, not cities -- left out of the count.
-const NOT_CITIES = new Set(["Kerala", "India"]);
-const voiceCities = new Set(TESTIMONIALS.map((t) => t.place).filter((p) => !NOT_CITIES.has(p))).size;
-
 const faqItems = [
   {
     question: "What's your process?",
@@ -254,16 +250,6 @@ export default function HomePage() {
                     <span className="tone-dark">In their words.</span> <span className="tone-dim">Not ours.</span>
                   </h2>
                 </div>
-                <dl className="voices-stats reveal">
-                  <div>
-                    <dt>Clients quoted</dt>
-                    <dd>{String(TESTIMONIALS.length).padStart(2, "0")}</dd>
-                  </div>
-                  <div>
-                    <dt>Cities, India &amp; the UAE</dt>
-                    <dd>{String(voiceCities).padStart(2, "0")}</dd>
-                  </div>
-                </dl>
               </header>
 
               <ClientVoices items={TESTIMONIALS} />

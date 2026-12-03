@@ -1737,8 +1737,8 @@ export const TESTIMONIALS: Testimonial[] = [
     service: "Performance marketing",
     logo: "/images/instagram/beyond-borders/logo.png",
     quote:
-      "Within a few weeks our counsellors were on calls from morning to night. The enquiries didn't stop coming, and they were parents and students who already trusted us before the first call.",
-    key: "The enquiries didn't stop coming",
+      "The enquiries started coming in faster than our counsellors could call them back. We reworked our whole counselling schedule to keep up, and most families now reach us already trusting what we do.",
+    key: "faster than our counsellors could call them back",
   },
   {
     id: "nadirsha",
@@ -1748,8 +1748,8 @@ export const TESTIMONIALS: Testimonial[] = [
     service: "Web & app",
     logo: "/images/work-webapp/beyond-borders-web-app/icon.webp",
     quote:
-      "We were getting so many leads that spreadsheets stopped working. They built us an app to track every student, loan and payment, so not one enquiry slips through anymore.",
-    key: "so many leads that spreadsheets stopped working",
+      "With that many leads coming in, my real fear was losing one. The app they built tracks every student, loan and payment in one place, and my team actually likes using it. That never happens with software.",
+    key: "my team actually likes using it",
   },
   {
     id: "kalam",
@@ -1759,8 +1759,8 @@ export const TESTIMONIALS: Testimonial[] = [
     service: "Website",
     logo: "/images/work-webapp/ikon-engineering/icon.webp",
     quote:
-      "We're a machine shop. We know our work, not how to describe it. They turned our capabilities and industries into a website we now send clients instead of a brochure.",
-    key: "a website we now send clients instead of a brochure",
+      "In our trade, clients check the website before they call. I send ours without explaining anything first. That's the review.",
+    key: "I send ours without explaining anything first.",
   },
   {
     id: "hasif",
@@ -1770,8 +1770,8 @@ export const TESTIMONIALS: Testimonial[] = [
     service: "Brand & website",
     logo: "/images/work-webapp/dezwell-website/icon.webp",
     quote:
-      "Refurbished is a hard word to sell. They built the brand and the site around our quality checks, so buyers trust the laptop before they ever hold it.",
-    key: "buyers trust the laptop before they ever hold it",
+      "Selling refurbished laptops in Dubai is a trust problem, not a price problem. They got that in the first meeting, and every page answers the question a buyer is too polite to ask.",
+    key: "every page answers the question a buyer is too polite to ask",
   },
   {
     id: "arena-thrissur",
@@ -1781,8 +1781,8 @@ export const TESTIMONIALS: Testimonial[] = [
     service: "Performance marketing",
     logo: "/images/instagram/arena-animation-thrissur/logo.png",
     quote:
-      "We had leads before, just not the right ones. Campaigns timed to admission season changed who was enquiring. The students calling now actually want to join.",
-    key: "The students calling now actually want to join.",
+      "If you run an institute, don't judge an agency by how many enquiries they bring. Judge them by how many of those students show up for the demo class. That's where this team is good.",
+    key: "how many of those students show up for the demo class",
   },
   {
     id: "arena-tvm",
@@ -1792,8 +1792,8 @@ export const TESTIMONIALS: Testimonial[] = [
     service: "Performance marketing",
     logo: "/images/instagram/arena-animation-thiruvananthapuram/logo.png",
     quote:
-      "They didn't copy-paste another centre's plan onto us. Demo class promos and reels of our students' work brought people walking in through our door.",
-    key: "brought people walking in through our door",
+      "The first meeting was all questions. Who decides, the student or the parent? When do families start looking? Every campaign since has been built on those answers, for Thiruvananthapuram and nowhere else.",
+    key: "Who decides, the student or the parent?",
   },
   {
     id: "arena-koramangala",
@@ -1803,8 +1803,8 @@ export const TESTIMONIALS: Testimonial[] = [
     service: "Social media",
     logo: "/images/instagram/arena-animation-koramangala/logo.png",
     quote:
-      "Bengaluru is a different crowd from Kerala, and our page finally speaks to it. Student work up front, posts every week, and admission questions landing in our DMs.",
-    key: "our page finally speaks to it",
+      "Students in Bengaluru scroll straight past anything that looks like an ad. Somehow our reels get saved and shared, and walk-ins quote a post back to us at the front desk.",
+    key: "walk-ins quote a post back to us at the front desk",
   },
   {
     id: "zica-calicut",
@@ -1814,8 +1814,8 @@ export const TESTIMONIALS: Testimonial[] = [
     service: "Performance marketing",
     logo: "/images/instagram/zica-calicut-smm/logo.png",
     quote:
-      "We were a Zee Studios academy and almost nobody in Calicut knew it. They put that name up front, and parents started taking us seriously from the first ad.",
-    key: "parents started taking us seriously from the first ad",
+      "Their best idea fit in one line: tell people we're a Zee Studios academy. Everything after that got easier.",
+    key: "tell people we're a Zee Studios academy",
   },
   {
     id: "sujith",
@@ -1825,8 +1825,8 @@ export const TESTIMONIALS: Testimonial[] = [
     service: "Social media",
     logo: "/images/instagram/arena-animation-kannur/logo.png",
     quote:
-      "I never have to chase them. Posts go out, reels arrive on time, and our page finally shows the work our students are doing in class.",
-    key: "I never have to chase them.",
+      "I've worked with agencies that needed a reminder every week. This team messages me before I even notice something's due. Posts, reels, all of it, on time.",
+    key: "messages me before I even notice something's due",
   },
   {
     id: "arvind",
@@ -1837,8 +1837,8 @@ export const TESTIMONIALS: Testimonial[] = [
     service: "Social media",
     logo: "/images/instagram/clear-2-start/logo.png",
     quote:
-      "In finance, people trust whoever explains things clearly. Their reels make tax and compliance simple, and now founders and NRIs reach out already knowing what we do.",
-    key: "founders and NRIs reach out already knowing what we do",
+      "As a chartered accountant, I'm careful about how my firm is presented. They check every figure and every claim with me before anything goes out, and the content still sounds human. That balance is hard to find.",
+    key: "the content still sounds human",
   },
   {
     id: "govind",
@@ -1848,8 +1848,8 @@ export const TESTIMONIALS: Testimonial[] = [
     service: "Packaging design",
     logo: "/images/testimonials/golden-hill-logo.webp",
     quote:
-      "We started as a small dairy in a small town, and now we're on shelves across Thiruvananthapuram. They designed our ghee, butter and curd packs to look ready for the rest of Kerala, and they're helping us get there.",
-    key: "look ready for the rest of Kerala",
+      "Our ghee jar sits on the shelf next to brands that spend crores on advertising, and it holds its own. Thiruvananthapuram was step one. They're helping us plan the rest of Kerala, shelf by shelf.",
+    key: "it holds its own",
   },
   {
     id: "anas",
@@ -1859,7 +1859,7 @@ export const TESTIMONIALS: Testimonial[] = [
     service: "Social media & ads",
     logo: "/images/instagram/la-via-deux-smm/logo.png",
     quote:
-      "Matching outfits for couples is a product you usually have to explain. Their reels show it in a second, and our ads reach couples planning a wedding, an anniversary or a trip.",
-    key: "Their reels show it in a second",
+      "Couples tag each other in our comments all the time, which is the best review a matching-outfit brand can get. The reels feel like us, and the ads find people right before a wedding, an anniversary or a trip.",
+    key: "Couples tag each other in our comments",
   },
 ];

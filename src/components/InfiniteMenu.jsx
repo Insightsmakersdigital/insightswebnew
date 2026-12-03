@@ -778,9 +778,24 @@ class InfiniteGridMenu {
     let positions = this.instancePositions.map(p => vec3.transformQuat(vec3.create(), p, this.control.orientation));
     const scale = 0.25;
     const SCALE_INTENSITY = 0.6;
+
+    // Mobile only: once a drag is released and the sphere settles, the
+    // photo snapped to the centre grows a little so the selected person
+    // reads clearly on a small screen. `focus` eases 0 -> 1 while resting
+    // and back to 0 the moment a new drag starts.
+    const FOCUS_ZOOM = 0.3; // centred photo ends up 1.3x
+    const isSmallScreen = this.gl.canvas.clientWidth < 810;
+    const focusTarget = isSmallScreen && !this.movementActive ? 1 : 0;
+    const ease = 1 - Math.pow(1 - 0.14, deltaTime / this.TARGET_FRAME_DURATION);
+    this.focus = (this.focus ?? 0) + (focusTarget - (this.focus ?? 0)) * ease;
+
     positions.forEach((p, ndx) => {
       const s = (Math.abs(p[2]) / this.SPHERE_RADIUS) * SCALE_INTENSITY + (1 - SCALE_INTENSITY);
-      const finalScale = s * scale;
+      // how squarely this disc faces the camera: 1 only for the centred one
+      // (neighbours sit ~30deg away, cos ~0.85, so they stay at 0)
+      const facing = Math.min(1, Math.max(0, (p[2] / this.SPHERE_RADIUS - 0.92) / 0.08));
+      const zoom = 1 + FOCUS_ZOOM * this.focus * facing * facing;
+      const finalScale = s * scale * zoom;
       const matrix = mat4.create();
       mat4.multiply(matrix, matrix, mat4.fromTranslation(mat4.create(), vec3.negate(vec3.create(), p)));
       mat4.multiply(matrix, matrix, mat4.targetTo(mat4.create(), [0, 0, 0], p, [0, 1, 0]));
