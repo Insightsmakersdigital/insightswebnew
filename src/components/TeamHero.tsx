@@ -41,7 +41,12 @@ export default function TeamHero() {
 
       const cards = Array.from(hero.querySelectorAll<HTMLElement>(`.${styles.teamHeroCard}`));
 
-      gsap.set(`#teamHeroTitle [data-word] > span`, { y: "105%" });
+      // The CSS already parks these words at translateY(105%) (so they're
+      // hidden before JS runs). GSAP parses that existing transform into a
+      // pixel `y`, so tweening only the percentage left the words stuck
+      // ~1 line down, clipped out of view. Zero the pixel part and drive
+      // yPercent alone.
+      gsap.set(`#teamHeroTitle [data-word] > span`, { y: 0, yPercent: 105 });
       gsap.set(`#teamHeroGhost [data-letter]`, { y: 60, opacity: 0 });
       gsap.set(`#teamHeroSub`, { opacity: 0, y: 20 });
       cards.forEach((card) => {
@@ -52,7 +57,7 @@ export default function TeamHero() {
 
       const intro = gsap.timeline({ defaults: { ease: "power3.out" } });
       intro
-        .to(`#teamHeroTitle [data-word] > span`, { y: "0%", duration: 0.9, stagger: 0.08 }, 0.1)
+        .to(`#teamHeroTitle [data-word] > span`, { yPercent: 0, duration: 0.9, stagger: 0.08 }, 0.1)
         .to(`#teamHeroGhost [data-letter]`, { y: 0, opacity: 1, duration: 0.9, stagger: 0.04, ease: "back.out(1.6)" }, 0.35)
         .to(
           cards,

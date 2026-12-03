@@ -118,6 +118,24 @@
 .teamHeroSubText { margin-top: var(--space-5); font-size: 0.8rem; color: var(--muted-1, #666); letter-spacing: 0.04em; }
 
 @media (max-width: 809.98px) {
+  /* Phones: the desktop composition (100vh, everything centred, cards
+     floating absolutely at 50%) left a near-empty screen with the title
+     stranded mid-way and "whole access" wider than the viewport. Here
+     the hero sizes to its content and stacks in reading order: title,
+     ghost line, a card strip of its own, then the pill. */
+  .teamHero {
+    min-height: 0;
+    justify-content: flex-start;
+    padding: calc(var(--nav-height) + var(--space-12)) var(--space-5) var(--space-12);
+  }
+  /* 12 characters at ~0.55em each ~= 6.6em, so 13.5vw keeps it on one
+     line inside the viewport */
+  .teamHeroGhost { font-size: 13.5vw; }
+  .teamHeroCards {
+    position: relative; top: auto; left: auto; right: auto;
+    width: 100%;
+    margin-top: var(--space-6);
+  }
   .teamHeroCards { height: 220px; }
   .card1 { width: 70px;  height: 96px;  left: 0%;  top: 20px; }
   .card2 { width: 80px;  height: 112px; left: 10%; top: 35px; }
@@ -127,11 +145,11 @@
   .card6 { width: 84px;  height: 112px; left: 62%; top: 40px; }
   .card7 { width: 88px;  height: 120px; left: 74%; top: 20px; }
   .card8 { width: 70px;  height: 96px;  left: 87%; top: 35px; }
-  .teamHeroSub { margin-top: 120px; }
+  .teamHeroSub { margin-top: var(--space-6); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .teamHeroTitle .word > span { transform: none; }
+  .teamHeroTitle [data-word] > span { transform: none; }
   .teamHeroGhost, .teamHeroSub, .teamHeroCard { opacity: 1 !important; transform: none !important; }
 }
 

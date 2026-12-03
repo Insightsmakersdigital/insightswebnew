@@ -18,7 +18,7 @@ interface Props {
 // so re-listing the service(s) here was just repeating that context.
 //
 // image/fallbackImage exist because there's no way to know at render time
-// whether a dedicated public/images/work/{category}/{slug}.jpg has
+// whether a dedicated public/images/work/{category}/{slug}.webp has
 // actually been uploaded yet -- this file is shared by both the server
 // page and this client component, so a Node fs.existsSync check isn't an
 // option (fs doesn't exist in the browser bundle). onError is the

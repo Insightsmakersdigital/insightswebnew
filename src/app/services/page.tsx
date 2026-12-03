@@ -12,12 +12,12 @@ export const metadata: Metadata = {
 };
 
 // Real photography, one file per service slug, dropped in at
-// public/images/services/{slug}.jpg (3:4 portrait, matches the hover
+// public/images/services/{slug}.webp (3:4 portrait, matches the hover
 // preview's aspect-ratio in services.module.css).
 const rows = SERVICES.map((service, i) => ({
   service,
   number: String(i + 1).padStart(2, "0"),
-  image: `/images/services/${service.slug}.jpg`,
+  image: `/images/services/${service.slug}.webp`,
 }));
 
 export default function ServicesPage() {

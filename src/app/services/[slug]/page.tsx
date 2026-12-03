@@ -93,7 +93,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             <div className="case-right reveal">
               <div className="case-visual">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img className="case-visual-img" src={`/images/services-proof/${service.slug}.jpg`} alt={service.title} />
+                <img className="case-visual-img" src={`/images/services-proof/${service.slug}.webp`} alt={service.title} />
               </div>
               <ul className="case-results">
                 {service.proof.stats.map((stat) => (

@@ -24,7 +24,7 @@ export default function NotFound() {
         </Link>
       </div>
       <RestoreUrl />
-      <CrowdCanvas src="/images/peeps/all-peeps.png" rows={15} cols={7} className={styles.canvas} />
+      <CrowdCanvas src="/images/peeps/all-peeps.webp" rows={15} cols={7} className={styles.canvas} />
     </main>
   );
 }
