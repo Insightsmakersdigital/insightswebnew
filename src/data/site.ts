@@ -9,8 +9,8 @@ export const SITE_DESCRIPTION =
   "Insights Marketers is a Kerala-based digital marketing, branding, and web development studio. You work with us, not an account manager.";
 
 export const FOUNDERS = [
-  { name: "Nived A. Sumithran", role: "Chief Executive Officer", photo: "/images/team/nived.png" },
-  { name: "Nuhman Daris", role: "Chief Marketing Officer", photo: "/images/team/nuhman.png" },
+  { name: "Nived A. Sumithran", role: "Chief Executive Officer", photo: "/images/team/nived.webp" },
+  { name: "Nuhman Daris", role: "Chief Marketing Officer", photo: "/images/team/nuhman.webp" },
 ];
 
 export const CONTACT = {
