@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -7,7 +9,32 @@ import RevealHeading from "../../../components/RevealHeading";
 import WorkGrid from "../../../components/WorkGrid";
 import WebAppShowcase from "../../../components/WebAppShowcase";
 import DriftWall from "../../../components/DriftWall";
-import { WORK_ITEMS, WORK_CATEGORIES, seededImage } from "../../../data/site";
+import { WORK_ITEMS, WORK_CATEGORIES, INSTAGRAM_POST_COUNT, seededImage, type WorkItem } from "../../../data/site";
+
+// Carousel posts are extra files next to the grid image: Post-3.webp,
+// Post-3-2.webp, Post-3-3.webp... Read the folders once at build time so
+// the Instagram popup knows every post's slide count up front, instead of
+// probing for each file over the network when a post is opened.
+function carouselCounts(items: WorkItem[]) {
+  const out: Record<string, Record<number, number>> = {};
+  for (const item of items) {
+    if (item.category !== "smm") continue;
+    let files: Set<string>;
+    try {
+      files = new Set(fs.readdirSync(path.join(process.cwd(), "public", "images", "instagram", item.slug)));
+    } catch {
+      continue;
+    }
+    const counts: Record<number, number> = {};
+    for (let n = 1; n <= INSTAGRAM_POST_COUNT; n++) {
+      let k = 1;
+      while (files.has(`Post-${n}-${k + 1}.webp`)) k++;
+      if (k > 1) counts[n] = k;
+    }
+    out[item.slug] = counts;
+  }
+  return out;
+}
 
 export function generateStaticParams() {
   return WORK_CATEGORIES.map((category) => ({ service: category.slug }));
@@ -89,7 +116,7 @@ export default async function WorkServicePage({ params }: { params: Promise<{ se
           </div>
         </section>
 
-        {category.slug === "web-app" ? <WebAppShowcase items={items} /> : <WorkGrid sections={workSections} />}
+        {category.slug === "web-app" ? <WebAppShowcase items={items} /> : <WorkGrid sections={workSections} slideCounts={carouselCounts(items)} />}
       </main>
 
       <Footer />
