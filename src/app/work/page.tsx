@@ -26,7 +26,7 @@ const driftItems = WORK_ITEMS.filter((w) => fs.existsSync(path.join(process.cwd(
 // Landing page is just the 4 discipline entry points (FlowingMenu), not
 // every case study at once -- see /work/[service] for the actual grids.
 // Each menu item's background is its own dedicated photo in
-// public/images/work-menu/{category.slug}.jpg -- deliberately NOT reused
+// public/images/work-menu/{category.slug}.webp -- deliberately NOT reused
 // from a WorkItem's own case-study photo, so this hover art can be picked
 // independently (a wide establishing shot reads better here than a
 // square case-study cover) and doesn't silently change if that WorkItem
@@ -34,7 +34,7 @@ const driftItems = WORK_ITEMS.filter((w) => fs.existsSync(path.join(process.cwd(
 const menuItems = WORK_CATEGORIES.map((category) => ({
   link: `/work/${category.slug}`,
   text: category.label,
-  image: `/images/work-menu/${category.slug}.jpg`,
+  image: `/images/work-menu/${category.slug}.webp`,
 }));
 
 export default function WorkPage() {

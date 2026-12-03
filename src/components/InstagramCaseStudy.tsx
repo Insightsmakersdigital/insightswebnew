@@ -243,8 +243,8 @@ const ImagePlaceholderIcon = () => (
   </svg>
 );
 
-// Carousel posts: for a grid image at .../post-3.jpg, extra slides are
-// optionally named post-3-2.jpg, post-3-3.jpg, etc. (see
+// Carousel posts: for a grid image at .../post-3.webp, extra slides are
+// optionally named post-3-2.webp, post-3-3.webp, etc. (see
 // MAX_CAROUSEL_SLIDES). None of that needs declaring in data -- the
 // lightbox just probes for those files when it opens and swipes through
 // whichever ones actually exist.
@@ -343,7 +343,7 @@ export default function InstagramCaseStudy({
   const lightboxSrc = typeof activeCell === "string" ? activeCell : null;
 
   // Grid badge for multi-image posts: probe just the 2nd carousel
-  // candidate (post-N-2.jpg) for each image cell up front, so the "this
+  // candidate (post-N-2.webp) for each image cell up front, so the "this
   // post scrolls" icon shows before anyone clicks in -- the full slide
   // list itself is only probed lazily once the lightbox actually opens
   // (see the lightboxSrc effect below).
@@ -367,7 +367,7 @@ export default function InstagramCaseStudy({
   }, [gridImages]);
 
   // When an image post opens, probe for extra carousel slides
-  // (post-N-2.jpg, post-N-3.jpg, ...) and swipe through whichever ones
+  // (post-N-2.webp, post-N-3.webp, ...) and swipe through whichever ones
   // actually load. Reels/videos skip this entirely -- a single player,
   // no carousel.
   useEffect(() => {

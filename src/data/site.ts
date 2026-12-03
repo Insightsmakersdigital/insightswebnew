@@ -929,7 +929,7 @@ export interface WorkItem {
     category?: string; // the grey business-category line under the display name, e.g. "Education", "Clothing (Brand)"
     bio?: string;
     // Turns a grid post into a reel: key is the post number (1-12, matches
-    // post-N.jpg's thumbnail), value is the video link -- a direct file
+    // post-N.webp's thumbnail), value is the video link -- a direct file
     // (.mp4/.webm/...) plays inline, anything else (e.g. a hosted page
     // like imgpile) opens in an embedded frame with a plain-link fallback.
     reels?: Record<number, string>;
@@ -1618,22 +1618,22 @@ export function slugify(s: string) {
 }
 
 // Real photography, one file per WorkItem.slug, organized by /work
-// section folder: public/images/work/{smm|branding|web-app}/{slug}.jpg.
+// section folder: public/images/work/{smm|branding|web-app}/{slug}.webp.
 // Uncategorized items (not shown on /work) fall back to the flat
-// public/images/work/{slug}.jpg root. Keyed by the item's own slug (not
+// public/images/work/{slug}.webp root. Keyed by the item's own slug (not
 // the client name) because several clients now have more than one
 // WorkItem across categories (e.g. Arena Animation has an SMM entry and a
 // separate Web + App entry) -- each gets its own photo. ~1200x1200, 1:1.
 export function seededImage(slug: string, category?: WorkItem["category"]) {
   const seed = slugify(slug);
-  return category ? `/images/work/${category}/${seed}.jpg` : `/images/work/${seed}.jpg`;
+  return category ? `/images/work/${category}/${seed}.webp` : `/images/work/${seed}.webp`;
 }
 
 // Case-study gallery, one folder per WorkItem.slug under the given
-// category folder: public/images/{folder}/{slug}/img-1.jpg..img-N.jpg.
-// `count` is just how many img-N.jpg files actually exist in that folder.
+// category folder: public/images/{folder}/{slug}/img-1.webp..img-N.webp.
+// `count` is just how many img-N.webp files actually exist in that folder.
 export function workGallery(folder: string, slug: string, count: number) {
-  return Array.from({ length: count }, (_, i) => `/images/${folder}/${slug}/img-${i + 1}.jpg`);
+  return Array.from({ length: count }, (_, i) => `/images/${folder}/${slug}/img-${i + 1}.webp`);
 }
 
 // public/images/work-perform/{slug}/ -- performance-marketing slide decks.
@@ -1658,7 +1658,7 @@ export function appScreen(slug: string, file: string, caption: string) {
 }
 
 // Every SMM WorkItem gets its own folder at public/images/instagram/{slug}/
-// holding logo.png (the DP) plus a fixed run of Post-1.jpg..Post-N.jpg
+// holding logo.webp (the DP) plus a fixed run of Post-1.webp..Post-N.webp
 // (see INSTAGRAM_POST_COUNT) -- capital P to match the uploaded files;
 // this only matters on deploy, since case-sensitive Linux hosts (Vercel,
 // Netlify, ...) 404 a mismatched-case request that Windows silently
@@ -1674,14 +1674,14 @@ export function instagramFolder(slug: string) {
 }
 
 export function seededLogo(slug: string) {
-  return `${instagramFolder(slug)}/logo.png`;
+  return `${instagramFolder(slug)}/logo.webp`;
 }
 
 export const INSTAGRAM_POST_COUNT = 12;
 
 export function seededInstagramPosts(slug: string) {
   const folder = instagramFolder(slug);
-  return Array.from({ length: INSTAGRAM_POST_COUNT }, (_, i) => `${folder}/Post-${i + 1}.jpg`);
+  return Array.from({ length: INSTAGRAM_POST_COUNT }, (_, i) => `${folder}/Post-${i + 1}.webp`);
 }
 
 // Fallback @handle when a WorkItem doesn't set instagram.handle -- just the
@@ -1735,7 +1735,7 @@ export const TESTIMONIALS: Testimonial[] = [
     company: "Beyond Borders",
     place: "Kerala",
     service: "Performance marketing",
-    logo: "/images/instagram/beyond-borders/logo.png",
+    logo: "/images/instagram/beyond-borders/logo.webp",
     quote:
       "The enquiries started coming in faster than our counsellors could call them back. We reworked our whole counselling schedule to keep up, and most families now reach us already trusting what we do.",
     key: "faster than our counsellors could call them back",
@@ -1779,7 +1779,7 @@ export const TESTIMONIALS: Testimonial[] = [
     company: "Arena Animation Thrissur",
     place: "Thrissur",
     service: "Performance marketing",
-    logo: "/images/instagram/arena-animation-thrissur/logo.png",
+    logo: "/images/instagram/arena-animation-thrissur/logo.webp",
     quote:
       "If you run an institute, don't judge an agency by how many enquiries they bring. Judge them by how many of those students show up for the demo class. That's where this team is good.",
     key: "how many of those students show up for the demo class",
@@ -1790,7 +1790,7 @@ export const TESTIMONIALS: Testimonial[] = [
     company: "Arena Animation Thiruvananthapuram",
     place: "Thiruvananthapuram",
     service: "Performance marketing",
-    logo: "/images/instagram/arena-animation-thiruvananthapuram/logo.png",
+    logo: "/images/instagram/arena-animation-thiruvananthapuram/logo.webp",
     quote:
       "The first meeting was all questions. Who decides, the student or the parent? When do families start looking? Every campaign since has been built on those answers, for Thiruvananthapuram and nowhere else.",
     key: "Who decides, the student or the parent?",
@@ -1801,7 +1801,7 @@ export const TESTIMONIALS: Testimonial[] = [
     company: "Arena Animation Koramangala",
     place: "Bengaluru",
     service: "Social media",
-    logo: "/images/instagram/arena-animation-koramangala/logo.png",
+    logo: "/images/instagram/arena-animation-koramangala/logo.webp",
     quote:
       "Students in Bengaluru scroll straight past anything that looks like an ad. Somehow our reels get saved and shared, and walk-ins quote a post back to us at the front desk.",
     key: "walk-ins quote a post back to us at the front desk",
@@ -1812,7 +1812,7 @@ export const TESTIMONIALS: Testimonial[] = [
     company: "Zica Calicut",
     place: "Calicut",
     service: "Performance marketing",
-    logo: "/images/instagram/zica-calicut-smm/logo.png",
+    logo: "/images/instagram/zica-calicut-smm/logo.webp",
     quote:
       "Their best idea fit in one line: tell people we're a Zee Studios academy. Everything after that got easier.",
     key: "tell people we're a Zee Studios academy",
@@ -1823,7 +1823,7 @@ export const TESTIMONIALS: Testimonial[] = [
     company: "Arena Animation Kannur",
     place: "Kannur",
     service: "Social media",
-    logo: "/images/instagram/arena-animation-kannur/logo.png",
+    logo: "/images/instagram/arena-animation-kannur/logo.webp",
     quote:
       "I've worked with agencies that needed a reminder every week. This team messages me before I even notice something's due. Posts, reels, all of it, on time.",
     key: "messages me before I even notice something's due",
@@ -1835,7 +1835,7 @@ export const TESTIMONIALS: Testimonial[] = [
     company: "Clear2Start",
     place: "Kerala",
     service: "Social media",
-    logo: "/images/instagram/clear-2-start/logo.png",
+    logo: "/images/instagram/clear-2-start/logo.webp",
     quote:
       "As a chartered accountant, I'm careful about how my firm is presented. They check every figure and every claim with me before anything goes out, and the content still sounds human. That balance is hard to find.",
     key: "the content still sounds human",
@@ -1857,7 +1857,7 @@ export const TESTIMONIALS: Testimonial[] = [
     company: "La Via Deux",
     place: "India",
     service: "Social media & ads",
-    logo: "/images/instagram/la-via-deux-smm/logo.png",
+    logo: "/images/instagram/la-via-deux-smm/logo.webp",
     quote:
       "Couples tag each other in our comments all the time, which is the best review a matching-outfit brand can get. The reels feel like us, and the ads find people right before a wedding, an anniversary or a trip.",
     key: "Couples tag each other in our comments",

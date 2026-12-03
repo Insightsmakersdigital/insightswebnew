@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 };
 
 // Real client logos, not names -- only SMM WorkItems have a real
-// public/images/instagram/{slug}/logo.png (every other category has no
+// public/images/instagram/{slug}/logo.webp (every other category has no
 // Instagram presence to source a logo from). Doubled for the seamless
 // translateX(-50%) loop -- see @keyframes marquee.
 const smmLogos = WORK_ITEMS.filter((w) => w.category === "smm");
@@ -35,10 +35,10 @@ const FEATURED_SLUGS = ["beyond-borders-performance-marketing", "slot-it", "aren
 // Named for the work done (service), not the client, matching this
 // section's client-free titles above.
 const HOME_PROJECT_IMAGES: Partial<Record<string, string>> = {
-  "beyond-borders-performance-marketing": "/images/home-projects/performance-marketing.jpg",
-  "slot-it": "/images/home-projects/branding.jpg",
-  "arena-animation-thiruvananthapuram": "/images/home-projects/smm.jpg",
-  "beyond-borders-web-app": "/images/home-projects/web-app.png",
+  "beyond-borders-performance-marketing": "/images/home-projects/performance-marketing.webp",
+  "slot-it": "/images/home-projects/branding.webp",
+  "arena-animation-thiruvananthapuram": "/images/home-projects/smm.webp",
+  "beyond-borders-web-app": "/images/home-projects/web-app.webp",
 };
 
 // w.project reads as a full sentence ("Performance marketing for Beyond

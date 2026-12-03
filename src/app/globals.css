@@ -1715,7 +1715,7 @@ section { padding-block: var(--space-16); background: var(--bg); color: var(--te
   display: flex; align-items: center; gap: var(--space-16); width: max-content;
   animation: marquee 26s linear infinite;
 }
-/* Real client logos (public/images/instagram/{slug}/logo.png), not
+/* Real client logos (public/images/instagram/{slug}/logo.webp), not
    names -- desaturated/dim like a plain "worked with" strip, full color
    on hover. logoTrack is the SMM WorkItems list doubled (see page.tsx),
    so -50% is exactly one full copy's width -- a seamless loop. */
