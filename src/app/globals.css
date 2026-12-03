@@ -1389,151 +1389,282 @@ section { padding-block: var(--space-16); background: var(--bg); color: var(--te
 .roster-seat-name { font-family: var(--font-display); font-size: 0.95rem; font-weight: 600; color: #111; }
 .roster-seat-sub { font-size: 0.8rem; color: #8a8a85; }
 
-/* testimonials + trust — merged into one 4-column layout per an
-   explicit design spec (exact colors/sizes given directly, not measured
-   off the reference). Nested inside .wrap so its grid lines/borders land
-   at the same gutter-inset x-positions as every other section's grid --
-   only the section background bleeds full-width. It still opts out of
-   the site-wide decorative grid overlay below, since this section draws
-   its own real (bordered) grid and a second overlay would double up. */
+/* client voices -- section 05. A 4-column ledger in the same hairline
+   palette as the team/FAQ ledgers: header row across all 4 columns, then
+   the client index in column 1 and the quote stage across columns 2-4.
+   Signature move: picking a row sets that client's words in large display
+   type (key phrase in ink, the rest dimmed, words rising in sequence),
+   and the active row's hairline is the countdown to the next voice.
+   Meta text uses #6b6b66 (not the #8a8a85 used for large dim type) so
+   small text keeps 4.5:1 on the #f5f4f2 paper. */
 .testimonials-section::before { display: none; }
-
 .testimonials-section { background: #f5f4f2; color: #0f0f0f; }
-.testimonial-fullbleed {
+
+.voices {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   border-top: 1px solid #e5e4e1;
   border-left: 1px solid #e5e4e1;
 }
-@media (min-width: 810px) {
-  .testimonial-fullbleed { grid-auto-rows: 640px; align-items: stretch; }
-}
-@media (max-width: 809.98px) {
-  .testimonial-fullbleed { grid-template-columns: 1fr; }
-}
 
-.testimonial-card, .testimonial-heading-col {
-  position: relative; z-index: 1;
+.voices-head {
+  grid-column: 1 / -1;
+  display: grid; grid-template-columns: subgrid;
+  border-bottom: 1px solid #e5e4e1;
+}
+.voices-head-title {
+  grid-column: 1 / 4;
+  padding: var(--space-7);
+  border-right: 1px solid #e5e4e1;
+}
+.voices-head-title .eyebrow-row { border-top: none; padding-top: 0; margin-bottom: var(--space-6); }
+.voices-heading {
+  font: 500 clamp(2.25rem, 1.2rem + 3.6vw, 4.5rem) / 1 var(--font-display);
+  letter-spacing: -0.03em;
+  max-width: 16ch;
+}
+.voices-heading .tone-dark { color: #111; }
+.voices-heading .tone-dim { color: #8a8a85; }
+
+.voices-stats {
+  grid-column: 4;
+  display: flex; flex-direction: column;
   margin: 0;
   border-right: 1px solid #e5e4e1;
+}
+.voices-stats > div {
+  flex: 1;
+  display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-4);
+  padding: var(--space-5) var(--space-7);
+}
+.voices-stats > div + div { border-top: 1px solid #e5e4e1; }
+.voices-stats dt { font-size: 13px; font-weight: 500; color: #6b6b66; }
+.voices-stats dd {
+  margin: 0;
+  font: 500 clamp(2.5rem, 1.6rem + 2.4vw, 3.75rem) / 0.9 var(--font-display);
+  letter-spacing: -0.04em; color: #111;
+  font-variant-numeric: tabular-nums;
+}
+
+.voices-head, .voices-body, .voices-index, .voices-stage { min-width: 0; }
+.voices-body {
+  grid-column: 1 / -1;
+  display: grid; grid-template-columns: subgrid;
+}
+
+/* ---- index (column 1) ---- */
+.voices-index {
+  grid-column: 1;
+  list-style: none; margin: 0; padding: 0;
+  border-right: 1px solid #e5e4e1;
   border-bottom: 1px solid #e5e4e1;
-  border-radius: 0;
-  box-shadow: none;
-  padding: 28px;
-  overflow: hidden;
+  background: #f5f4f2;
+}
+.voices-index li + li { border-top: 1px solid #e5e4e1; }
+
+/* desktop: the index never sets the section's height -- contain:size
+   gives it zero intrinsic height, so the stage alone sizes the row and the
+   list stretches to match, then scrolls inside itself. Any number of
+   clients fits the same footprint. Fade masks appear only on the edge
+   that actually has rows hidden past it (data-more-* from ClientVoices). */
+@media (min-width: 1100px) {
+  .voices-index {
+    position: relative;
+    contain: size;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #d8d7d3 transparent;
+  }
+  .voices-index[data-more-end] { mask-image: linear-gradient(to bottom, #000 calc(100% - 72px), transparent); }
+  .voices-index[data-more-start] { mask-image: linear-gradient(to top, #000 calc(100% - 72px), transparent); }
+  .voices-index[data-more-start][data-more-end] {
+    mask-image: linear-gradient(to bottom, transparent, #000 72px, #000 calc(100% - 72px), transparent);
+  }
+  /* the fade masks the list's own borders too, so on desktop the divider
+     and bottom rule live on elements outside the mask instead */
+  .voices-index { border-right: 0; border-bottom: 0; }
+  .voices-stage { border-left: 1px solid #e5e4e1; margin-left: -1px; }
+  .voices-body { border-bottom: 1px solid #e5e4e1; }
+  .voices-stage { border-bottom: 0; }
 }
 
-/* columns 1-3: testimonial cards -- person/rating slots swap top<->bottom
-   via the .rating-first modifier. Top meta stays in normal flow, quote
-   follows it directly (not centered), and margin-top:auto on whichever
-   meta block lands in the trailing `order` slot pins it to the shared
-   bottom edge -- that's what keeps all three cards' bottom meta on one
-   baseline regardless of how tall the quote above it is. */
-.testimonial-card {
+.voice-row {
+  position: relative;
+  width: 100%; min-height: 64px;
+  display: grid; grid-template-columns: 24px 28px minmax(0, 1fr); align-items: center; gap: var(--space-3);
+  padding: var(--space-3) var(--space-5);
+  border: 0; background: transparent; color: inherit;
+  font: inherit; text-align: left; cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+.voice-row:hover { background: #efeeeb; }
+.voice-row:focus-visible { outline: 2px solid #111; outline-offset: -2px; }
+.voice-row[aria-pressed="true"] { background: #fff; }
+
+.voice-row-num {
+  font-size: 12px; font-weight: 600; color: #6b6b66;
+  font-variant-numeric: tabular-nums;
+}
+.voice-row-logo {
+  width: 28px; height: 28px; border-radius: 50%; object-fit: contain;
+  background: #fff; box-shadow: 0 0 0 1px #e5e4e1;
+  filter: grayscale(1); opacity: 0.7;
+  transition: filter var(--dur-med) var(--ease-out), opacity var(--dur-med) var(--ease-out);
+}
+.voice-row[aria-pressed="true"] .voice-row-logo,
+.voice-row:hover .voice-row-logo { filter: none; opacity: 1; }
+.voice-row-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.voice-row-name {
+  font-size: 14px; font-weight: 500; color: #6b6b66;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+.voice-row-meta { font-size: 12px; color: #8a8a85; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.voice-row[aria-pressed="true"] .voice-row-name,
+.voice-row:hover .voice-row-name { color: #111; }
+.voice-row[aria-pressed="true"] .voice-row-meta { color: #6b6b66; }
+
+/* the countdown: an ink hairline across the active row's bottom edge */
+.voice-row-timer {
+  position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+  background: #111;
+  transform-origin: left center;
+  animation: voice-timer var(--dwell) linear forwards;
+}
+.voices-body[data-paused] .voice-row-timer { animation-play-state: paused; }
+@keyframes voice-timer { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* ---- stage (columns 2-4) ---- */
+.voices-stage {
+  grid-column: 2 / -1;
+  margin: 0;
   display: flex; flex-direction: column;
+  min-height: 640px;
+  padding: var(--space-7) var(--space-8) var(--space-7);
   background: #fff;
+  border-right: 1px solid #e5e4e1;
+  border-bottom: 1px solid #e5e4e1;
 }
-.testimonial-person { order: 0; margin-top: 0; display: flex; align-items: center; gap: 8px; }
-.testimonial-quote { order: 1; margin: 20px 0 0; }
-.testimonial-rating { order: 2; margin-top: auto; display: flex; align-items: center; gap: 8px; padding-top: 20px; }
-.testimonial-card.rating-first .testimonial-rating { order: 0; margin-top: 0; padding-top: 0; }
-.testimonial-card.rating-first .testimonial-person { order: 2; margin-top: auto; padding-top: 20px; }
 
-.testimonial-avatar {
-  width: 30px; height: 30px; border-radius: 50%; background: #e5e4e1; flex-shrink: 0;
+.voice-meta {
+  display: flex; align-items: center; gap: var(--space-3);
+  font-size: 13px; font-weight: 500; color: #6b6b66;
+  animation: voice-fade var(--dur-med) var(--ease-out) both;
+}
+.voice-service { color: #111; }
+.voice-dot { width: 4px; height: 4px; border-radius: 50%; background: #bfbfbf; }
+
+.voice-quote { margin: auto 0; padding: var(--space-8) 0; }
+.voice-quote p {
+  margin: 0;
+  font: 500 clamp(1.625rem, 0.9rem + 1.9vw, 2.625rem) / 1.14 var(--font-display);
+  letter-spacing: -0.025em;
+  max-width: 30ch;
+  text-wrap: pretty;
+}
+.voice-dim { color: #8a8a85; }
+.voice-key { color: #111; }
+
+/* words rise into place in reading order -- --i is each word's position
+   in the whole quote, so dim and key words share one sequence */
+.voice-word {
+  display: inline-block;
+  animation: voice-word 640ms var(--ease-out) both;
+  animation-delay: calc(var(--i) * 18ms);
+}
+@keyframes voice-word {
+  from { opacity: 0; transform: translateY(0.4em); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+@keyframes voice-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* five gold stars under the quote -- the only hue in this section. A
+   warm amber plus a soft amber shadow so they read as gold, not flat
+   yellow; each pops in after the quote's last word has landed. */
+.voice-stars { display: flex; gap: 6px; margin-top: var(--space-6); }
+.voice-stars svg {
+  fill: #e0a526;
+  filter: drop-shadow(0 1px 1.5px rgb(150 95 10 / 0.35));
+  animation: voice-star 520ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation-delay: calc(var(--words, 20) * 18ms + 240ms + var(--s) * 70ms);
+}
+@keyframes voice-star {
+  from { opacity: 0; transform: scale(0.4) rotate(-25deg); }
+  to { opacity: 1; transform: none; }
+}
+
+.voice-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-5);
+  padding-top: var(--space-6);
+  border-top: 1px solid #e5e4e1;
+}
+.voice-who {
+  display: flex; align-items: center; gap: var(--space-4); min-width: 0;
+  animation: voice-fade var(--dur-med) var(--ease-out) 200ms both;
+}
+.voice-who > span { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.voice-logo {
+  width: 48px; height: 48px; border-radius: 50%; object-fit: contain; flex-shrink: 0;
+  background: #fff; box-shadow: 0 0 0 1px #e5e4e1;
+}
+.voice-name { font: 600 16px/1.2 var(--font-body); color: #111; }
+.voice-sub { font-size: 13px; color: #6b6b66; }
+
+.voice-nav { display: flex; align-items: center; gap: var(--space-4); flex-shrink: 0; }
+.voice-counter {
+  font-size: 13px; font-weight: 600; color: #111; min-width: 52px; text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.voice-counter .dim { color: #8a8a85; }
+.voice-nav-btn {
+  width: 44px; height: 44px; border-radius: var(--radius-pill);
   display: flex; align-items: center; justify-content: center;
-  font-size: 11px; font-weight: 600; color: #111;
+  border: 1px solid #d8d7d3; background: transparent; color: #111;
+  font-size: 16px; cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
 }
-.testimonial-name { font-size: 13px; font-weight: 500; color: #111; }
-.testimonial-company { font-size: 13px; font-weight: 400; color: #8a8a85; margin-top: 2px; }
-.testimonial-quote {
-  font-size: 18px; font-weight: 500; line-height: 1.25; color: #111;
-  display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;
+.voice-nav-btn:hover { background: #111; border-color: #111; color: #fff; }
+.voice-nav-btn.solid { background: #111; border-color: #111; color: #fff; }
+.voice-nav-btn.solid:hover { opacity: 0.85; }
+.voice-nav-btn:focus-visible { outline: 2px solid #111; outline-offset: 3px; }
+
+/* ---- tablet / phone: one column, stage first, index becomes a
+   horizontally scrolling strip under it ---- */
+@media (max-width: 1099.98px) {
+  .voices-head-title { grid-column: 1 / 3; }
+  .voices-stats { grid-column: 3 / 5; flex-direction: row; }
+  .voices-stats > div + div { border-top: none; border-left: 1px solid #e5e4e1; }
+  .voices-index { position: relative; grid-column: 1 / -1; grid-row: 2; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-right: 1px solid #e5e4e1; }
+  .voices-index::-webkit-scrollbar { display: none; }
+  .voices-index[data-more-end] { mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent); }
+  .voices-index[data-more-start] { mask-image: linear-gradient(to left, #000 calc(100% - 56px), transparent); }
+  .voices-index[data-more-start][data-more-end] { mask-image: linear-gradient(to right, transparent, #000 56px, #000 calc(100% - 56px), transparent); }
+  .voices-index li { flex: 0 0 auto; scroll-snap-align: start; }
+  .voices-index li + li { border-top: none; border-left: 1px solid #e5e4e1; }
+  .voice-row { width: auto; grid-template-columns: 28px auto; padding: var(--space-3) var(--space-5) var(--space-3) var(--space-4); }
+  .voice-row-num { display: none; }
+  .voices-stage { grid-column: 1 / -1; grid-row: 1; min-height: 560px; }
 }
-.testimonial-stars { font-size: 12px; color: #111; letter-spacing: 3px; }
-.testimonial-score { font-size: 13px; font-weight: 500; color: #111; }
-
-/* column 4: heading block, not a card -- transparent, shows the section
-   background through. Heading top, sub-line mid, trust block pinned to
-   the bottom via margin-top:auto on a flex column. Sub-line two-tone is
-   REVERSED from the skillset section's (grey first, dark second here vs
-   dark first, grey after there) -- both per spec, not a copy-paste slip. */
-.testimonial-heading-col { display: flex; flex-direction: column; }
-.testimonial-heading-col .eyebrow-row { border-top: none; padding-top: 0; margin-bottom: var(--space-4); }
-.testimonial-heading { font-size: 30px; font-weight: 500; line-height: 1.1; color: #111; max-width: 11ch; }
-.testimonial-subline { margin-top: 16px; font-size: 14px; font-weight: 400; line-height: 1.25; display: flex; flex-direction: column; color: #111; }
-.testimonial-subline .dim { color: #8a8a85; }
-
-/* trust block pinned to the shared bottom edge (margin-top:auto, same
-   technique as the cards' bottom meta) -- avatar stack and copy sit on
-   one row, not stacked, so the block stays compact and never clips
-   against the cell's own bottom padding. */
-.testimonial-trust { margin-top: auto; display: flex; align-items: center; gap: var(--space-3); }
-.trust-avatar-stack { display: flex; flex-shrink: 0; }
-.trust-avatar {
-  width: 32px; height: 32px; border-radius: 50%;
-  background: hsl(var(--tint) / 0.45);
-  border: 2px solid #fff;
-  margin-left: -8px;
-}
-.trust-avatar:first-child { margin-left: 0; }
-.trust-avatar-pill {
-  background: #111; color: #fff;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 11px; font-weight: 500;
-}
-.trust-copy { text-align: left; }
-.trust-label { font-size: 13px; font-weight: 500; color: #111; }
-.trust-rating { margin-top: 4px; font-size: 13px; font-weight: 500; color: #111; display: flex; align-items: center; gap: 8px; }
-.trust-rating span { font-size: 12px; letter-spacing: 3px; }
-
-/* spotlight -- trial replacement for the 3-up testimonial cards, still
-   inside .testimonial-fullbleed so it keeps the section's background/
-   border palette. Takes cols 1-3 (the old cards' footprint), heading col
-   4 untouched. Literal colors throughout to match the rest of this
-   section (see the comment above .testimonials-section). */
-.spotlight-cell {
-  display: flex; align-items: center; justify-content: center;
-  background: #fff; padding: 28px 20px;
-}
-@media (min-width: 810px) { .spotlight-cell { grid-column: 1 / 4; padding: 28px; } }
-
-.spotlight { max-width: 560px; margin: 0 auto; text-align: center; }
-.spotlight-stars { display: flex; justify-content: center; gap: 4px; margin: var(--space-4) 0 var(--space-6); }
-.spotlight-stars .on { color: #111; }
-.spotlight-stars .off { color: #e5e4e1; }
-
-/* reserve room for 3 lines so a one-line quote and a three-line quote
-   take up the same space -- nav never shifts between slides. Bottom
-   margin dropped to 0 since the star row (now below the quote, not
-   above it) carries the gap down to .spotlight-who instead. */
-.spotlight blockquote {
-  margin: var(--space-5) 0 0; font: 600 clamp(1.3rem, 2.6vw, 1.7rem) / 1.45 var(--font-display); letter-spacing: normal; color: #111;
-  min-height: calc(1.45em * 3); display: flex; align-items: center; justify-content: center;
+@media (max-width: 809.98px) {
+  .voices { grid-template-columns: minmax(0, 1fr); }
+  .voices-head { grid-template-columns: minmax(0, 1fr); }
+  .voices-head-title { grid-column: 1; border-bottom: 1px solid #e5e4e1; padding: var(--space-6) var(--space-5); }
+  .voices-stats { grid-column: 1; }
+  .voices-stats > div { padding: var(--space-4) var(--space-5); }
+  .voices-body { grid-template-columns: minmax(0, 1fr); }
+  .voices-index, .voices-stage { grid-column: 1; }
+  .voices-stage { min-height: 520px; padding: var(--space-6) var(--space-5); }
+  .voice-quote { padding: var(--space-6) 0; }
+  .voice-foot { flex-direction: column; align-items: flex-start; gap: var(--space-5); }
+  .voice-nav { width: 100%; justify-content: space-between; }
 }
 
-/* same idea for the person block -- fixed height regardless of name/company length. */
-.spotlight-who {
-  display: flex; flex-direction: column; align-items: center; gap: var(--space-3);
-  margin-bottom: var(--space-6); min-height: 104px; justify-content: center;
+@media (prefers-reduced-motion: reduce) {
+  .voice-word, .voice-meta, .voice-who, .voice-stars svg { animation: none; }
+  .voice-row-timer { display: none; }
 }
-.spotlight-avatar {
-  width: 44px; height: 44px; flex-shrink: 0; border-radius: 50%; background: #e5e4e1;
-  display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; color: #111;
-}
-.spotlight-name { font: 600 14px/1 var(--font-body); color: #111; margin: 0; }
-.spotlight-company { font: 400 13px/1 var(--font-body); color: #8a8a85; margin: 2px 0 0; }
 
-.spotlight-nav { display: flex; align-items: center; justify-content: center; gap: var(--space-4); }
-.spotlight-counter { font: 600 12.5px/1 var(--font-body); color: #8a8a85; min-width: 46px; }
-.spotlight-nav-btn {
-  border-radius: var(--radius-pill); border: 0; background: #111; color: #fff; cursor: pointer;
-  padding: 10px 13px; min-width: 44px; display: flex; align-items: center; justify-content: center;
-  transition: opacity var(--dur-fast) var(--ease-out);
-}
-.spotlight-nav-btn:hover { opacity: 0.8; }
-.spotlight-nav-btn.ghost { background: transparent; color: #111; border: 1px solid #d8d7d3; }
 
 /* faq + social proof — a self-contained 4-column ledger box per an exact
    design spec (exact colors/sizes/container width given directly, not

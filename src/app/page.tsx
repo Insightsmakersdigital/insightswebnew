@@ -7,13 +7,13 @@ import SectionHead from "../components/SectionHead";
 import RevealHeading from "../components/RevealHeading";
 import WorkCard from "../components/WorkCard";
 import FaqAccordion from "../components/FaqAccordion";
-import { TestimonialSpotlight } from "../components/TestimonialSpotlight";
+import ClientVoices from "../components/ClientVoices";
 import ServiceWheelSection from "../components/ServiceWheelSection";
 import CardSwap, { Card } from "../components/CardSwap";
 import SplitLineHeading from "../components/SplitLineHeading";
 import ContactForm from "../components/ContactForm";
 import AnimatedTooltip from "../components/AnimatedTooltip";
-import { SITE_SHORT, WORK_ITEMS, SERVICES, CONTACT, FOUNDERS, PROCESS, ROSTER, seededLogo, seededImage } from "../data/site";
+import { SITE_SHORT, WORK_ITEMS, SERVICES, CONTACT, FOUNDERS, PROCESS, ROSTER, TESTIMONIALS, seededLogo, seededImage } from "../data/site";
 
 export const metadata: Metadata = {
   title: "Design, Branding & Marketing Studio",
@@ -87,16 +87,10 @@ const teamStats = [
   { label: "Core disciplines", value: String(SERVICES.length) },
 ];
 
-const testimonials = [
-  { name: "Rahul Menon", company: "Arena Animation", rating: 5, quote: "They asked better questions than any consultant we've used." },
-  { name: "Sarah Thomas", company: "Beyond Borders", rating: 5, quote: "Fast, structured, and refreshingly honest." },
-  { name: "Vishnu Nair", company: "Zica Calicut", rating: 4.5, quote: "The kind of studio that treats your brand like it's their own." },
-  { name: "Anjali Pillai", company: "Coastal Retail Group", rating: 4.5, quote: "Every deliverable landed exactly when they said it would." },
-  { name: "Kiran Das", company: "Spice Route Exports", rating: 5, quote: "No fluff in the reporting — just what moved and why." },
-  { name: "Meera Krishnan", company: "Udayam International", rating: 4.5, quote: "We finally understood our own funnel." },
-  { name: "Thomas Abraham", company: "Golden Hill Dairy", rating: 5, quote: "They rebuilt our sales process, not just our website." },
-];
-const avgRating = (testimonials.reduce((sum, t) => sum + t.rating, 0) / testimonials.length).toFixed(1);
+// Distinct cities across the client voices, for the section's header count.
+// "Kerala" / "India" are regions, not cities -- left out of the count.
+const NOT_CITIES = new Set(["Kerala", "India"]);
+const voiceCities = new Set(TESTIMONIALS.map((t) => t.place).filter((p) => !NOT_CITIES.has(p))).size;
 
 const faqItems = [
   {
@@ -247,38 +241,32 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="testimonials-section panel-light">
+        <section className="testimonials-section panel-light" aria-labelledby="voices-heading">
           <div className="wrap">
-            <div className="testimonial-fullbleed">
-              <div className="spotlight-cell">
-                <TestimonialSpotlight items={testimonials} />
-              </div>
+            <div className="voices">
+              <header className="voices-head">
+                <div className="voices-head-title reveal">
+                  <div className="eyebrow-row">
+                    <span className="section-index">05</span>
+                    <p className="eyebrow">Client voices</p>
+                  </div>
+                  <h2 id="voices-heading" className="voices-heading">
+                    <span className="tone-dark">In their words.</span> <span className="tone-dim">Not ours.</span>
+                  </h2>
+                </div>
+                <dl className="voices-stats reveal">
+                  <div>
+                    <dt>Clients quoted</dt>
+                    <dd>{String(TESTIMONIALS.length).padStart(2, "0")}</dd>
+                  </div>
+                  <div>
+                    <dt>Cities, India &amp; the UAE</dt>
+                    <dd>{String(voiceCities).padStart(2, "0")}</dd>
+                  </div>
+                </dl>
+              </header>
 
-              <div className="testimonial-heading-col">
-                <div className="eyebrow-row">
-                  <span className="section-index">05</span>
-                  <p className="eyebrow">Client feedback</p>
-                </div>
-                <RevealHeading as="h2" text="Why Brands Choose To Work With Us" className="testimonial-heading" />
-                <p className="testimonial-subline">
-                  <span className="dim">Real feedback,</span>
-                  <span>from real clients.</span>
-                </p>
-                <div className="testimonial-trust reveal">
-                  <div className="trust-avatar-stack" aria-hidden="true">
-                    <span className="trust-avatar" style={{ "--tint": "262 90% 62%" } as React.CSSProperties}></span>
-                    <span className="trust-avatar" style={{ "--tint": "158 64% 45%" } as React.CSSProperties}></span>
-                    <span className="trust-avatar" style={{ "--tint": "28 92% 58%" } as React.CSSProperties}></span>
-                    <span className="trust-avatar trust-avatar-pill">12+</span>
-                  </div>
-                  <div className="trust-copy">
-                    <p className="trust-label">Trusted by clients</p>
-                    <p className="trust-rating">
-                      <span aria-hidden="true">★★★★★</span> {avgRating} / 5
-                    </p>
-                  </div>
-                </div>
-              </div>
+              <ClientVoices items={TESTIMONIALS} />
             </div>
           </div>
         </section>
