@@ -25,17 +25,17 @@ const PHOTO_SEEDS = [
 // doubles as the display name). Seats 0-1 are the founders (names/roles come
 // from ROSTER).
 const TEAM_PHOTOS: Record<number, { photo: string; name?: string; role?: string }> = {
-  0: { photo: "/images/team/nived.png" },
-  1: { photo: "/images/team/nuhman.png" },
-  2: { photo: "/images/team/lisni.png", name: "Lisni", role: "Video Presenter" },
-  3: { photo: "/images/team/jibin.png", name: "Jibin", role: "Video Editor" },
-  4: { photo: "/images/team/athul%20krishna.png", name: "Athul Krishna", role: "CTO" },
-  5: { photo: "/images/team/anupama.png", name: "Anupama", role: "Project Manager" },
-  6: { photo: "/images/team/shafaf.png", name: "Shafaf", role: "Senior Graphic Designer" },
-  7: { photo: "/images/team/sethu.png", name: "Karthik Sethu", role: "Head of Operations" },
-  8: { photo: "/images/team/ziya.png", name: "Ziya", role: "Content Writer" },
-  9: { photo: "/images/team/athul.png", name: "Athul MR", role: "Creative Director" },
-  10: { photo: "/images/team/anand.png", name: "Anand", role: "Business Development Head" },
+  0: { photo: "/images/team/nived.webp" },
+  1: { photo: "/images/team/nuhman.webp" },
+  2: { photo: "/images/team/lisni.webp", name: "Lisni", role: "Video Presenter" },
+  3: { photo: "/images/team/jibin.webp", name: "Jibin", role: "Video Editor" },
+  4: { photo: "/images/team/athul-krishna.webp", name: "Athul Krishna", role: "CTO" },
+  5: { photo: "/images/team/anupama.webp", name: "Anupama", role: "Project Manager" },
+  6: { photo: "/images/team/shafaf.webp", name: "Shafaf", role: "Senior Graphic Designer" },
+  7: { photo: "/images/team/sethu.webp", name: "Karthik Sethu", role: "Head of Operations" },
+  8: { photo: "/images/team/ziya.webp", name: "Ziya", role: "Content Writer" },
+  9: { photo: "/images/team/athul.webp", name: "Athul MR", role: "Creative Director" },
+  10: { photo: "/images/team/anand.webp", name: "Anand", role: "Business Development Head" },
 };
 const roster = ROSTER.map((seat, i) => {
   const t = TEAM_PHOTOS[i];
