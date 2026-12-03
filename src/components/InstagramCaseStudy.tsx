@@ -115,24 +115,59 @@ button.ig-avatar-ring:focus-visible { outline: 2px solid #fff; outline-offset: 3
    container's height, and the dots (anchored to its bottom edge) jump
    or end up clipped when you swipe between them. */
 .ig-carousel {
-  position: relative; touch-action: pan-y;
-  width: min(90vw, 600px); height: 90vh;
+  position: relative;
+  /* Sized to Instagram's 4:5 post, as big as fits, so the counter and
+     dots sit on the image itself instead of floating at the edges of a
+     tall empty box. Slides of other shapes still fit (object-fit: contain). */
+  width: min(90vw, 600px, calc(90vh * 4 / 5));
+  aspect-ratio: 4 / 5;
+  background: #000;
+}
+.ig-carousel-track {
+  width: 100%; height: 100%;
+  display: flex;
+  overflow-x: auto; overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.ig-carousel-track::-webkit-scrollbar { display: none; }
+.ig-carousel-slide {
+  flex: 0 0 100%; height: 100%;
+  scroll-snap-align: center; scroll-snap-stop: always;
   display: flex; align-items: center; justify-content: center;
 }
-.ig-carousel img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+.ig-carousel-slide img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; user-select: none; }
+/* Instagram's own "1/5" pill -- the clearest "there's more" signal */
+.ig-carousel-count {
+  position: absolute; top: 12px; right: 12px;
+  padding: 4px 10px; border-radius: 999px;
+  font-size: 12px; font-weight: 600; color: #fff;
+  background: rgb(0 0 0 / 60%);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
 .ig-carousel-arrow {
   position: absolute; top: 50%; transform: translateY(-50%);
-  width: 36px; height: 36px; border-radius: 50%; border: none;
+  width: 40px; height: 40px; border-radius: 50%; border: none;
   display: flex; align-items: center; justify-content: center;
-  color: #fff; cursor: pointer;
-  background: rgb(0 0 0 / 45%);
+  color: #111; cursor: pointer;
+  background: rgb(255 255 255 / 88%);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 35%);
 }
-.ig-carousel-arrow:hover { background: rgb(0 0 0 / 65%); }
-.ig-carousel-arrow--prev { left: 8px; }
-.ig-carousel-arrow--next { right: 8px; }
-.ig-carousel-dots { position: absolute; left: 0; right: 0; bottom: 12px; display: flex; justify-content: center; gap: 6px; }
-.ig-carousel-dot { width: 6px; height: 6px; border-radius: 50%; background: rgb(255 255 255 / 40%); }
-.ig-carousel-dot.active { background: #fff; }
+.ig-carousel-arrow:hover { background: #fff; }
+.ig-carousel-arrow--prev { left: 10px; }
+.ig-carousel-arrow--next { right: 10px; }
+.ig-carousel-dots { position: absolute; left: 0; right: 0; bottom: 14px; display: flex; justify-content: center; gap: 2px; }
+.ig-carousel-dot {
+  width: 18px; height: 18px; padding: 0; border: none; background: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+.ig-carousel-dot::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: rgb(255 255 255 / 45%); box-shadow: 0 0 2px rgb(0 0 0 / 50%); transition: transform 160ms ease-out, background 160ms ease-out; }
+.ig-carousel-dot.active::before { background: #fff; transform: scale(1.25); }
+/* touch screens swipe -- arrows are for mouse users */
+@media (hover: none) { .ig-carousel-arrow { display: none; } }
 
 /* Web view: the phone-width layout reads too small once it's sitting in
    a modal on a real desktop screen -- scale the whole card up a step
@@ -279,7 +314,13 @@ const TABS = [
 // A post is either a plain image (a string src, possibly a carousel via
 // carouselCandidates) or a reel/video: a thumbnail to show in the grid,
 // plus the video link to open when it's tapped.
-export type GridPost = string | { thumbnail: string; video: string };
+export type GridPost = string | { thumbnail: string; video: string } | { thumbnail: string; slides: string[] };
+
+const isVideoPost = (c: GridPost | undefined): c is { thumbnail: string; video: string } =>
+  !!c && typeof c === "object" && "video" in c;
+const isCarouselPost = (c: GridPost | undefined): c is { thumbnail: string; slides: string[] } =>
+  !!c && typeof c === "object" && "slides" in c;
+const postThumb = (c: GridPost) => (typeof c === "string" ? c : c.thumbnail);
 
 export function isVideoUrl(src: string) {
   return /\.(mp4|webm|ogg|mov|m4v)(\?|#|$)/i.test(src);
@@ -331,7 +372,7 @@ export default function InstagramCaseStudy({
   const [slides, setSlides] = useState<string[]>([]);
   const [slideIndex, setSlideIndex] = useState(0);
   const [carouselCells, setCarouselCells] = useState<Set<number>>(new Set());
-  const touchStartX = useRef<number | null>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
   const [story, setStory] = useState<string[] | null>(null);
   // Empty image-holder cells until real post images are supplied per
   // client -- 12 (4 rows) so the grid reads as a full profile, not a
@@ -339,8 +380,9 @@ export default function InstagramCaseStudy({
   const cells: (GridPost | undefined)[] = gridImages && gridImages.length > 0 ? gridImages : Array.from({ length: 12 });
 
   const activeCell = lightboxIndex !== null ? cells[lightboxIndex] : null;
-  const activeVideo = activeCell && typeof activeCell === "object" ? activeCell.video : null;
-  const lightboxSrc = typeof activeCell === "string" ? activeCell : null;
+  const activeVideo = isVideoPost(activeCell ?? undefined) ? (activeCell as { video: string }).video : null;
+  const lightboxSrc = activeCell && !isVideoPost(activeCell) ? postThumb(activeCell) : null;
+  const knownSlides = isCarouselPost(activeCell ?? undefined) ? (activeCell as { slides: string[] }).slides : null;
 
   // Grid badge for multi-image posts: probe just the 2nd carousel
   // candidate (post-N-2.webp) for each image cell up front, so the "this
@@ -353,7 +395,7 @@ export default function InstagramCaseStudy({
       const found = new Set<number>();
       await Promise.all(
         cells.map(async (cell, i) => {
-          if (typeof cell !== "string") return;
+          if (typeof cell !== "string") return; // carousel/video posts already know what they are
           const [, second] = carouselCandidates(cell);
           if (await preload(second)) found.add(i);
         })
@@ -370,38 +412,79 @@ export default function InstagramCaseStudy({
   // (post-N-2.webp, post-N-3.webp, ...) and swipe through whichever ones
   // actually load. Reels/videos skip this entirely -- a single player,
   // no carousel.
+  // Slides for the open post. Carousel posts arrive with their full slide
+  // list (counted at build time), so dots/counter/arrows show instantly.
+  // Only a plain post with no list falls back to probing -- all candidates
+  // in parallel, not one network round-trip after another.
   useEffect(() => {
+    setSlideIndex(0);
+    trackRef.current?.scrollTo({ left: 0 });
     if (typeof lightboxSrc !== "string") {
       setSlides([]);
       return;
     }
+    if (knownSlides) {
+      setSlides(knownSlides);
+      return;
+    }
+    setSlides([lightboxSrc]);
     let cancelled = false;
-    setSlideIndex(0);
     (async () => {
-      const found: string[] = [];
-      for (const candidate of carouselCandidates(lightboxSrc)) {
-        // eslint-disable-next-line no-await-in-loop
-        const ok = await preload(candidate);
-        if (!ok) break;
-        found.push(candidate);
-      }
-      if (!cancelled) setSlides(found.length > 0 ? found : [lightboxSrc]);
+      const candidates = carouselCandidates(lightboxSrc);
+      const ok = await Promise.all(candidates.map(preload));
+      const firstMissing = ok.indexOf(false);
+      const found = candidates.slice(0, firstMissing === -1 ? candidates.length : firstMissing);
+      if (!cancelled && found.length > 1) setSlides(found);
     })();
     return () => {
       cancelled = true;
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lightboxSrc]);
+
+  const goToSlide = (i: number) => {
+    const track = trackRef.current;
+    if (!track) return;
+    const next = Math.max(0, Math.min(i, slides.length - 1));
+    track.scrollTo({ left: next * track.clientWidth, behavior: "smooth" });
+  };
+
+  // Warm the next slide so a swipe never lands on a blank frame.
+  useEffect(() => {
+    const upcoming = slides[slideIndex + 1];
+    if (upcoming) new window.Image().src = upcoming;
+  }, [slides, slideIndex]);
+
+  // "This scrolls" hint: when a multi-image post opens, nudge the track a
+  // little to the left and let it settle back, once, so the next slide
+  // peeks in. Skipped for reduced motion.
+  useEffect(() => {
+    if (slides.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const track = trackRef.current;
+    if (!track) return;
+    const out = window.setTimeout(() => {
+      if (track.scrollLeft < 2) track.scrollTo({ left: Math.min(72, track.clientWidth * 0.18), behavior: "smooth" });
+    }, 450);
+    const back = window.setTimeout(() => {
+      if (track.scrollLeft < track.clientWidth * 0.3) track.scrollTo({ left: 0, behavior: "smooth" });
+    }, 900);
+    return () => {
+      window.clearTimeout(out);
+      window.clearTimeout(back);
+    };
+  }, [slides]);
 
   useEffect(() => {
     if (lightboxIndex === null) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setLightboxIndex(null);
-      if (e.key === "ArrowRight") setSlideIndex((i) => Math.min(i + 1, slides.length - 1));
-      if (e.key === "ArrowLeft") setSlideIndex((i) => Math.max(i - 1, 0));
+      if (e.key === "ArrowRight") goToSlide(slideIndex + 1);
+      if (e.key === "ArrowLeft") goToSlide(slideIndex - 1);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [lightboxIndex, slides.length]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lightboxIndex, slides.length, slideIndex]);
 
   // A real Instagram permalink renders via Instagram's own embed.js,
   // which scans the page for un-processed .instagram-media blockquotes
@@ -426,8 +509,8 @@ export default function InstagramCaseStudy({
   // thumbnails if there aren't enough images), reshuffled on every open.
   // Done on click, not render, so server and client markup always match.
   const openStory = () => {
-    const images = cells.filter((c): c is string => typeof c === "string" && !failedCells.has(cells.indexOf(c)));
-    const thumbs = cells.flatMap((c) => (c && typeof c === "object" ? [c.thumbnail] : []));
+    const images = cells.flatMap((c, i) => (c && !isVideoPost(c) && !failedCells.has(i) ? [postThumb(c)] : []));
+    const thumbs = cells.flatMap((c) => (isVideoPost(c) ? [c.thumbnail] : []));
     const pool = images.length >= STORY_LENGTH ? images : [...images, ...thumbs];
     const shuffled = [...pool].sort(() => Math.random() - 0.5).slice(0, STORY_LENGTH);
     if (shuffled.length > 0) setStory(shuffled);
@@ -516,7 +599,7 @@ export default function InstagramCaseStudy({
                 </div>
               );
             }
-            const thumbnail = typeof cell === "string" ? cell : cell.thumbnail;
+            const thumbnail = postThumb(cell);
             return (
               <button key={i} type="button" className="ig-cell ig-cell--post" onClick={() => setLightboxIndex(i)} aria-label="Open post">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -525,8 +608,10 @@ export default function InstagramCaseStudy({
                   alt=""
                   onError={() => setFailedCells((prev) => new Set(prev).add(i))}
                 />
-                {typeof cell === "object" && <ReelsIcon className="ig-cell-reel-badge" />}
-                {typeof cell === "string" && carouselCells.has(i) && <CarouselIcon className="ig-cell-carousel-badge" />}
+                {isVideoPost(cell) && <ReelsIcon className="ig-cell-reel-badge" />}
+                {(isCarouselPost(cell) || (typeof cell === "string" && carouselCells.has(i))) && (
+                  <CarouselIcon className="ig-cell-carousel-badge" />
+                )}
               </button>
             );
           })}
@@ -566,51 +651,54 @@ export default function InstagramCaseStudy({
               )}
             </div>
           ) : (
-          <div
-            className="ig-carousel"
-            onClick={(e) => e.stopPropagation()}
-            onTouchStart={(e) => {
-              touchStartX.current = e.touches[0].clientX;
-            }}
-            onTouchEnd={(e) => {
-              if (touchStartX.current === null) return;
-              const delta = e.changedTouches[0].clientX - touchStartX.current;
-              touchStartX.current = null;
-              if (delta < -40) setSlideIndex((i) => Math.min(i + 1, slides.length - 1));
-              if (delta > 40) setSlideIndex((i) => Math.max(i - 1, 0));
-            }}
-          >
-            {slides.length > 1 && slideIndex > 0 && (
-              <button
-                type="button"
-                className="ig-carousel-arrow ig-carousel-arrow--prev"
-                aria-label="Previous image"
-                onClick={() => setSlideIndex((i) => Math.max(i - 1, 0))}
-              >
-                <ChevronLeftIcon />
-              </button>
-            )}
-
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={slides[slideIndex] ?? lightboxSrc ?? undefined} alt="" />
-
-            {slides.length > 1 && slideIndex < slides.length - 1 && (
-              <button
-                type="button"
-                className="ig-carousel-arrow ig-carousel-arrow--next"
-                aria-label="Next image"
-                onClick={() => setSlideIndex((i) => Math.min(i + 1, slides.length - 1))}
-              >
-                <ChevronRightIcon />
-              </button>
-            )}
+          <div className="ig-carousel" onClick={(e) => e.stopPropagation()}>
+            {/* Native swipe: a scroll-snap track, one slide per frame. The
+                active index follows the scroll position, so dots, counter
+                and arrows stay in sync however the slide changed. */}
+            <div
+              ref={trackRef}
+              className="ig-carousel-track"
+              onScroll={(e) => {
+                const t = e.currentTarget;
+                const i = Math.round(t.scrollLeft / Math.max(1, t.clientWidth));
+                if (i !== slideIndex) setSlideIndex(i);
+              }}
+            >
+              {(slides.length > 0 ? slides : [lightboxSrc!]).map((src, i) => (
+                <div className="ig-carousel-slide" key={src}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={src} alt={slides.length > 1 ? `Slide ${i + 1} of ${slides.length}` : ""} loading={i < 2 ? "eager" : "lazy"} draggable={false} />
+                </div>
+              ))}
+            </div>
 
             {slides.length > 1 && (
-              <div className="ig-carousel-dots">
-                {slides.map((_, i) => (
-                  <span key={i} className={`ig-carousel-dot${i === slideIndex ? " active" : ""}`} />
-                ))}
-              </div>
+              <>
+                <span className="ig-carousel-count" aria-live="polite">
+                  {slideIndex + 1}/{slides.length}
+                </span>
+                {slideIndex > 0 && (
+                  <button type="button" className="ig-carousel-arrow ig-carousel-arrow--prev" aria-label="Previous image" onClick={() => goToSlide(slideIndex - 1)}>
+                    <ChevronLeftIcon />
+                  </button>
+                )}
+                {slideIndex < slides.length - 1 && (
+                  <button type="button" className="ig-carousel-arrow ig-carousel-arrow--next" aria-label="Next image" onClick={() => goToSlide(slideIndex + 1)}>
+                    <ChevronRightIcon />
+                  </button>
+                )}
+                <div className="ig-carousel-dots">
+                  {slides.map((_, i) => (
+                    <button
+                      type="button"
+                      key={i}
+                      className={`ig-carousel-dot${i === slideIndex ? " active" : ""}`}
+                      aria-label={`Go to image ${i + 1}`}
+                      onClick={() => goToSlide(i)}
+                    />
+                  ))}
+                </div>
+              </>
             )}
           </div>
           )}

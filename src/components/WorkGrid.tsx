@@ -10,12 +10,21 @@ import { SERVICES, seededImage, seededLogo, seededHandle, seededInstagramPosts, 
 // Post thumbnails come from the fixed post-1..post-N folder convention;
 // any post number with a matching WorkItem.instagram.reels entry becomes
 // a video/reel instead of a plain image, same thumbnail either way.
-function buildGridPosts(item: WorkItem): GridPost[] {
+// A post with known extra slides (counted at build time from the
+// Post-N-2.webp, Post-N-3.webp... files, see /work/[service]) becomes a
+// carousel with its full slide list, so the popup never has to probe.
+function buildGridPosts(item: WorkItem, slideCounts?: Record<number, number>): GridPost[] {
   const thumbnails = seededInstagramPosts(item.slug);
   const reels = item.instagram?.reels ?? {};
   return thumbnails.map((thumbnail, i) => {
     const video = reels[i + 1];
-    return video ? { thumbnail, video } : thumbnail;
+    if (video) return { thumbnail, video };
+    const count = slideCounts?.[i + 1] ?? 1;
+    if (count > 1) {
+      const stem = thumbnail.replace(/\.webp$/, "");
+      return { thumbnail, slides: [thumbnail, ...Array.from({ length: count - 1 }, (_, k) => `${stem}-${k + 2}.webp`)] };
+    }
+    return thumbnail;
   });
 }
 
@@ -27,9 +36,11 @@ export interface WorkSection {
 
 interface Props {
   sections: WorkSection[];
+  /** per WorkItem slug: post number -> slide count (only posts with 2+) */
+  slideCounts?: Record<string, Record<number, number>>;
 }
 
-export default function WorkGrid({ sections }: Props) {
+export default function WorkGrid({ sections, slideCounts }: Props) {
   const [openSlug, setOpenSlug] = useState<string | null>(null);
 
   const active = sections.flatMap((s) => s.items).find((w) => w.slug === openSlug) ?? null;
@@ -134,7 +145,7 @@ export default function WorkGrid({ sections }: Props) {
                   followers={active.instagram?.followers}
                   following={active.instagram?.following}
                   tint={active.tint}
-                  gridImages={buildGridPosts(active)}
+                  gridImages={buildGridPosts(active, slideCounts?.[active.slug])}
                 />
               ) : hasGallery ? (
                 <>

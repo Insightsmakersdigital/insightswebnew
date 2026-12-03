@@ -27,7 +27,7 @@ const smmLogos = WORK_ITEMS.filter((w) => w.category === "smm");
 const logoTrack = [...smmLogos, ...smmLogos];
 
 // Picked deliberately, not just the first 3 in WORK_ITEMS.
-const FEATURED_SLUGS = ["beyond-borders-performance-marketing", "slot-it", "arena-animation-thiruvananthapuram", "beyond-borders-web-app"];
+const FEATURED_SLUGS = ["beyond-borders-performance-marketing", "slot-it", "golden-hill", "arena-animation-thiruvananthapuram", "beyond-borders-web-app"];
 
 // Dedicated photos for this section specifically (public/images/home-projects/),
 // not the same crop used for the /work grid cards -- keyed by slug so a
@@ -37,6 +37,7 @@ const FEATURED_SLUGS = ["beyond-borders-performance-marketing", "slot-it", "aren
 const HOME_PROJECT_IMAGES: Partial<Record<string, string>> = {
   "beyond-borders-performance-marketing": "/images/home-projects/performance-marketing.webp",
   "slot-it": "/images/home-projects/branding.webp",
+  "golden-hill": "/images/home-projects/package-designing.webp",
   "arena-animation-thiruvananthapuram": "/images/home-projects/smm.webp",
   "beyond-borders-web-app": "/images/home-projects/web-app.webp",
 };
@@ -44,10 +45,11 @@ const HOME_PROJECT_IMAGES: Partial<Record<string, string>> = {
 // w.project reads as a full sentence ("Performance marketing for Beyond
 // Borders") that names the client -- fine on /work, but this section
 // dropped client names entirely (see WorkCard), so the headline itself
-// can't still say one. Client-free title just for these 4 cards.
+// can't still say one. Client-free title just for these cards.
 const HOME_PROJECT_TITLES: Partial<Record<string, string>> = {
   "beyond-borders-performance-marketing": "Performance marketing",
   "slot-it": "Brand identity",
+  "golden-hill": "Package designing",
   "arena-animation-thiruvananthapuram": "Social media management",
   "beyond-borders-web-app": "Website & app development",
 };
