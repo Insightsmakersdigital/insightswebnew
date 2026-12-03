@@ -4,7 +4,8 @@ import Footer from "../../components/Footer";
 import PageHero from "../../components/PageHero";
 import RevealHeading from "../../components/RevealHeading";
 import PillarAccordion from "../../components/PillarAccordion";
-import { PILLARS, PILLAR_HEADLINES, SERVICES, servicesByPillar } from "../../data/site";
+import StatsCascade from "../../components/StatsCascade";
+import { PILLARS, PILLAR_HEADLINES, servicesByPillar } from "../../data/site";
 import styles from "./about.module.css";
 
 export const metadata: Metadata = {
@@ -12,10 +13,11 @@ export const metadata: Metadata = {
   description: "A Kerala-based studio running marketing, branding, and web development as one system, not three separate vendors.",
 };
 
-const introStats = [
-  { value: "2024", label: "founded, Kerala-based" },
-  { value: "3", label: "disciplines under one roof" },
-  { value: String(SERVICES.length), label: "specialties across them" },
+// Moved here from /team -- studio numbers belong with the studio story.
+const studioStats = [
+  { label: "Studio founded", value: "2024", emoji: "🥳", from: 2000 },
+  { label: "Projects done", value: "1000+", emoji: "🏆" },
+  { label: "Clients served", value: "50+", emoji: "🤝" },
 ];
 
 const pillarAccordionEntries = PILLARS.map((pillar) => ({
@@ -58,22 +60,23 @@ export default function AboutPage() {
               in 2024. Marketing, branding, and build sit under one roof here, planned and delivered by the same
               team from the first call to the last file handed over.
             </p>
+          </div>
+        </section>
 
-            <div className="intro-metrics">
-              {introStats.map((stat) => (
-                <div className="metric reveal" key={stat.label}>
-                  <p className="metric-num">{stat.value}</p>
-                  <p>{stat.label}</p>
-                </div>
-              ))}
+        <section className="team panel-light">
+          <div className="wrap">
+            <div className="eyebrow-row">
+              <span className="section-index">02</span>
+              <p className="eyebrow">In numbers</p>
             </div>
+            <StatsCascade stats={studioStats} />
           </div>
         </section>
 
         <section className="process panel-light">
           <div className="wrap">
             <div className="eyebrow-row">
-              <span className="section-index">02</span>
+              <span className="section-index">03</span>
               <p className="eyebrow">What we do</p>
             </div>
             <RevealHeading as="h2" text="Three disciplines, run as one." />
@@ -84,7 +87,7 @@ export default function AboutPage() {
         <section>
           <div className="wrap">
             <div className="eyebrow-row">
-              <span className="section-index">03</span>
+              <span className="section-index">04</span>
               <p className="eyebrow">Why choose us</p>
             </div>
             <RevealHeading as="h2" text="Three reasons, no filler." />
@@ -105,7 +108,7 @@ export default function AboutPage() {
         <section className={`${styles.mvSection}`}>
           <div className="wrap">
             <div className="eyebrow-row">
-              <span className="section-index">04</span>
+              <span className="section-index">05</span>
               <p className="eyebrow">Mission &amp; vision</p>
             </div>
 

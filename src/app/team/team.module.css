@@ -160,3 +160,47 @@
 @media (max-width: 809.98px) {
   .wallStage { height: min(70vh, 520px); }
 }
+
+/* "Inside Insights" -- the team in its own voice. Same paper/ink ledger
+   palette as the rest of the light sections: a two-tone statement, three
+   numbered notes on hairline columns, and a sign-off listing everyone. */
+.family { background: #f6f6f6; color: #0f0f0f; }
+.familyHeading {
+  margin: var(--space-6) 0 var(--space-12);
+  font: 500 clamp(2rem, 1.1rem + 3.4vw, 4.25rem) / 1.04 var(--font-display);
+  letter-spacing: -0.03em;
+  max-width: 26ch;
+  text-wrap: balance;
+}
+.familyHeading :global(.tone-dark) { color: #111; }
+.familyHeading :global(.tone-dim) { color: #20807b; }
+
+.familyGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid #e5e5e5;
+}
+.familyNote {
+  padding: var(--space-7) var(--space-7) var(--space-8) 0;
+  display: flex; flex-direction: column; gap: var(--space-4);
+}
+.familyNote + .familyNote { border-left: 1px solid #e5e5e5; padding-left: var(--space-7); }
+.familyNum { font-size: 13px; font-weight: 600; color: #20807b; font-variant-numeric: tabular-nums; }
+.familyTitle { font: 600 1.375rem/1.15 var(--font-display); letter-spacing: -0.01em; color: #111; margin: 0; }
+.familyText { font-size: 1rem; line-height: 1.6; color: #4a4a47; margin: 0; max-width: 46ch; }
+
+.familySign {
+  margin-top: var(--space-8);
+  padding-top: var(--space-6);
+  border-top: 1px solid #e5e5e5;
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-3) var(--space-6);
+}
+.familySignLabel { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: #6b6b66; margin: 0; }
+.familyNames { font: 500 1.0625rem/1.6 var(--font-display); color: #111; margin: 0; }
+
+@media (max-width: 809.98px) {
+  .familyHeading { margin-bottom: var(--space-8); }
+  .familyGrid { grid-template-columns: minmax(0, 1fr); }
+  .familyNote, .familyNote + .familyNote { padding: var(--space-6) 0; border-left: 0; }
+  .familyNote + .familyNote { border-top: 1px solid #e5e5e5; }
+}

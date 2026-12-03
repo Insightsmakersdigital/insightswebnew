@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { initialsAvatar } from "../data/site";
+import StoryPlayer from "./StoryPlayer";
 
 // Instagram-replica case-study presentation, used only for work items in
 // the Social Media Marketing /work section. Adapted from a reference
@@ -52,6 +53,11 @@ const styles = `
   border: 3px solid #000; overflow: hidden;
 }
 .ig-avatar-inner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* the profile picture opens the story viewer (see StoryPlayer) */
+button.ig-avatar-ring { border: none; cursor: pointer; display: block; transition: transform 160ms ease-out; }
+button.ig-avatar-ring:hover { transform: scale(1.03); }
+button.ig-avatar-ring:active { transform: scale(0.96); }
+button.ig-avatar-ring:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
 .ig-profile-stats { display: flex; flex: 1; justify-content: space-around; text-align: center; }
 .ig-stat-num { font-size: 17px; font-weight: 600; line-height: 1.1; }
@@ -242,6 +248,9 @@ const ImagePlaceholderIcon = () => (
 // MAX_CAROUSEL_SLIDES). None of that needs declaring in data -- the
 // lightbox just probes for those files when it opens and swipes through
 // whichever ones actually exist.
+// How many posts a story plays through.
+const STORY_LENGTH = 5;
+
 const MAX_CAROUSEL_SLIDES = 10; // Instagram's own real cap on images per post
 
 function carouselCandidates(base: string) {
@@ -323,6 +332,7 @@ export default function InstagramCaseStudy({
   const [slideIndex, setSlideIndex] = useState(0);
   const [carouselCells, setCarouselCells] = useState<Set<number>>(new Set());
   const touchStartX = useRef<number | null>(null);
+  const [story, setStory] = useState<string[] | null>(null);
   // Empty image-holder cells until real post images are supplied per
   // client -- 12 (4 rows) so the grid reads as a full profile, not a
   // half-empty one.
@@ -412,6 +422,19 @@ export default function InstagramCaseStudy({
     }
   }, [activeVideo]);
 
+  // Story: a random handful of this client's own posts (images, plus reel
+  // thumbnails if there aren't enough images), reshuffled on every open.
+  // Done on click, not render, so server and client markup always match.
+  const openStory = () => {
+    const images = cells.filter((c): c is string => typeof c === "string" && !failedCells.has(cells.indexOf(c)));
+    const thumbs = cells.flatMap((c) => (c && typeof c === "object" ? [c.thumbnail] : []));
+    const pool = images.length >= STORY_LENGTH ? images : [...images, ...thumbs];
+    const shuffled = [...pool].sort(() => Math.random() - 0.5).slice(0, STORY_LENGTH);
+    if (shuffled.length > 0) setStory(shuffled);
+  };
+  const avatarImg = logoFailed ? initialsAvatar(displayName, tint) : avatarSrc;
+  const hasStory = cells.some((c) => c !== undefined);
+
   return (
     <div className="ig-profile-root">
       <style>{styles}</style>
@@ -429,16 +452,21 @@ export default function InstagramCaseStudy({
         </div>
 
         <div className="ig-profile-top">
-          <div className="ig-avatar-ring">
-            <div className="ig-avatar-inner">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={logoFailed ? initialsAvatar(displayName, tint) : avatarSrc}
-                alt={`${displayName} logo`}
-                onError={() => setLogoFailed(true)}
-              />
-            </div>
-          </div>
+          {(() => {
+            const avatar = (
+              <div className="ig-avatar-inner">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={avatarImg} alt={`${displayName} logo`} onError={() => setLogoFailed(true)} />
+              </div>
+            );
+            return hasStory ? (
+              <button type="button" className="ig-avatar-ring" onClick={openStory} aria-label={`View ${displayName} story`}>
+                {avatar}
+              </button>
+            ) : (
+              <div className="ig-avatar-ring">{avatar}</div>
+            );
+          })()}
           <div className="ig-profile-stats">
             <div>
               <div className="ig-stat-num">{posts ?? "—"}</div>
@@ -588,6 +616,8 @@ export default function InstagramCaseStudy({
           )}
         </div>
       )}
+
+      {story && <StoryPlayer slides={story} name={handle} avatarSrc={avatarImg} onClose={() => setStory(null)} />}
     </div>
   );
 }

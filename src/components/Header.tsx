@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import HoldButton from "./HoldButton";
+import StarBorder from "./StarBorder";
 import DesktopTabs from "./DesktopTabs";
 import MobileNav from "./MobileNav";
 import type { NavItem } from "./navUtils";
@@ -50,27 +50,23 @@ export default function Header({ navItems = DEFAULT_NAV_ITEMS }: { navItems?: Na
             <DesktopTabs navItems={navItems} />
           </div>
           <div className="nav-bubble nav-bubble-cta">
-            <HoldButton
-              doneLabel="welcome"
-              backgroundColor="#000000"
-              fillColor="#1cd0ab"
-              textColor="#f5f5f5"
-              fillTextColor="#ffffff"
-              size="md"
+            <StarBorder
+              as="a"
+              href={WHATSAPP_HREF}
+              target="_blank"
+              rel="noopener noreferrer"
               radius={999}
-              fillDirection="up"
-              holdTime={400}
-              releaseTime={100}
-              pressScale={0.92}
-              wave
-              waveAmplitude={12}
-              glow
-              resetAfter={500}
-              onHold={() => window.open(WHATSAPP_HREF, "_blank", "noopener,noreferrer")}
+              color="#1cd0ab"
+              trailColor="#1cd0ab"
+              backgroundColor="#000000"
+              textColor="#f5f5f5"
+              borderColor="rgba(255, 255, 255, 0.14)"
+              duration={4}
+              glow={0.7}
               className="nav-cta-specular"
             >
               Start a project
-            </HoldButton>
+            </StarBorder>
           </div>
         </div>
       </nav>

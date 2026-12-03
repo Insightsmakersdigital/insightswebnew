@@ -4,8 +4,8 @@ import Footer from "../../components/Footer";
 import RevealHeading from "../../components/RevealHeading";
 import InfiniteMenu from "../../components/InfiniteMenu";
 import TeamHero from "../../components/TeamHero";
-import StatsCascade from "../../components/StatsCascade";
 import { FOUNDERS, ROSTER } from "../../data/site";
+import FamilySection from "./FamilySection";
 import styles from "./team.module.css";
 
 export const metadata: Metadata = {
@@ -13,11 +13,6 @@ export const metadata: Metadata = {
   description: "The people at Insights Marketers: founders and specialists you work with directly, no account manager in between.",
 };
 
-const teamStats = [
-  { label: "Studio founded", value: "2024", emoji: "🥳", from: 2000 },
-  { label: "Projects done", value: "50+", emoji: "🏆" },
-  { label: "Services", value: "12", emoji: "🧰" },
-];
 
 // Photo seeds are presentation-only, so they stay local here rather than
 // living in the shared ROSTER data (see data/site.ts) -- one seed per seat,
@@ -34,10 +29,10 @@ const TEAM_PHOTOS: Record<number, { photo: string; name?: string; role?: string 
   1: { photo: "/images/team/nuhman.png" },
   2: { photo: "/images/team/lisni.png", name: "Lisni", role: "Video Presenter" },
   3: { photo: "/images/team/jibin.png", name: "Jibin", role: "Video Editor" },
-  4: { photo: "/images/team/athul%20krishna.png", name: "Athul Krishna", role: "Tech Lead" },
+  4: { photo: "/images/team/athul%20krishna.png", name: "Athul Krishna", role: "CTO" },
   5: { photo: "/images/team/anupama.png", name: "Anupama", role: "Project Manager" },
-  6: { photo: "/images/team/shafaf.png", name: "Shafaf", role: "Graphic Designer" },
-  7: { photo: "/images/team/sethu.png", name: "Sethu", role: "Operation Manager" },
+  6: { photo: "/images/team/shafaf.png", name: "Shafaf", role: "Senior Graphic Designer" },
+  7: { photo: "/images/team/sethu.png", name: "Karthik Sethu", role: "Head of Operations" },
   8: { photo: "/images/team/ziya.png", name: "Ziya", role: "Content Writer" },
   9: { photo: "/images/team/athul.png", name: "Athul MR", role: "Creative Director" },
   10: { photo: "/images/team/anand.png", name: "Anand", role: "Business Development Head" },
@@ -64,14 +59,17 @@ const funLines = [
   "Turns your story into a plan the market notices.", // Nuhman, CMO
   "The face and voice that put your brand on camera.", // Lisni, Video Presenter
   "Cuts raw footage into videos people watch to the end.", // Jibin, Video Editor
-  "Builds the site and keeps it fast, secure and live.", // Athul Krishna, Tech Lead
+  "Owns the tech: every site, app and system we ship, built to last.", // Athul Krishna, CTO
   "Keeps every project on schedule and everyone in the loop.", // Anupama, Project Manager
-  "Designs the visuals that make your brand look sharp.", // Shafaf, Graphic Designer
-  "Runs the day-to-day so every delivery lands on time.", // Sethu, Operation Manager
+  "Designs the visuals that make your brand look sharp.", // Shafaf, Senior Graphic Designer
+  "Runs operations end to end, so every delivery lands on time.", // Karthik Sethu, Head of Operations
   "Writes the words that make your audience act.", // Ziya, Content Writer
   "Shapes the big idea and the look behind every campaign.", // Athul MR, Creative Director
   "Finds new clients and grows partnerships for the studio.", // Anand, Business Development Head
 ];
+// Everyone on the team who's named, in roster order, for the sign-off.
+const familyNames = roster.filter((r) => r.filled && r.name).map((r) => r.name!);
+
 let openSeatCount = 0;
 const menuItems = roster.map((r, i) => ({
   image: r.photo,
@@ -124,15 +122,7 @@ export default function TeamPage() {
           </div>
         </section>
 
-        <section className="team panel-light">
-          <div className="wrap">
-            <div className="eyebrow-row">
-              <span className="section-index">03</span>
-              <p className="eyebrow">In numbers</p>
-            </div>
-            <StatsCascade stats={teamStats} />
-          </div>
-        </section>
+        <FamilySection names={familyNames} />
       </main>
 
       <Footer />

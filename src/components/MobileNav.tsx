@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import HoldButton from "./HoldButton";
+import StarBorder from "./StarBorder";
 import { CONTACT, SITE_SHORT, PILLARS, servicesByPillar } from "../data/site";
 import { isCurrent, type NavItem } from "./navUtils";
 
@@ -148,26 +148,23 @@ export default function MobileNav({ navItems, whatsappHref }: { navItems: NavIte
           })}
         </nav>
         <div className="nav-mobile-footer">
-          <HoldButton
-            backgroundColor="#111111"
-            fillColor="#00c951"
-            textColor="#f6f6f6"
-            fillTextColor="#0f0f0f"
-            size="lg"
+          <StarBorder
+            as="a"
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
             radius={999}
-            fillDirection="right"
-            holdTime={600}
-            releaseTime={150}
-            pressScale={0.97}
-            wave
-            waveAmplitude={10}
-            glow
-            resetAfter={400}
-            onHold={() => window.open(whatsappHref, "_blank", "noopener,noreferrer")}
+            color="#00c951"
+            trailColor="#00c951"
+            backgroundColor="#111111"
+            textColor="#f6f6f6"
+            borderColor="rgba(255, 255, 255, 0.14)"
+            duration={5}
+            glow={0.7}
             className="nav-mobile-cta"
           >
             Start a project
-          </HoldButton>
+          </StarBorder>
           <div className="nav-mobile-contact">
             <a href={`tel:${CONTACT.phones[0].replace(/\s/g, "")}`}>Call us</a>
             <a href={`mailto:${CONTACT.email}`}>Email us</a>

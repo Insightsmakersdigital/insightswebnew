@@ -75,7 +75,8 @@
   font-weight: 700;
   font-size: clamp(1.5rem, 1rem + 2vw, 2.5rem);
   line-height: 1.05;
-  color: var(--text);
+  /* Insights brand teal for each person's name and role */
+  color: #20807b;
   margin: 0;
 }
 
@@ -84,7 +85,7 @@
   line-height: var(--lh-label);
   letter-spacing: 0.03em;
   text-transform: uppercase;
-  color: var(--text-faint);
+  color: #20807b;
   margin: 0;
 }
 
@@ -95,7 +96,7 @@
   left: 1em;
   right: 1em;
   bottom: 1.4em;
-  color: var(--text-dim);
+  color: #20807b;
   font-size: var(--fs-label);
   line-height: var(--lh-label);
   letter-spacing: 0.02em;
