@@ -1406,6 +1406,64 @@ export const WORK_ITEMS: WorkItem[] = [
        }, // post 9 becomes a video/reel instead of an image
     },
   },
+  {
+    slug: "palqar",
+    name: "Palqar",
+    project: "SMM for Palqar",
+    services: ["social-media-marketing"],
+    result: "Case study write-up coming soon",
+    tint: "357 66% 48%",
+    category: "smm",
+    caseStudy: {
+      challenge: "Case study details to be added.",
+      approach: "Case study details to be added.",
+      outcome: "Case study details to be added.",
+    },
+    instagram: {
+      handle: "@palqar",
+      bio: "Powering Possibilities,Code • Creativity • Conversation • Consulting,Palqar Private Limited 🇮🇳 & Palqar LLC 🇺🇸,Serving 13+ countries ~125+ projects",
+      posts: "29",
+      followers: "60",
+      following: "0",
+      // these post numbers are reels: their Post-N.webp is the thumbnail
+      reels: {
+        3: "https://res.cloudinary.com/drhrjuqsx/video/upload/v1796370439/post-3_rigy2n.mp4",
+        5: "https://res.cloudinary.com/drhrjuqsx/video/upload/v1796370441/post-5_bpfwky.mp4",
+        7: "https://res.cloudinary.com/drhrjuqsx/video/upload/v1796370442/post-7_ujbv6a.mp4",
+        11: "https://res.cloudinary.com/drhrjuqsx/video/upload/v1796370436/post-11_aka8gv.mp4",
+        12: "https://res.cloudinary.com/drhrjuqsx/video/upload/v1796370435/post-12_jqytap.mp4",
+      },
+    },
+  },
+  {
+    // Separate from the "golden-hill" packaging WorkItem -- same client,
+    // different engagement, so it needs its own slug (and image folders).
+    slug: "golden-hill-smm",
+    name: "Golden Hill",
+    project: "SMM for Golden Hill",
+    services: ["social-media-marketing"],
+    result: "Case study write-up coming soon",
+    tint: "158 78% 22%",
+    category: "smm",
+    caseStudy: {
+      challenge: "Case study details to be added.",
+      approach: "Case study details to be added.",
+      outcome: "Case study details to be added.",
+    },
+    instagram: {
+      handle: "@goldenhill_kccs",
+      bio: "Everyday, Made Better.,Farm Fresh Dairy Products,Freshness you can trust",
+      posts: "175",
+      followers: "234",
+      following: "3",
+      reels: {
+        4: "https://res.cloudinary.com/drhrjuqsx/video/upload/v1796380296/Post-4_ringaf.mp4",
+        7: "https://res.cloudinary.com/drhrjuqsx/video/upload/v1796380368/post-7_dnf5xc.mp4",
+        9: "https://res.cloudinary.com/drhrjuqsx/video/upload/v1796380296/post-9_jnh2x4.mp4",
+        12: "https://res.cloudinary.com/drhrjuqsx/video/upload/v1796380295/post-12_iqm854.mp4",
+      },
+    },
+  },
   // Performance Marketing engagements. Every one of these clients also
   // has a separate SMM entry above -- same client, separate paid-media
   // engagement, own section (see WORK_CATEGORIES). Case-study copy and
