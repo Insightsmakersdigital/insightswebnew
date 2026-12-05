@@ -7,21 +7,21 @@ export default function Footer() {
       <div className="wrap footer-inner">
         <div className="footer-brand">
           <Link href="/" className="brand">
-            <img src="/logo.png" alt={SITE_SHORT} className="brand-logo" />
+            <img src="/logo.png" alt={SITE_SHORT} className="brand-logo" width={400} height={120} />
           </Link>
           <p>Digital marketing, branding & web development studio, based in Kerala.</p>
         </div>
 
         <nav className="footer-nav" aria-label="Footer">
           <div>
-            <h4>Studio</h4>
+            <p className="footer-nav-heading">Studio</p>
             <Link href="/about">About</Link>
             <Link href="/work">Work</Link>
             <Link href="/services">Services</Link>
             <Link href="/contact">Contact</Link>
           </div>
           <div>
-            <h4>Socials</h4>
+            <p className="footer-nav-heading">Socials</p>
             {SOCIAL_LINKS.map((social) => (
               <a href={social.href} target="_blank" rel="noopener noreferrer" key={social.href}>
                 {social.label}
@@ -29,7 +29,7 @@ export default function Footer() {
             ))}
           </div>
           <div>
-            <h4>Legal</h4>
+            <p className="footer-nav-heading">Legal</p>
             <Link href="/privacy-policy">Privacy policy</Link>
             <Link href="/terms-of-service">Terms of service</Link>
           </div>

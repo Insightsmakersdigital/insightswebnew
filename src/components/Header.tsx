@@ -44,7 +44,7 @@ export default function Header({ navItems = DEFAULT_NAV_ITEMS }: { navItems?: Na
       <nav className="nav-desktop" aria-label="Primary">
         <div className="nav-island nav-cluster">
           <Link href="/" className="nav-bubble nav-bubble-logo">
-            <img src="/logo.png" alt={SITE_SHORT} />
+            <img src="/logo.png" alt={SITE_SHORT} width={400} height={120} />
           </Link>
           <div className="nav-bubble nav-bubble-tabs">
             <DesktopTabs navItems={navItems} />

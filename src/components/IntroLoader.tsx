@@ -36,6 +36,12 @@ export default function IntroLoader({ brand }: { brand: string }) {
     ranRef.current = true;
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Phones skip the intro entirely (also hidden in CSS, so the overlay
+    // never covers the first paint): on a slow phone the sequence can't
+    // start until the JS bundle and fonts arrive, which kept the hero
+    // hidden for seconds and made it the slowest thing on the page
+    // (PageSpeed mobile LCP). Same breakpoint as the hero's phone layout.
+    const isPhone = window.matchMedia("(max-width: 767.98px)").matches;
     const easeReveal = [0.75, 0, 0.25, 1] as const;
     const easeSweep = [0.76, 0, 0.24, 1] as const;
     const easeHandoff = [0.4, 0, 0.2, 1] as const;
@@ -46,7 +52,7 @@ export default function IntroLoader({ brand }: { brand: string }) {
     const loaderDecoy = document.getElementById("loaderDecoy");
     const heroBrand = document.getElementById("heroBrand");
 
-    if (reduceMotion || !loaderDecoyStage || !loaderText || !loaderDecoy || !heroBrand || !loader) {
+    if (reduceMotion || isPhone || !loaderDecoyStage || !loaderText || !loaderDecoy || !heroBrand || !loader) {
       setVisible(false);
       return;
     }

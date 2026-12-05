@@ -68,7 +68,7 @@ export default function MobileNav({ navItems, whatsappHref }: { navItems: NavIte
     <div className={`nav-mobile${open ? " is-open" : ""}`} ref={rootRef}>
       <div className="nav-island nav-mobile-bar">
         <Link href="/" className="nav-bubble nav-bubble-logo" onClick={close}>
-          <img src="/logo.png" alt={SITE_SHORT} />
+          <img src="/logo.png" alt={SITE_SHORT} width={400} height={120} />
         </Link>
         <div className="nav-bubble nav-bubble-toggle">
           <button

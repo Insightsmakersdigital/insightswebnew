@@ -32,6 +32,12 @@ export default function SiteChrome() {
   // persistent root layout.
   useEffect(() => {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Phones show the home hero immediately (see the matching rule in
+    // globals.css): waiting for this script to reveal the first screen
+    // was the main cause of the slow mobile LCP. Everything below the
+    // hero keeps its scroll reveal.
+    const isPhone = window.matchMedia("(max-width: 767.98px)").matches;
+    const skip = (el: Element) => isPhone && !!el.closest(".hero");
     const easeReveal = [0.75, 0, 0.25, 1] as const;
     const revealDuration = 0.8;
     const inViewOptions = { amount: 0.15, margin: "0px 0px -8% 0px" } as const;
@@ -55,6 +61,7 @@ export default function SiteChrome() {
 
     if (!reduceMotion) {
       document.querySelectorAll<HTMLElement>(".reveal").forEach((el) => {
+        if (skip(el)) return;
         inView(
           el,
           () => {
@@ -68,7 +75,7 @@ export default function SiteChrome() {
       let lineIndex = 0;
       document.querySelectorAll<HTMLElement>(".reveal-line").forEach((line) => {
         const span = line.querySelector("span");
-        if (!span) return;
+        if (!span || skip(line)) return;
         const delay = (lineIndex++ % 3) * 0.07;
         inView(
           line,
