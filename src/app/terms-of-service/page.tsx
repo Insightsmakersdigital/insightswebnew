@@ -5,6 +5,7 @@ import PageHero from "../../components/PageHero";
 import { SITE_NAME, CONTACT } from "../../data/site";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/terms-of-service/" },
   title: "Terms of Service",
   robots: { index: false, follow: false },
 };

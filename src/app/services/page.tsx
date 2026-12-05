@@ -7,6 +7,7 @@ import { SERVICES } from "../../data/site";
 import styles from "./services.module.css";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/services/" },
   title: "Services",
   description: `${SERVICES.length} disciplines, no boxes to sort through.`,
 };

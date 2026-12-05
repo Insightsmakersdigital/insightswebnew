@@ -47,6 +47,7 @@ export async function generateMetadata({ params }: { params: Promise<{ service: 
   return {
     title: category.label,
     description: `Real ${category.label.toLowerCase()} case studies, from real client engagements.`,
+    alternates: { canonical: `/work/${category.slug}/` },
   };
 }
 

@@ -16,6 +16,7 @@ import AnimatedTooltip from "../components/AnimatedTooltip";
 import { SITE_SHORT, WORK_ITEMS, SERVICES, CONTACT, FOUNDERS, PROCESS, ROSTER, TESTIMONIALS, seededLogo, seededImage } from "../data/site";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/" },
   title: "Design, Branding & Marketing Studio",
 };
 
