@@ -43,9 +43,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     // changing pages, so a new page starts at the top without scrolling there.
     <html lang="en" data-scroll-behavior="smooth">
       <head>
-        {/* Google Tag Manager (container GTM-56828P7D), first in <head> as
+        {/* Google Tag Manager (container GTM-WMW55T7S), first in <head> as
             Google asks, so it's on every statically exported page. */}
-        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-56828P7D"></script>
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WMW55T7S"></script>
         <script
           dangerouslySetInnerHTML={{
             __html: "window.dataLayer = window.dataLayer || [];\nfunction gtag(){dataLayer.push(arguments);}\ngtag('js', new Date());",
