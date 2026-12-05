@@ -5,6 +5,7 @@ import PageHero from "../../components/PageHero";
 import { SITE_NAME, CONTACT } from "../../data/site";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/privacy-policy/" },
   title: "Privacy Policy",
   robots: { index: false, follow: false },
 };

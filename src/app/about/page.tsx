@@ -9,6 +9,7 @@ import { PILLARS, PILLAR_HEADLINES, servicesByPillar } from "../../data/site";
 import styles from "./about.module.css";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/about/" },
   title: "About",
   description: "A Kerala-based studio running marketing, branding, and web development as one system, not three separate vendors.",
 };

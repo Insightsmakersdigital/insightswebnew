@@ -6,6 +6,7 @@ import ContactForm from "../../components/ContactForm";
 import { CONTACT } from "../../data/site";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/contact/" },
   title: "Contact",
   description: "Message Insights Marketers on WhatsApp, phone, or email. A strategist replies within one business day.",
 };

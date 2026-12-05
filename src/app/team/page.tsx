@@ -9,6 +9,7 @@ import FamilySection from "./FamilySection";
 import styles from "./team.module.css";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/team/" },
   title: "Team",
   description: "The people at Insights Marketers: founders and specialists you work with directly, no account manager in between.",
 };

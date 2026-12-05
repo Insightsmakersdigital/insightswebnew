@@ -9,6 +9,7 @@ import DriftWall from "../../components/DriftWall";
 import { WORK_ITEMS, WORK_CATEGORIES, seededImage } from "../../data/site";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/work/" },
   title: "Work",
   description: "Real work, for real clients, organized by discipline -- pick one to see the case studies.",
 };
