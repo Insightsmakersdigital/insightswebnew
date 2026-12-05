@@ -36,11 +36,11 @@ const FEATURED_SLUGS = ["beyond-borders-performance-marketing", "slot-it", "gold
 // Named for the work done (service), not the client, matching this
 // section's client-free titles above.
 const HOME_PROJECT_IMAGES: Partial<Record<string, string>> = {
-  "beyond-borders-performance-marketing": "/images/home-projects/performance-marketing.webp",
-  "slot-it": "/images/home-projects/branding.webp",
-  "golden-hill": "/images/home-projects/package-designing.webp",
-  "arena-animation-thiruvananthapuram": "/images/home-projects/smm.webp",
-  "beyond-borders-web-app": "/images/home-projects/web-app.webp",
+  "beyond-borders-performance-marketing": "/images/home-projects/performance-marketing-cover.webp",
+  "slot-it": "/images/home-projects/brand-identity.webp",
+  "golden-hill": "/images/home-projects/packaging-design.webp",
+  "arena-animation-thiruvananthapuram": "/images/home-projects/social-media-management.webp",
+  "beyond-borders-web-app": "/images/home-projects/web-app-development.webp",
 };
 
 // w.project reads as a full sentence ("Performance marketing for Beyond
