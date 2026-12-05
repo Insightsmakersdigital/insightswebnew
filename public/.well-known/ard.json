@@ -1,0 +1,27 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:insightsmarketers.com:docs:llms-txt",
+      "displayName": "Insights Marketers site guide (llms.txt)",
+      "type": "text/markdown",
+      "url": "https://www.insightsmarketers.com/llms.txt",
+      "description": "Markdown summary of Insights Marketers, a Kerala-based digital marketing, branding and web development studio, with links to every service and case study page.",
+      "representativeQueries": [
+        "what services does Insights Marketers offer",
+        "find a branding and digital marketing studio in Kerala",
+        "show Insights Marketers case studies and client work"
+      ]
+    },
+    {
+      "identifier": "urn:air:insightsmarketers.com:docs:sitemap",
+      "displayName": "Insights Marketers sitemap",
+      "type": "application/xml",
+      "url": "https://www.insightsmarketers.com/sitemap.xml",
+      "description": "XML sitemap listing every public page on www.insightsmarketers.com.",
+      "representativeQueries": [
+        "list all pages on the Insights Marketers website",
+        "find the Insights Marketers contact and services pages"
+      ]
+    }
+  ]
+}

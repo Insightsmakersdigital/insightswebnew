@@ -1,0 +1,41 @@
+# Insights Marketers
+
+> Insights Marketers is a Kerala-based digital marketing, branding, and web development studio, founded in 2024. Marketing, branding, and build are planned and delivered by the same founder-led team, with no account manager in between.
+
+## Main pages
+
+- [Home](https://www.insightsmarketers.com/): overview, selected projects, client testimonials and FAQ
+- [About](https://www.insightsmarketers.com/about/): who we are, what we do, mission and vision
+- [Team](https://www.insightsmarketers.com/team/): founders and the people you work with
+- [Services](https://www.insightsmarketers.com/services/): all services across marketing, branding and build
+- [Work](https://www.insightsmarketers.com/work/): client case studies by discipline
+- [Contact](https://www.insightsmarketers.com/contact/): start a project or book a call
+
+## Services
+
+- [Social Media Marketing](https://www.insightsmarketers.com/services/social-media-marketing/)
+- [Search Engine Optimization](https://www.insightsmarketers.com/services/search-engine-optimization/)
+- [Search Engine Marketing](https://www.insightsmarketers.com/services/search-engine-marketing/)
+- [Content Marketing](https://www.insightsmarketers.com/services/content-marketing/)
+- [Corporate Branding & Identity](https://www.insightsmarketers.com/services/branding/)
+- [Package Designing](https://www.insightsmarketers.com/services/package-designing/)
+- [Graphic Designing](https://www.insightsmarketers.com/services/graphic-designing/)
+- [Website Development](https://www.insightsmarketers.com/services/website-development/)
+- [Video Production](https://www.insightsmarketers.com/services/video-production/)
+- [App Development](https://www.insightsmarketers.com/services/app-development/)
+- [Automations](https://www.insightsmarketers.com/services/automations/)
+- [Custom Software](https://www.insightsmarketers.com/services/custom-software/)
+
+## Work
+
+- [Social Media Marketing case studies](https://www.insightsmarketers.com/work/smm/)
+- [Performance Marketing case studies](https://www.insightsmarketers.com/work/performance-marketing/)
+- [Branding case studies](https://www.insightsmarketers.com/work/branding/)
+- [Web + App Development case studies](https://www.insightsmarketers.com/work/web-app/)
+- [Package Designing case studies](https://www.insightsmarketers.com/work/package-designing/)
+
+## Optional
+
+- [Sitemap](https://www.insightsmarketers.com/sitemap.xml)
+- [Privacy Policy](https://www.insightsmarketers.com/privacy-policy/)
+- [Terms of Service](https://www.insightsmarketers.com/terms-of-service/)

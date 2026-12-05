@@ -181,7 +181,7 @@ main { position: relative; z-index: 0; }
 .loader-text { color: var(--paper); }
 .loader-decoy { color: var(--ink); }
 
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce), (max-width: 767.98px) {
   .loader, .loader-decoy-stage { display: none !important; }
 }
 
@@ -1524,7 +1524,7 @@ section { padding-block: var(--space-16); background: var(--bg); color: var(--te
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   transition: color var(--dur-fast) var(--ease-out);
 }
-.voice-row-meta { font-size: 12px; color: #8a8a85; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.voice-row-meta { font-size: 12px; color: #6b6b66; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .voice-row[aria-pressed="true"] .voice-row-name,
 .voice-row:hover .voice-row-name { color: #111; }
 .voice-row[aria-pressed="true"] .voice-row-meta { color: #6b6b66; }
@@ -1620,7 +1620,7 @@ section { padding-block: var(--space-16); background: var(--bg); color: var(--te
   font-size: 13px; font-weight: 600; color: #111; min-width: 52px; text-align: center;
   font-variant-numeric: tabular-nums;
 }
-.voice-counter .dim { color: #8a8a85; }
+.voice-counter .dim { color: #6b6b66; }
 .voice-nav-btn {
   width: 44px; height: 44px; border-radius: var(--radius-pill);
   display: flex; align-items: center; justify-content: center;
@@ -2596,7 +2596,7 @@ section { padding-block: var(--space-16); background: var(--bg); color: var(--te
 @media (min-width: 810px) { .footer-inner { grid-template-columns: 1.2fr 2fr; } }
 .footer-brand p { color: var(--text-dim); margin-top: var(--space-4); max-width: 32ch; font-size: 0.92rem; }
 .footer-nav { display: grid; gap: var(--space-8); grid-template-columns: repeat(3, 1fr); }
-.footer-nav h4 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-faint); margin-bottom: var(--space-4); font-weight: 600; }
+.footer-nav .footer-nav-heading { font-family: var(--font-display); line-height: 1.05; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-faint); margin-bottom: var(--space-4); font-weight: 600; }
 .footer-nav a { display: block; padding-block: 6px; color: var(--text-dim); font-size: 0.92rem; transition: color var(--dur-fast); }
 .footer-nav a:hover { color: var(--text); }
 
@@ -2621,6 +2621,12 @@ section { padding-block: var(--space-16); background: var(--bg); color: var(--te
    overrides back to fully visible. */
 .reveal { opacity: 0; transform: translateY(var(--reveal-rise)); will-change: opacity, transform; }
 .reveal-line span { transform: translateY(110%); will-change: transform; }
+/* Phones: the home hero is visible from the first paint, not hidden until
+   SiteChrome's reveal script runs (which skips it there too). */
+@media (max-width: 767.98px) {
+  .hero .reveal { opacity: 1; transform: none; }
+  .hero .reveal-line span { transform: none; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .reveal, .reveal-line span { opacity: 1; transform: none; }

@@ -69,6 +69,7 @@ export default function AnimatedTooltip({ items }: Props) {
           <div
             onMouseMove={handleMouseMove}
             className={`avatar-tooltip-circle${item.open ? " avatar-tooltip-circle--open" : ""}`}
+            role="img"
             aria-label={`${item.name}, ${item.designation}`}
           >
             {!item.open && (item.initials ?? "")}
