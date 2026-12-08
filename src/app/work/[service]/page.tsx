@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Header from "../../../components/Header";
+import BreadcrumbData from "../../../components/BreadcrumbData";
 import Footer from "../../../components/Footer";
 import RevealHeading from "../../../components/RevealHeading";
 import WorkGrid from "../../../components/WorkGrid";
@@ -45,8 +46,8 @@ export async function generateMetadata({ params }: { params: Promise<{ service: 
   const category = WORK_CATEGORIES.find((c) => c.slug === service);
   if (!category) return {};
   return {
-    title: category.label,
-    description: `Real ${category.label.toLowerCase()} case studies, from real client engagements.`,
+    title: `${category.label} Work`,
+    description: `${category.label} work by Insights Marketers: case studies from real client projects, from our founder-led studio in Kerala.`,
     alternates: { canonical: `/work/${category.slug}/` },
   };
 }
@@ -74,6 +75,7 @@ export default async function WorkServicePage({ params }: { params: Promise<{ se
   return (
     <>
       <Header />
+      <BreadcrumbData trail={[["Work", "/work/"], [category.label, `/work/${category.slug}/`]]} />
 
       <main id="main">
         <section className="work-hero">

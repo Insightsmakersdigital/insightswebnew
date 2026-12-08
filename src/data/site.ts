@@ -19,6 +19,23 @@ export const CONTACT = {
   whatsapp: "https://wa.me/917012151014",
 };
 
+// Search-result summaries (about 150 characters). The longer descriptions in
+// SERVICES are page copy and get cut off in results.
+export const SERVICE_META: Record<string, string> = {
+  "social-media-marketing": "Social media marketing from Kerala: content strategy, paid campaigns, community engagement and performance audits that bring in qualified leads.",
+  "search-engine-optimization": "SEO services from Kerala: keyword research, technical fixes, on-page and local SEO, Google Business Profile and backlinks for steady organic growth.",
+  "search-engine-marketing": "Google Ads and PPC management: targeted keywords, ad copy built to earn the click and ongoing ROI tuning, so your ad spend brings measurable leads.",
+  "content-marketing": "Content marketing: research, writing and distribution of blogs, newsletters and digital media that build authority and turn readers into customers.",
+  "branding": "Brand identity from a Kerala studio: market research, positioning, logo design, style guides and storytelling that make your business recognisable.",
+  "package-designing": "Packaging design that stands out on the shelf, with print-ready dielines, practical structure and a consistent look across your product range.",
+  "graphic-designing": "Graphic design for logos, brochures, business cards, infographics, marketing collateral and social media graphics.",
+  "website-development": "Website design and development in Kerala: fast, mobile-friendly, SEO-ready sites and online stores, with testing and post-launch support.",
+  "video-production": "Video production: corporate films, UGC, product demos, explainers, testimonials, podcasts and ads made for YouTube, social media and websites.",
+  "app-development": "iOS, Android and cross-platform app development: design, backend, App Store and Play Store submission and post-launch updates.",
+  "automations": "Workflow automation that connects the tools you already use, removes repetitive manual work and keeps data moving between systems.",
+  "custom-software": "Custom software for your own process: internal tools, dashboards, booking systems and full platforms when off-the-shelf software does not fit.",
+};
+
 export const SOCIAL_LINKS = [
   { label: "LinkedIn", href: "https://www.linkedin.com/company/insights-marketers/home/" },
   { label: "Facebook", href: "https://www.facebook.com/insights.marketers/" },
