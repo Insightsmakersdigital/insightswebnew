@@ -9,7 +9,7 @@ import styles from "./services.module.css";
 export const metadata: Metadata = {
   alternates: { canonical: "/services/" },
   title: "Services",
-  description: `${SERVICES.length} disciplines, no boxes to sort through.`,
+  description: `Social media, SEO, ads, branding, packaging, websites, apps and automation: ${SERVICES.length} services from one founder-led studio in Kerala.`,
 };
 
 // Real photography, one file per service slug, dropped in at

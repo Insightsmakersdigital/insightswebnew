@@ -1,11 +1,27 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { SITE_NAME, SITE_DESCRIPTION, SITE_SHORT } from "../data/site";
+import { SITE_NAME, SITE_DESCRIPTION, SITE_SHORT, CONTACT, SOCIAL_LINKS } from "../data/site";
 import SiteChrome from "../components/SiteChrome";
 import IntroLoader from "../components/IntroLoader";
 
 const SITE_URL = "https://www.insightsmarketers.com";
 const DEFAULT_OG_IMAGE = "/og-default.jpg";
+
+// Business details for search engines. Only facts the site already states.
+const ORGANIZATION = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: SITE_NAME,
+  description: SITE_DESCRIPTION,
+  url: `${SITE_URL}/`,
+  logo: `${SITE_URL}/icon.png`,
+  image: `${SITE_URL}${DEFAULT_OG_IMAGE}`,
+  email: CONTACT.email,
+  telephone: CONTACT.phones[0],
+  foundingDate: "2024",
+  address: { "@type": "PostalAddress", addressRegion: "Kerala", addressCountry: "IN" },
+  sameAs: SOCIAL_LINKS.map((link) => link.href.replace(/home\/$/, "")),
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -14,6 +30,8 @@ export const metadata: Metadata = {
     template: `%s — ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
+  // Lets Google show full-size image previews in results and Discover.
+  robots: { "max-image-preview": "large" },
   openGraph: {
     siteName: SITE_NAME,
     type: "website",
@@ -58,6 +76,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             __html: "window.dataLayer = window.dataLayer || [];\nfunction gtag(){dataLayer.push(arguments);}\ngtag('js', new Date());",
           }}
         />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANIZATION) }} />
         {/* Agentic Resource Discovery manifest (public/.well-known/ard.json). */}
         <link rel="ard" href="/.well-known/ard.json" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />

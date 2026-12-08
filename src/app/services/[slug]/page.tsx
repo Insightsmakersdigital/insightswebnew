@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Header from "../../../components/Header";
+import BreadcrumbData from "../../../components/BreadcrumbData";
 import Footer from "../../../components/Footer";
 import PageHero from "../../../components/PageHero";
 import SectionHead from "../../../components/SectionHead";
@@ -10,7 +11,7 @@ import FaqAccordion from "../../../components/FaqAccordion";
 import StatValue from "../../../components/StatValue";
 import IncludedSentence from "../../../components/IncludedSentence";
 import ApproachTrack from "../../../components/ApproachTrack";
-import { SERVICES, servicesByPillar } from "../../../data/site";
+import { SERVICES, servicesByPillar, SERVICE_META, SITE_NAME } from "../../../data/site";
 
 export function generateStaticParams() {
   return SERVICES.map((service) => ({ slug: service.slug }));
@@ -20,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const service = SERVICES.find((s) => s.slug === slug);
   if (!service) return {};
-  return { title: service.title, description: service.description, alternates: { canonical: `/services/${service.slug}/` } };
+  return { title: service.title, description: SERVICE_META[service.slug] ?? service.description, alternates: { canonical: `/services/${service.slug}/` } };
 }
 
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -33,6 +34,20 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   return (
     <>
       <Header />
+      <BreadcrumbData trail={[["Services", "/services/"], [service.title, `/services/${service.slug}/`]]} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Service",
+            name: service.title,
+            description: service.description,
+            url: `https://www.insightsmarketers.com/services/${service.slug}/`,
+            provider: { "@type": "Organization", name: SITE_NAME, url: "https://www.insightsmarketers.com/" },
+          }),
+        }}
+      />
 
       <main id="main" className="service-detail-page">
         <PageHero
