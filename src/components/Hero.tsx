@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
-import TextLoop from "./TextLoop";
+import DitheredLogo from "./DitheredLogo";
 
 interface Stat {
   value: string;
@@ -21,7 +21,6 @@ const RING_CIRCUMFERENCE = (2 * Math.PI * RING_RADIUS).toFixed(2);
 
 export default function Hero({ brand, primaryCta, secondaryCta, stats }: Props) {
   const carouselRef = useRef<HTMLDivElement>(null);
-
   // Stat carousel: one stat visible at a time, auto-advancing every 4000ms,
   // pausable on hover. Slide 0 / dot 0 are already marked is-active in the
   // server-rendered markup below so there's a correct, visible baseline
@@ -103,6 +102,10 @@ export default function Hero({ brand, primaryCta, secondaryCta, stats }: Props) 
   return (
     <section className="hero panel-light" id="top">
       <div className="wrap hero-grid">
+        <div className="hero-logo" aria-hidden="true">
+          <DitheredLogo imageSrc="/icon.png" gridSize={170} scale={1} particleColor="#20807c" scrollScatter={35} />
+        </div>
+
         <div className="hero-main">
           <h1 className="hero-brand" id="heroBrand">
             <span className="reveal-line">
@@ -146,25 +149,6 @@ export default function Hero({ brand, primaryCta, secondaryCta, stats }: Props) 
               ))}
             </div>
             <div className="hero-stat-display">
-              <div className="hero-stat-bg-loop" aria-hidden="true">
-                <TextLoop
-                  text="mark your signature"
-                  shape="wave"
-                  speed={120}
-                  direction="forward"
-                  separator=""
-                  curviness={90}
-                  fontSize={46}
-                  fontWeight={800}
-                  letterSpacing={3.5}
-                  uppercase
-                  color="#b9b9b9"
-                  ribbon
-                  ribbonColor="#e6e6e6"
-                  ribbonWidth={48}
-                  pauseOnHover={false}
-                />
-              </div>
               {stats.map((stat, i) => (
                 <div className={`hero-stat-slide${i === 0 ? " is-active" : ""}`} data-stat-slide key={i}>
                   <span className="hero-stat-value">{stat.value}</span>
