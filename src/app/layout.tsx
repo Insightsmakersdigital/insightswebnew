@@ -43,6 +43,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     // changing pages, so a new page starts at the top without scrolling there.
     <html lang="en" data-scroll-behavior="smooth">
       <head>
+        {/* The server answers on both hostnames, so send the bare domain to the
+            canonical www one. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `if(location.hostname==="insightsmarketers.com")location.replace("${SITE_URL}"+location.pathname+location.search+location.hash)`,
+          }}
+        />
         {/* Google Tag Manager (container GTM-WMW55T7S), first in <head> as
             Google asks, so it's on every statically exported page. */}
         <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WMW55T7S"></script>
