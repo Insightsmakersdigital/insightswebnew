@@ -647,11 +647,25 @@ section, footer { position: relative; }
   gap: var(--space-12);
 }
 .hero-main, .hero-aside { grid-column: 1 / -1; }
+.hero-grid { position: relative; }
 @media (min-width: 810px) {
   .hero-grid { align-items: end; }
   .hero-main { grid-column: 1 / 4; }
   .hero-aside { grid-column: 4; }
 }
+
+/* Below desktop the mark sits small under the text, sharing the stats' row
+   so it adds no height. From 1180px there's room beside the brand. */
+.hero-main { grid-row: 1; }
+.hero-logo { grid-column: 1 / -1; grid-row: 2; justify-self: start; align-self: end; width: 170px; height: 160px; margin-left: calc(-1 * var(--space-4)); }
+@media (max-width: 809.98px) {
+  .hero-aside { grid-row: 2; align-self: end; justify-self: end; width: calc(100% - 160px); }
+}
+@media (min-width: 1180px) {
+  .hero-logo { position: absolute; grid-column: auto; grid-row: auto; left: 69%; top: 50%; width: min(26vw, 460px); height: auto; aspect-ratio: 1; margin: 0; transform: translate(-50%, -50%); }
+}
+.dithered-logo { position: relative; width: 100%; height: 100%; }
+.dithered-logo-canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; touch-action: pan-y; }
 
 .eyebrow {
   display: inline-block;
@@ -719,23 +733,6 @@ section, footer { position: relative; }
   position: relative; width: 100%; height: 84px;
   margin-top: 24px; padding-top: var(--space-5);
   border-top: 1px solid var(--hairline);
-}
-/* mobile-only quiet background layer behind the "12+ brands partnered"
-   stat -- full-bleed (breaks out of .wrap's side padding via the 100vw/
-   -50% trick) and vertically centered on the stat box; .hero's own
-   overflow:hidden is what actually clips it back to the viewport width,
-   so this never introduces horizontal scroll. Hidden entirely above
-   767.98px -- desktop keeps the stat carousel as-is. */
-.hero-stat-bg-loop { display: none; }
-@media (max-width: 767.98px) {
-  .hero-stat-bg-loop {
-    display: flex; align-items: center; justify-content: center;
-    position: absolute; z-index: 0; pointer-events: none;
-    top: 50%; left: 50%; width: 100vw; height: 100px;
-    transform: translate(-50%, -50%);
-    overflow: hidden;
-  }
-  .hero-stat-slide { z-index: 1; }
 }
 .hero-stat-slide {
   position: absolute; left: 0; right: 0; bottom: 0;
