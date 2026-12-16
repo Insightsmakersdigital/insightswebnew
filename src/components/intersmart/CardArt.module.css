@@ -1,0 +1,93 @@
+/* Looping illustrations for the eight "Advantage" cards. Each loop moves in the
+   first part of its cycle, then rests, so the grid never feels busy. */
+
+.art {
+  display: block;
+  width: 76px;
+  height: 76px;
+  margin-bottom: 14px;
+  overflow: visible;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.box:hover .art {
+  transform: translateY(-4px) scale(1.1) rotate(-3deg);
+}
+
+.art * {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.pop { animation: pop 2.8s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; }
+.rise { transform-origin: bottom !important; animation: rise 3.6s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; }
+.wave { transform-origin: left !important; animation: wave 2.4s ease-in-out infinite; }
+.float { animation: float 3.2s ease-in-out infinite; }
+.spin { animation: spin 9s linear infinite; }
+.type { transform-origin: left !important; animation: type 3.6s cubic-bezier(0.2, 0, 0, 1) infinite; }
+.blink { animation: blink 1s steps(2, start) infinite; }
+.scroll { animation: scroll 4s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+.ripple { animation: ripple 2.4s ease-out infinite; }
+.seek { animation: seek 4s ease-in-out infinite; }
+.hop { animation: hop 1.4s ease-in-out infinite; }
+.ring { transform-origin: 50% 100% !important; animation: ring 3s ease-in-out infinite; }
+.draw { stroke-dasharray: 1; animation: draw 3.2s ease-in-out infinite; }
+
+@keyframes pop {
+  0%, 40%, 100% { transform: scale(1); }
+  15% { transform: scale(1.25); }
+}
+@keyframes rise {
+  0% { transform: scaleY(0.85); }
+  30%, 85% { transform: scaleY(1); }
+  100% { transform: scaleY(0.85); }
+}
+@keyframes wave {
+  0%, 60%, 100% { transform: rotate(0); }
+  15%, 45% { transform: rotate(12deg) skewY(-6deg); }
+  30% { transform: rotate(-6deg); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes type {
+  0% { transform: scaleX(0); }
+  30%, 90% { transform: scaleX(1); }
+  100% { transform: scaleX(0); }
+}
+@keyframes blink { to { visibility: hidden; } }
+@keyframes scroll {
+  0%, 20%, 100% { transform: translateY(0); }
+  45%, 75% { transform: translateY(-14px); }
+}
+@keyframes ripple {
+  0% { transform: scale(0.3); opacity: 1; }
+  60%, 100% { transform: scale(1.8); opacity: 0; }
+}
+@keyframes seek {
+  0%, 100% { transform: translate(0, 0); }
+  30% { transform: translate(-10px, 6px); }
+  65% { transform: translate(5px, 8px); }
+}
+@keyframes hop {
+  0%, 60%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-4px); }
+}
+@keyframes ring {
+  0%, 55%, 100% { transform: rotate(0); }
+  62%, 76% { transform: rotate(14deg); }
+  69%, 83% { transform: rotate(-14deg); }
+}
+@keyframes draw {
+  0% { stroke-dashoffset: 1; }
+  35%, 100% { stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .art,
+  .art * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
