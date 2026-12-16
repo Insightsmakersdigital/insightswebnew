@@ -1,0 +1,36 @@
+/* Wide screens: the drawing sits behind the headline. Below 1024px a narrow
+   drawing takes its own strip under the headline, so the text stays clear. */
+.wide,
+.narrow {
+  overflow: visible;
+  pointer-events: none;
+  height: auto;
+  width: 100%;
+}
+.wide {
+  position: absolute;
+  left: 0;
+  top: -52px;
+}
+.narrow {
+  max-width: 440px;
+  margin-top: 4px;
+}
+.line { stroke-dasharray: 1; animation: draw 1.6s cubic-bezier(0.4, 0, 0.2, 1) 0.3s both; }
+.area { animation: fade 1.2s ease-out 1.2s both; }
+
+@keyframes draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes fade {
+  from { opacity: 0; }
+}
+
+/* CSS wins over the SVG animations: show one still bubble and no moving dots. */
+@media (prefers-reduced-motion: reduce) {
+  .line, .area { animation: none; }
+  .visitors, .halo, .toast { display: none; }
+  .toast.first { display: inline; opacity: 1; }
+  .toast * { transform: none; }
+}

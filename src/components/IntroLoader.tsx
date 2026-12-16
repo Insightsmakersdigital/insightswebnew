@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { animate as rawAnimate } from "motion";
 
 const animate = rawAnimate as unknown as (
@@ -30,6 +31,10 @@ const animate = rawAnimate as unknown as (
 export default function IntroLoader({ brand }: { brand: string }) {
   const [visible, setVisible] = useState(true);
   const ranRef = useRef(false);
+  // The /apply ad landing pages never show the intro: paid visitors should
+  // see the offer at once, and the overlay is in the server HTML so it would
+  // cover the page until the script loads.
+  const skipIntro = (usePathname() ?? "").match(/^\/landing\//) !== null;
 
   useEffect(() => {
     if (ranRef.current) return;
@@ -107,7 +112,7 @@ export default function IntroLoader({ brand }: { brand: string }) {
     return () => window.clearTimeout(safety);
   }, []);
 
-  if (!visible) return null;
+  if (!visible || skipIntro) return null;
 
   return (
     <>
