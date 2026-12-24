@@ -67,33 +67,6 @@ function ReelViewer() {
   );
 }
 
-const appShots = [
-  ["webapp/beyond-borders-web-app/dashboard.webp", "Beyond Borders: dashboard"],
-  ["webapp/beyond-borders-web-app/students.webp", "Beyond Borders: students"],
-  ["webapp/beyond-borders-web-app/payments.webp", "Beyond Borders: payments"],
-  ["webapp/ikon-engineering/home-1.webp", "IKON Engineering website"],
-  ["webapp/dezwell-website/home-1.webp", "Dezwell website"],
-] as const;
-
-/** Our own websites and app screens, one at a time. */
-function ShotViewer() {
-  const [at, setAt] = useState(0);
-  const go = (step: number) => setAt((v) => (v + step + appShots.length) % appShots.length);
-  const arrow = "grid h-[40px] w-[40px] shrink-0 place-items-center rounded-full border border-[#cfd3da] bg-white text-[18px] transition-colors hover:border-black hover:bg-black hover:text-white";
-  return (
-    <div className="mx-auto mt-8 w-full max-w-[460px] shrink-0 lg:mx-0 lg:w-[420px]">
-      <div className="card p-2">
-        <img key={at} src={I(appShots[at][0])} alt={appShots[at][1]} className={`wc-fade h-[380px] w-full rounded-[16px] bg-[#0b3a2d] ${appShots[at][0].includes("beyond-borders") ? "object-contain" : "object-cover object-left-top"}`} />
-      </div>
-      <div className="mt-4 flex items-center justify-between gap-3">
-        <button type="button" onClick={() => go(-1)} aria-label="Previous project" className={arrow}>←</button>
-        <p className="text-center text-[14px]">{appShots[at][1]}</p>
-        <button type="button" onClick={() => go(1)} aria-label="Next project" className={arrow}>→</button>
-      </div>
-    </div>
-  );
-}
-
 export function Services() {
   const { page, services, serviceFacts, servicesTitle } = useLanding();
   const [tab, setTab] = useState(0);
@@ -106,7 +79,7 @@ export function Services() {
       <div className="ism-wrap relative">
         <Title>{servicesTitle}</Title>
         <div className="lg:flex lg:items-start lg:gap-[39px]">
-        {page === "web-app" ? <ShotViewer /> : <ReelViewer />}
+        <ReelViewer />
         <div className="mt-[56px] min-w-0 flex-1 lg:mt-8">
           <h3 className="text-[clamp(40px,11vw,64px)] font-normal leading-none">{s.title}</h3>
           <div role="tablist" className="mt-6 flex flex-wrap gap-3">
@@ -148,8 +121,8 @@ export function Services() {
             <div className="card flex items-center gap-6 px-5 py-4">
               <div><b className="block text-[22px]">60+</b>Brands</div>
               <div className="border-l border-[#ddd] pl-4">
-                <b className="block text-[22px]">{page === "web-app" ? "2" : "9"}</b>
-                {page === "web-app" ? "App platforms" : "Disciplines"}
+                <b className="block text-[22px]">{page === "web-app" ? "2" : "6"}</b>
+                {page === "web-app" ? "App platforms" : "Channels"}
               </div>
             </div>
           </div>
@@ -255,7 +228,7 @@ function Spotlight() {
           <figcaption className="mt-5 text-[15px]"><b>{q.name}</b>, <span className="text-[#555]">{q.company}</span></figcaption>
         </div>
       </figure>
-      <div className="mt-4 flex gap-3 overflow-x-auto pb-2">
+      <div className="mt-4 flex flex-wrap justify-center gap-2">
         {testimonials.map((v, i) => (
           <button
             key={v.name + v.company}
@@ -263,7 +236,7 @@ function Spotlight() {
             onClick={() => setAt(i)}
             aria-label={`${v.name}, ${v.company}`}
             aria-current={i === at}
-            className={`grid h-[64px] w-[96px] shrink-0 place-items-center rounded-[12px] border bg-white p-2 transition-all ${i === at ? "border-black" : "border-[#e6e6e6] opacity-45 hover:opacity-100"}`}
+            className={`grid h-[52px] w-[76px] place-items-center rounded-[12px] border bg-white p-2 transition-all ${i === at ? "border-black" : "border-[#e6e6e6] opacity-45 hover:opacity-100"}`}
           >
             <img src={v.logo} alt="" className="max-h-full max-w-full object-contain" />
           </button>
@@ -277,13 +250,8 @@ const stag = (i: number) => ({ "--i": i }) as React.CSSProperties;
 
 export function WhyChoose() {
   const c = useLanding();
-  const { testimonials, partners, pillars, trust, whyTabs, results, different, industries } = c;
-  const logoGrid = partners.slice(0, 6);
+  const { pillars, trust, whyTabs, results, different, industries } = c;
   const [tab, setTab] = useState(0);
-  const [t, setT] = useState(0);
-  const q = testimonials[t];
-  const next = () => setT((t + 1) % testimonials.length);
-  const prev = () => setT((t - 1 + testimonials.length) % testimonials.length);
   return (
     <section id="WhyChoose" className="bg-[#faf8f6] py-[80px]">
       <div className="ism-wrap">
@@ -311,31 +279,7 @@ export function WhyChoose() {
               <p className="wc-item mt-4 max-w-[560px] text-[13px] font-light leading-[1.6]" style={stag(1)}>
                 {trust}
               </p>
-              {c.page === "web-app" ? <Spotlight /> : (
-              <div className="mt-8 grid gap-5 lg:grid-cols-[270px_1fr]">
-                <div className="wc-item wc-card relative h-[365px] rounded-[10px] border border-[#e6e6e6] bg-white p-5" style={stag(2)}>
-                  <div className="flex items-start justify-between">
-                    <span className="text-[64px] font-black leading-[0.8]">”</span>
-                    <span className="flex gap-3">
-                      <button aria-label="Previous testimonial" onClick={prev} className="grid h-[30px] w-[42px] place-items-center rounded-full bg-[#e6e6e6] transition-all duration-200 hover:bg-[#d6d6d6] active:scale-90">←</button>
-                      <button aria-label="Next testimonial" onClick={next} className="grid h-[30px] w-[42px] place-items-center rounded-full bg-[#e6e6e6] transition-all duration-200 hover:bg-[#d6d6d6] active:scale-90">→</button>
-                    </span>
-                  </div>
-                  <p key={t} className="wc-fade mt-4 h-[196px] overflow-hidden text-[12px] font-light leading-[1.5]">“{q.quote}”</p>
-                  <div key={`a${t}`} className="wc-fade absolute bottom-4 left-5 flex items-center gap-3 text-[13px] leading-tight">
-                    <img src={q.logo} alt="" className="h-9 w-9 rounded-full bg-[#eee] object-contain" />
-                    <span>{q.name}<br /><span className="text-[#555]">{q.company}</span></span>
-                  </div>
-                </div>
-                <div className="wc-item grid h-[365px] grid-cols-2 overflow-hidden rounded-[10px] border border-[#e6e6e6]" style={stag(3)}>
-                  {logoGrid.map((l, i) => (
-                    <div key={l} className={`grid place-items-center border-[#e6e6e6] p-6 ${i % 2 === 0 ? "border-r" : ""} ${i < 4 ? "border-b" : ""}`}>
-                      <img src={I(l)} alt="" className="max-h-[70px] max-w-[110px] object-contain opacity-80 transition-all duration-300 hover:scale-105 hover:opacity-100" />
-                    </div>
-                  ))}
-                </div>
-              </div>
-              )}
+              <Spotlight />
             </>
           )}
           {tab === 1 && (

@@ -27,7 +27,6 @@ export const marketingContent: LandingContent = {
     { to: 6, suffix: "", label: "channels, one plan", art: 10 },
   ],
   founderLine: ["Strategy by the ", "founders", "Your campaigns never get handed down."],
-  founder: { img: "team/nuhman.webp", name: "Nuhman Daris", role: "Chief Marketing Officer" },
   partnersTitle: "Feeds we run and brands we have shaped.",
   partners: [
     "logos/arena-animation-kannur.webp", "logos/arena-animation-thrissur.webp", "logos/arena-animation-thiruvananthapuram.webp",
@@ -199,7 +198,7 @@ export const marketingContent: LandingContent = {
       smallLabel: "Logo, identity and style",
     },
   ],
-  trust: "Trusted by growing brands across Kerala and the Gulf, from education to engineering to retail.",
+  trust: "Trusted by growing brands across Kerala and the Gulf. 60+ brands since 2024, from education to engineering to retail.",
   pillars: [
     ["Marketing", ["Social Media Marketing", "Search Engine Optimization", "Search Engine Marketing (PPC)", "Content Marketing"]],
     ["Branding", ["Corporate Branding & Identity", "Package Designing", "Graphic Designing"]],
@@ -217,6 +216,7 @@ export const marketingContent: LandingContent = {
     ["", "One Look Everywhere", "Feed, ad, pack and signboard follow one style guide.", 10],
   ],
   aboutLabel: "About your business",
+  popupLine: "Tell us about your business. We will call you back and show you how we would reach your buyers.",
   faqs: [
     { q: "What does 360 degree marketing mean?", a: "Social media, search, paid ads, content, video and branding planned as one, so each channel supports the others instead of being run by separate vendors." },
     { q: "What happens after I send my details?", a: "Someone from our team calls or messages you on WhatsApp within one business day, asks about your business, and tells you what we would do first." },

@@ -10,8 +10,9 @@ import { SpeakExperts, Faq, Company, Footer, FloatingCta } from "../../../compon
 // Paid-traffic landing page: kept out of search results and the sitemap.
 export const metadata: Metadata = {
   alternates: { canonical: "/landing/marketing/" },
-  title: "360° marketing in Kochi",
-  description: "Social media, performance marketing and branding from one studio in Kochi, run directly by the founders. Book a free strategy call.",
+  title: "Digital Marketing Company in Kochi",
+  description:
+    "Kochi digital marketing agency: social media, performance ads, SEO, video and branding for businesses in Kerala and the Gulf, run by the founders.",
   robots: { index: false, follow: false },
 };
 

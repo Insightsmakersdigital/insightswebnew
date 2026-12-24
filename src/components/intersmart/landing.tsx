@@ -20,7 +20,6 @@ export type LandingContent = {
   heroShots: readonly { src: string; label: string; fit: string }[];
   heroStats: readonly { to: number; suffix: string; label: string; art: number }[];
   founderLine: readonly [string, string, string];
-  founder: { img: string; name: string; role: string };
   partnersTitle: string;
   failsLine: readonly [string, string, string];
   servicesTitle: string;
@@ -52,6 +51,7 @@ export type LandingContent = {
   // [number, heading, body, drawing in CardArt]
   advantages: readonly (readonly [string, string, string, number])[];
   aboutLabel: string;
+  popupLine: string;
   faqs: readonly { q: string; a: string }[];
   faqBanner: string;
   seoCopy: readonly { tag: string; text: string }[];

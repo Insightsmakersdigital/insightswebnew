@@ -85,17 +85,15 @@ function ExpertForm({ submitLabel = "Submit Now", compact = false }: { submitLab
         <input required type="text" name="name" className="field" />
       </label>
       {!compact && (
-        <>
-          <label className="block text-[13px] text-white">
-            Business Email
-            <input type="email" name="email" className="field" />
-          </label>
-          <label className="block text-[13px] text-white">
-            {aboutLabel}
-            <textarea name="about" rows={2} className="field resize-none" />
-          </label>
-        </>
+        <label className="block text-[13px] text-white">
+          Business Email
+          <input type="email" name="email" className="field" />
+        </label>
       )}
+      <label className="block text-[13px] text-white">
+        {aboutLabel}
+        <textarea name="about" rows={2} className="field resize-none" />
+      </label>
       <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       {error && <p role="alert" className="text-[13px] text-[#ff8a8a]">{error}</p>}
       <button
@@ -110,7 +108,7 @@ function ExpertForm({ submitLabel = "Submit Now", compact = false }: { submitLab
 }
 
 export function SpeakExperts() {
-  const { page, whatsapp, expert, founder } = useLanding();
+  const { whatsapp, expert } = useLanding();
   return (
     <section id="SheduleMeeting" className="bg-[#faf8f6] pb-[80px] pt-[110px]">
       <div className="ism-wrap grid items-end gap-10 lg:grid-cols-[1fr_1fr]">
@@ -121,14 +119,6 @@ export function SpeakExperts() {
           </h2>
           <p className="mt-3 text-[13px] font-light">{expert.line}</p>
           <div className="mt-8 flex flex-wrap gap-[15px]">
-            {page === "marketing" && (
-              <div className="relative h-[237px] w-[190px] shrink-0 overflow-hidden rounded-2xl bg-black">
-                <img src={I(founder.img)} alt={founder.name} className="h-full w-full object-cover" />
-                <p className="absolute bottom-3 left-3 text-[14px] leading-tight text-white">
-                  <b>{founder.name}</b><br /><span className="font-light">{founder.role}</span>
-                </p>
-              </div>
-            )}
             <div
               className="flex-1 rounded-2xl bg-black p-9 text-white"
               style={{ minWidth: 260, minHeight: 237 }}
@@ -286,7 +276,7 @@ export function Footer() {
 }
 
 export function FloatingCta() {
-  const { page, whatsapp, expert } = useLanding();
+  const { whatsapp, expert, popupLine } = useLanding();
   const [open, setOpen] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
 
@@ -297,9 +287,8 @@ export function FloatingCta() {
     if (!open && d.open) d.close();
   }, [open]);
 
-  // Web-app page only: quote buttons open the popup, and it opens by itself on every page load.
+  // Quote buttons open the popup, and it opens by itself on every page load.
   useEffect(() => {
-    if (page !== "web-app") return;
     const onClick = (e: MouseEvent) => {
       if (!(e.target as Element).closest?.('a[href="#SheduleMeeting"]')) return;
       e.preventDefault();
@@ -314,7 +303,7 @@ export function FloatingCta() {
       clearTimeout(timer);
       document.removeEventListener("click", onClick);
     };
-  }, [page]);
+  }, []);
 
   return (
     <>
@@ -344,12 +333,13 @@ export function FloatingCta() {
         ref={dialog}
         onClose={() => setOpen(false)}
         aria-label={expert.form}
-        className="m-auto w-[calc(100%-32px)] max-w-[420px] rounded-2xl bg-black p-8 backdrop:bg-black/60"
+        className="m-auto max-h-[calc(100dvh-32px)] w-[calc(100%-32px)] max-w-[420px] rounded-2xl bg-black p-6 sm:p-8 backdrop:bg-black/60"
       >
         <button type="button" aria-label="Close" onClick={() => setOpen(false)} className="absolute right-4 top-4">
           <img src={A("close-btn.svg")} alt="" className="h-5 w-5" />
         </button>
-        <h3 className="mb-5 pr-6 text-[22px] text-white">{expert.form}</h3>
+        <h3 className="pr-6 text-[22px] text-white">{expert.form}</h3>
+        <p className="mb-5 mt-2 text-[13px] font-light leading-[1.45] text-white/70">{popupLine}</p>
         <ExpertForm submitLabel="Submit" compact />
       </dialog>
     </>
