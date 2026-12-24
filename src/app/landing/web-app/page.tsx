@@ -9,8 +9,9 @@ import { SpeakExperts, Faq, Company, Footer, FloatingCta } from "../../../compon
 // Paid-traffic landing page: kept out of search results and the sitemap.
 export const metadata: Metadata = {
   alternates: { canonical: "/landing/web-app/" },
-  title: "Website and app development in Kochi",
-  description: "Custom websites and apps built in Kochi for businesses in Kerala and the Gulf. Get a quote.",
+  title: "Web & App Development Company in Kochi",
+  description:
+    "Kochi web design and mobile app development: custom websites, iOS and Android apps and online stores for businesses in Kerala and the Gulf. Get a free quote.",
   robots: { index: false, follow: false },
 };
 

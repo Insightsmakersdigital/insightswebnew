@@ -6,7 +6,7 @@ export const I = (path: string) => `/sites/insights/${path.split("/").map(encode
 
 export const BRAND = "Insights Marketers";
 export const WA =
-  "https://wa.me/917012151014?text=" + encodeURIComponent("Hi, I'm interested in a website/app. My budget is ___.");
+  "https://wa.me/917012151014?text=" + encodeURIComponent("Hi, I'm interested in a website/app.");
 export const PHONES = [
   { display: "+91 70121 51014", tel: "tel:+917012151014" },
   { display: "+91 97466 55279", tel: "tel:+919746655279" },

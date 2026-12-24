@@ -1,6 +1,6 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { A, I, TEL, BRAND, EMAIL, PHONES, socials } from "./data";
 import { useLanding } from "./landing";
 import { LEAD_FLAG } from "../ApplyForm";
@@ -110,7 +110,7 @@ function ExpertForm({ submitLabel = "Submit Now", compact = false }: { submitLab
 }
 
 export function SpeakExperts() {
-  const { whatsapp, expert, founder } = useLanding();
+  const { page, whatsapp, expert, founder } = useLanding();
   return (
     <section id="SheduleMeeting" className="bg-[#faf8f6] pb-[80px] pt-[110px]">
       <div className="ism-wrap grid items-end gap-10 lg:grid-cols-[1fr_1fr]">
@@ -121,12 +121,14 @@ export function SpeakExperts() {
           </h2>
           <p className="mt-3 text-[13px] font-light">{expert.line}</p>
           <div className="mt-8 flex flex-wrap gap-[15px]">
-            <div className="relative h-[237px] w-[190px] shrink-0 overflow-hidden rounded-2xl bg-black">
-              <img src={I(founder.img)} alt={founder.name} className="h-full w-full object-cover" />
-              <p className="absolute bottom-3 left-3 text-[14px] leading-tight text-white">
-                <b>{founder.name}</b><br /><span className="font-light">{founder.role}</span>
-              </p>
-            </div>
+            {page === "marketing" && (
+              <div className="relative h-[237px] w-[190px] shrink-0 overflow-hidden rounded-2xl bg-black">
+                <img src={I(founder.img)} alt={founder.name} className="h-full w-full object-cover" />
+                <p className="absolute bottom-3 left-3 text-[14px] leading-tight text-white">
+                  <b>{founder.name}</b><br /><span className="font-light">{founder.role}</span>
+                </p>
+              </div>
+            )}
             <div
               className="flex-1 rounded-2xl bg-black p-9 text-white"
               style={{ minWidth: 260, minHeight: 237 }}
@@ -284,8 +286,36 @@ export function Footer() {
 }
 
 export function FloatingCta() {
-  const { whatsapp, expert } = useLanding();
+  const { page, whatsapp, expert } = useLanding();
   const [open, setOpen] = useState(false);
+  const dialog = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const d = dialog.current;
+    if (!d) return;
+    if (open && !d.open) d.showModal();
+    if (!open && d.open) d.close();
+  }, [open]);
+
+  // Web-app page only: quote buttons open the popup, and it opens by itself on every page load.
+  useEffect(() => {
+    if (page !== "web-app") return;
+    const onClick = (e: MouseEvent) => {
+      if (!(e.target as Element).closest?.('a[href="#SheduleMeeting"]')) return;
+      e.preventDefault();
+      setOpen(true);
+    };
+    const timer = setTimeout(() => {
+      // Never interrupt someone already filling in the form on the page.
+      if (!document.activeElement?.closest("form")) setOpen(true);
+    }, 12000);
+    document.addEventListener("click", onClick);
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener("click", onClick);
+    };
+  }, [page]);
+
   return (
     <>
       <button onClick={() => setOpen(true)} className="gp-tab">
@@ -310,17 +340,18 @@ export function FloatingCta() {
           WhatsApp
         </a>
       </div>
-      {open && (
-        <div className="fixed inset-0 z-50 grid place-items-center bg-black/60 p-4" role="dialog" aria-modal="true">
-          <div className="relative w-full max-w-[420px] rounded-2xl bg-black p-8">
-            <button aria-label="Close" onClick={() => setOpen(false)} className="absolute right-4 top-4">
-              <img src={A("close-btn.svg")} alt="" className="h-5 w-5" />
-            </button>
-            <h3 className="mb-5 text-[22px] text-white">{expert.form}</h3>
-            <ExpertForm submitLabel="Submit" compact />
-          </div>
-        </div>
-      )}
+      <dialog
+        ref={dialog}
+        onClose={() => setOpen(false)}
+        aria-label={expert.form}
+        className="m-auto w-[calc(100%-32px)] max-w-[420px] rounded-2xl bg-black p-8 backdrop:bg-black/60"
+      >
+        <button type="button" aria-label="Close" onClick={() => setOpen(false)} className="absolute right-4 top-4">
+          <img src={A("close-btn.svg")} alt="" className="h-5 w-5" />
+        </button>
+        <h3 className="mb-5 pr-6 text-[22px] text-white">{expert.form}</h3>
+        <ExpertForm submitLabel="Submit" compact />
+      </dialog>
     </>
   );
 }

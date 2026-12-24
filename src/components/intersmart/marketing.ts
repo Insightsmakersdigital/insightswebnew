@@ -12,7 +12,7 @@ const MARKETING_VOICES = ["rafeek", "arena-thrissur", "arvind", "govind", "anas"
 
 export const marketingContent: LandingContent = {
   page: "marketing",
-  whatsapp: "https://wa.me/917012151014?text=" + encodeURIComponent("Hi, I'm interested in marketing for my business. My budget is ___."),
+  whatsapp: "https://wa.me/917012151014?text=" + encodeURIComponent("Hi, I'm interested in marketing for my business."),
   eyebrow: "360° marketing studio · Kochi, Kerala",
   hero: "orbit",
   headline: ["Marketing in", "360°"],
