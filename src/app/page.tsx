@@ -136,7 +136,7 @@ export default function HomePage() {
           primaryCta={{ label: "Start your project", href: "/contact" }}
           secondaryCta={{ label: "Book a free strategy call", href: `${CONTACT.whatsapp}?text=${encodeURIComponent("Hi, I'd like to book a free strategy call.")}` }}
           stats={[
-            { value: "12+", label: "brands partnered" },
+            { value: "60+", label: "brands partnered" },
             { value: "9", label: "specialized disciplines" },
             { value: "3", label: "core pillars" },
           ]}

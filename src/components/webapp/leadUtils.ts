@@ -7,7 +7,7 @@ export const PHONE_SECOND = { display: "97466 55279", tel: "+919746655279" };
 export const WHATSAPP_BASE = "https://wa.me/917012151014";
 
 export function whatsappLink(interest: string) {
-  return `${WHATSAPP_BASE}?text=${encodeURIComponent(`Hi, I'm interested in ${interest}. My budget is ___.`)}`;
+  return `${WHATSAPP_BASE}?text=${encodeURIComponent(`Hi, I'm interested in ${interest}.`)}`;
 }
 
 const ATTRIBUTION_KEY = "lp-attribution";
