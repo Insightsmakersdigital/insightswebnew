@@ -2,7 +2,7 @@ import type { LandingContent } from "./landing";
 import { WA, advantages, caseStudies, different, fails, industries, partners, pillars, results, serviceFacts, services, whyTabs } from "./data";
 import { faqs, seoCopy, testimonials } from "./content.generated";
 
-const serviceIcons = ["web", "brand", "social", "seo", "video"] as const;
+const serviceIcons = ["web", "app", "brand", "social", "seo", "video"] as const;
 
 export const webAppContent: LandingContent = {
   page: "web-app",

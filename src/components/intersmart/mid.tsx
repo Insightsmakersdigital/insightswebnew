@@ -20,6 +20,7 @@ const ico = { width: 16, height: 16, viewBox: "0 0 24 24", fill: "none", stroke:
 // One icon per kind of service tab.
 const tabIcons = {
   ads: <svg {...ico}><path d="M3 11v3l12 4V6L3 11zM15 8a4 4 0 0 1 0 8M7 15v4h3v-3" /></svg>,
+  app: <svg {...ico}><rect x="7" y="2" width="10" height="20" rx="2.5" /><path d="M11 18h2" /></svg>,
   web: <svg {...ico}><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14" /></svg>,
   brand: <svg {...ico}><path d="M12 19l7-7 3 3-7 7-3-3zM18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5zM2 2l7.5 7.5" /><circle cx="11" cy="11" r="2" /></svg>,
   social: <svg {...ico}><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z" /></svg>,
@@ -206,7 +207,7 @@ const stag = (i: number) => ({ "--i": i }) as React.CSSProperties;
 
 export function WhyChoose() {
   const c = useLanding();
-  const { testimonials, partners, pillars, trust, whyTabs, results, different, industries, founder } = c;
+  const { testimonials, partners, pillars, trust, whyTabs, results, different, industries } = c;
   const logoGrid = partners.slice(0, 6);
   const [tab, setTab] = useState(0);
   const [t, setT] = useState(0);
@@ -240,7 +241,7 @@ export function WhyChoose() {
               <p className="wc-item mt-4 max-w-[560px] text-[13px] font-light leading-[1.6]" style={stag(1)}>
                 {trust}
               </p>
-              <div className="mt-8 grid gap-5 lg:grid-cols-[270px_270px_1fr]">
+              <div className="mt-8 grid gap-5 lg:grid-cols-[270px_1fr]">
                 <div className="wc-item wc-card relative h-[365px] rounded-[10px] border border-[#e6e6e6] bg-white p-5" style={stag(2)}>
                   <div className="flex items-start justify-between">
                     <span className="text-[64px] font-black leading-[0.8]">”</span>
@@ -255,13 +256,7 @@ export function WhyChoose() {
                     <span>{q.name}<br /><span className="text-[#555]">{q.company}</span></span>
                   </div>
                 </div>
-                <div className="wc-item group relative h-[365px] overflow-hidden rounded-[10px] bg-black text-white" style={stag(3)}>
-                  <img src={I(founder.img)} alt={founder.name} className="h-full w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.04]" />
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black to-transparent p-4 pt-10 text-[14px] leading-tight">
-                    {founder.name}<br />{founder.role}
-                  </div>
-                </div>
-                <div className="wc-item grid h-[365px] grid-cols-2 overflow-hidden rounded-[10px] border border-[#e6e6e6]" style={stag(4)}>
+                <div className="wc-item grid h-[365px] grid-cols-2 overflow-hidden rounded-[10px] border border-[#e6e6e6]" style={stag(3)}>
                   {logoGrid.map((l, i) => (
                     <div key={l} className={`grid place-items-center border-[#e6e6e6] p-6 ${i % 2 === 0 ? "border-r" : ""} ${i < 4 ? "border-b" : ""}`}>
                       <img src={I(l)} alt="" className="max-h-[70px] max-w-[110px] object-contain opacity-80 transition-all duration-300 hover:scale-105 hover:opacity-100" />

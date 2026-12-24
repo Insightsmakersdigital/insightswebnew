@@ -56,6 +56,16 @@ export const services = [
     ],
   },
   {
+    tab: "App Development",
+    title: "Apps",
+    items: [
+      ["iOS & Android Apps", "Native or one cross-platform codebase, whichever fits your budget and reach."],
+      ["App UX/UI Design", "Screens designed around how people actually use a phone."],
+      ["Backend & API Integration", "Real data, real accounts and real payments, connected."],
+      ["Store Launch & Updates", "App Store and Play Store submission handled, with updates after launch."],
+    ],
+  },
+  {
     tab: "Branding",
     title: "Branding",
     items: [
