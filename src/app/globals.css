@@ -663,6 +663,10 @@ section, footer { position: relative; }
 }
 @media (min-width: 1180px) {
   .hero-logo { position: absolute; grid-column: auto; grid-row: auto; left: 69%; top: 50%; width: min(26vw, 460px); height: auto; aspect-ratio: 1; margin: 0; transform: translate(-50%, -50%); }
+  /* The animated heading's full-width box would otherwise sit over the logo
+     and swallow its clicks. Buttons stay above where the two overlap. */
+  .hero-logo { z-index: 1; }
+  .hero-actions { position: relative; z-index: 2; }
 }
 .dithered-logo { position: relative; width: 100%; height: 100%; }
 .dithered-logo-canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; touch-action: pan-y; }
