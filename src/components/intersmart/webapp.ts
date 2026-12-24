@@ -17,7 +17,6 @@ export const webAppContent: LandingContent = {
     { to: 100, suffix: "%", label: "custom-built, no templates", art: 2 },
   ],
   founderLine: ["Work with the ", "founders", "Not an account manager."],
-  founder: { img: "team/nived.webp", name: "Nived A. Sumithran", role: "Chief Executive Officer" },
   partnersTitle: "We partner with some incredible brands, take a look.",
   failsLine: ["We build ", "websites and apps", " that bring you real business."],
   servicesTitle: "Our Services",
@@ -99,6 +98,7 @@ export const webAppContent: LandingContent = {
     ["", "Support After Launch", "We stay on after go-live to maintain and improve your website or app."],
   ] as const).map(([n, h, p], i) => [n, h, p, i] as const),
   aboutLabel: "About Project",
+  popupLine: "Tell us about your website or app. We will call you back with ideas and a free quote.",
   faqs: faqs.map((f) =>
     f.q === "Do you build apps?"
       ? { q: f.q, a: "Yes. iOS and Android apps, plus web apps and software like the student and loan tracker we made for Beyond Borders." }
