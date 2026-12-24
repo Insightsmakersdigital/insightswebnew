@@ -39,7 +39,7 @@ export type LandingContent = {
   partners: readonly string[];
   failsTitle: readonly [string, string];
   fails: readonly { n: string; a: string; b: string }[];
-  services: readonly { tab: string; title: string; icon: "web" | "brand" | "social" | "seo" | "video" | "ads"; items: readonly (readonly [string, string])[] }[];
+  services: readonly { tab: string; title: string; icon: "web" | "brand" | "social" | "seo" | "video" | "ads" | "app"; items: readonly (readonly [string, string])[] }[];
   serviceFacts: readonly (readonly [string, string])[];
   caseIntro: string;
   caseStudies: readonly {

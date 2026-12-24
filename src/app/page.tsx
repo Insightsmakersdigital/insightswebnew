@@ -134,7 +134,7 @@ export default function HomePage() {
         <Hero
           brand={SITE_SHORT}
           primaryCta={{ label: "Start your project", href: "/contact" }}
-          secondaryCta={{ label: "Book a free strategy call", href: "/contact" }}
+          secondaryCta={{ label: "Book a free strategy call", href: `${CONTACT.whatsapp}?text=${encodeURIComponent("Hi, I'd like to book a free strategy call.")}` }}
           stats={[
             { value: "12+", label: "brands partnered" },
             { value: "9", label: "specialized disciplines" },
