@@ -31,75 +31,68 @@ export default function WebAppPrivacyPage() {
         <h1 className="text-[clamp(34px,5vw,56px)] font-normal leading-[1.05]">Privacy Policy</h1>
         <p className={p}>Last updated: 26 December 2026</p>
         <p className={p}>
-          This policy covers our web and app development page. {BRAND}, a studio based in Kochi, Kerala, runs this page and
-          is responsible for the information collected on it.
+          {BRAND} is a studio in Kochi, Kerala that designs and builds websites, online stores and mobile apps. This
+          policy explains what happens to your information when you visit our web and app development page or send us an
+          enquiry.
         </p>
 
         <h2 className={h2}>What we collect</h2>
         <ul className={ul}>
-          <li><b className="font-medium">Details you give us:</b> your name, phone or WhatsApp number, business email and anything you write about your project.</li>
-          <li><b className="font-medium">How you reached us:</b> the page you used, the site that referred you and campaign details in the link you followed, such as UTM tags or a Google Ads click ID.</li>
-          <li><b className="font-medium">How you use the page:</b> pages viewed, buttons clicked, browser and device type, IP address and similar technical data, collected with cookies and similar technology.</li>
+          <li><b className="font-medium">Your enquiry:</b> your name, phone or WhatsApp number, email address and what you tell us about the website or app you have in mind.</li>
+          <li><b className="font-medium">Your visit:</b> the pages you view, the buttons you click, your browser, device type and IP address.</li>
+          <li><b className="font-medium">How you found us:</b> the site or advertisement that brought you here, including campaign tags and Google Ads click IDs.</li>
         </ul>
 
-        <h2 className={h2}>How we use it</h2>
+        <h2 className={h2}>Why we use it</h2>
         <ul className={ul}>
-          <li>To call, message or email you about your enquiry and prepare a quote.</li>
-          <li>To deliver the work if you become a client.</li>
-          <li>To measure which advertisements lead to enquiries.</li>
-          <li>To advertise our services online, including to people who have visited this page.</li>
-          <li>To improve the page and protect it from spam and fraud.</li>
+          <li>To reply to you, understand your project and send a quote.</li>
+          <li>To design, build, launch and support your website or app if you work with us.</li>
+          <li>To see which of our advertisements bring enquiries, so we can spend our budget sensibly.</li>
+          <li>To keep the page working well and block spam.</li>
         </ul>
 
-        <h2 className={h2}>Advertising and cookies</h2>
+        <h2 className={h2}>Cookies and advertising</h2>
         <p className={p}>
-          We use Google Tag Manager to load tags from Google Analytics and Google Ads. We use what they record to measure
-          our advertisements and to show advertisements to people who have visited this page.
+          This page uses cookies and similar technology from Google Analytics and Google Ads. They tell us how the page
+          is used and whether an advertisement led to an enquiry.
         </p>
-        <ul className={ul}>
-          <li>Third-party vendors, including Google, show our advertisements on sites across the internet.</li>
-          <li>Third-party vendors, including Google, use cookies and/or device identifiers to serve advertisements based on your past visits to this website.</li>
-          <li>We do not send your name, phone number or email address to Google through our advertising audience tags.</li>
-        </ul>
-
-        <h2 className={h2}>How to opt out</h2>
-        <ul className={ul}>
-          <li>Turn off personalised advertising from Google in <a href="https://adssettings.google.com/" {...out}>Google Ads Settings</a>.</li>
-          <li>Opt out of other vendors’ cookies on the <a href="https://optout.networkadvertising.org/" {...out}>Network Advertising Initiative opt-out page</a>.</li>
-          <li>Stop Google Analytics from recording your visits with the <a href="https://tools.google.com/dlpage/gaoptout" {...out}>Google Analytics opt-out add-on</a>.</li>
-          <li>Block or delete cookies in your browser settings, or limit ad tracking in your phone’s settings.</li>
-        </ul>
         <p className={p}>
-          Google explains how it handles this data on its <a href="https://business.safety.google/privacy/" {...out}>Business Data Responsibility page</a>.
+          We also use remarketing. After you visit, you may see our web and app development advertisements on other
+          websites and apps. Third-party vendors, including Google, use cookies or device identifiers to show these
+          advertisements based on your earlier visits to our website.
+        </p>
+        <p className={p}>
+          You are in control of this. You can change the ads you see in{" "}
+          <a href="https://adssettings.google.com/" {...out}>Google Ads Settings</a>, opt out of other vendors through the{" "}
+          <a href="https://optout.networkadvertising.org/" {...out}>Network Advertising Initiative</a>, turn off Google
+          Analytics with its <a href="https://tools.google.com/dlpage/gaoptout" {...out}>browser add-on</a>, or block
+          cookies in your browser.
         </p>
 
-        <h2 className={h2}>Who receives your information</h2>
-        <ul className={ul}>
-          <li>Web3Forms, which delivers the enquiry form to our email.</li>
-          <li>Google, which provides our analytics, tag management and advertising tools.</li>
-          <li>WhatsApp, if you choose to message us there.</li>
-          <li>Authorities, where the law requires it.</li>
-        </ul>
-        <p className={p}>We do not sell your information.</p>
-
-        <h2 className={h2}>Security and retention</h2>
+        <h2 className={h2}>Who we share it with</h2>
         <p className={p}>
-          The form sends your details over an encrypted (HTTPS) connection. We keep enquiry and client information only as
-          long as we need it to serve you and to meet legal obligations. No method of storage or transmission is
-          completely secure.
+          We do not sell your information. We share it only with the services that help us run this page: Web3Forms,
+          which delivers your enquiry to our email; Google, for analytics and advertising; and WhatsApp, if you message
+          us there. We may also disclose it where the law requires.
         </p>
 
-        <h2 className={h2}>Your choices and rights</h2>
+        <h2 className={h2}>How long we keep it</h2>
         <p className={p}>
-          You can ask us for a copy of your information, ask us to correct or delete it, or ask us to stop contacting you.
-          Write to <a href={`mailto:${EMAIL}`} className={a}>{EMAIL}</a> and we will reply within 30 days.
+          We keep enquiry and project information only as long as we need it to serve you and meet our legal duties. Our
+          form sends your details over an encrypted (HTTPS) connection, though no online system is completely secure.
+        </p>
+
+        <h2 className={h2}>Your rights</h2>
+        <p className={p}>
+          You can ask to see, correct or delete your information, or ask us to stop contacting you. Email{" "}
+          <a href={`mailto:${EMAIL}`} className={a}>{EMAIL}</a> and we will reply within 30 days.
         </p>
 
         <h2 className={h2}>Children</h2>
-        <p className={p}>This page is for businesses and is not meant for children. We do not knowingly collect information from anyone under 18.</p>
+        <p className={p}>Our services are for businesses. We do not knowingly collect information from anyone under 18.</p>
 
-        <h2 className={h2}>Changes</h2>
-        <p className={p}>If we change this policy, we will post the new version here with a new date.</p>
+        <h2 className={h2}>Changes to this policy</h2>
+        <p className={p}>When we update this policy, we will post the new version here with a new date.</p>
 
         <h2 className={h2}>Contact</h2>
         <p className={p}>

@@ -1,6 +1,6 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { A, I } from "./data";
 import { useLanding } from "./landing";
 import SpotlightCard from "./SpotlightCard";
@@ -28,33 +28,57 @@ const tabIcons = {
   video: <svg {...ico}><rect x="3" y="5" width="18" height="14" rx="3" /><path d="m10 9 5.5 3-5.5 3z" /></svg>,
 };
 
-/** One Instagram embed at a time, so the page never loads them all at once. */
+// Videos shot 16:9. The rest are 9:16.
+const WIDE = new Set(["web-1", "web-2", "mkt-2"]);
+
+/** One video at a time. It starts loading only once the player is nearly on screen. */
 function ReelViewer() {
   const { reels } = useLanding();
   const [at, setAt] = useState(0);
+  const wide = WIDE.has(reels[at]);
+  const box = useRef<HTMLDivElement>(null);
+  const [preload, setPreload] = useState<"none" | "metadata" | "auto">("none");
+  useEffect(() => {
+    const seen = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      seen.disconnect();
+      // Visitors who asked their browser to save data get only the video's details.
+      const saveData = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
+      setPreload(saveData ? "metadata" : "auto");
+      // The other posters, so switching shows a picture straight away.
+      reels.forEach((r) => (new Image().src = `/videos/${r}.webp`));
+    }, { rootMargin: "600px" });
+    if (box.current) seen.observe(box.current);
+    return () => seen.disconnect();
+  }, [reels]);
   const go = (step: number) => setAt((v) => (v + step + reels.length) % reels.length);
   const arrow = "absolute top-[calc(50%-36px)] z-10 grid h-[40px] w-[40px] place-items-center rounded-full border border-[#cfd3da] bg-white text-[18px] shadow-md transition-colors hover:border-black hover:bg-black hover:text-white";
   return (
-    // Arrows sit beside the card on wide screens and over its edges on phones.
-    <div className="relative mx-auto mt-8 w-full max-w-[356px] shrink-0 lg:mx-[50px] lg:w-[356px]">
+    // The column keeps the width and height of a tall video, so nothing around it
+    // moves. The card sits in its centre and grows or shrinks from the middle.
+    <div ref={box} className="mx-auto mt-8 grid w-full max-w-[520px] shrink-0 items-center justify-items-center lg:mx-[50px] lg:w-[440px] xl:w-[520px]">
+    {/* Holds the tall card's height, whatever is showing. */}
+    <div aria-hidden="true" className="invisible col-start-1 row-start-1 w-full max-w-[356px] border p-2">
+      <div className="aspect-[9/16]" />
+      <div className="h-[32px]" />
+    </div>
+    {/* Arrows sit beside the card on wide screens and over its edges on phones. */}
+    <div className={`relative col-start-1 row-start-1 w-full transition-[max-width] duration-500 motion-reduce:transition-none ${wide ? "max-w-full" : "max-w-[356px]"}`}>
       <button type="button" onClick={() => go(-1)} aria-label="Previous video" className={`${arrow} left-3 lg:left-[-50px]`}>←</button>
       <button type="button" onClick={() => go(1)} aria-label="Next video" className={`${arrow} right-3 lg:right-[-50px]`}>→</button>
       <div className="card p-2">
-      {/* Instagram draws a 9:16 reel inside a 4:5 box with black sides, under a 55px
-          header. We cannot style inside the embed, so this window crops to the video:
-          the frame is 64/45 as wide as the window and pulled left and up. */}
-      <div data-crop className="relative aspect-[9/16] w-full rounded-[16px] bg-black" style={{ overflow: "clip" }}>
-        {/* The key swaps the whole frame, which also stops the previous video. */}
-        <iframe
-          key={reels[at]}
-          src={`https://www.instagram.com/${reels[at]}/embed/`}
-          title={`Insights Marketers on Instagram, ${at + 1} of ${reels.length}`}
-          loading="lazy"
-          scrolling="no"
-          allowFullScreen
-          className="absolute border-0"
-          style={{ width: "142.222%", maxWidth: "none", left: "-21.111%", top: -55, height: "calc(100% + 240px)" }}
-        />
+      <div className={`relative w-full overflow-hidden rounded-[16px] bg-black transition-[aspect-ratio] duration-500 motion-reduce:transition-none ${wide ? "aspect-video" : "aspect-[9/16]"}`}>
+      <video
+        // The key swaps the whole element, which also stops the previous video.
+        key={reels[at]}
+        src={`/videos/${reels[at]}.mp4`}
+        poster={`/videos/${reels[at]}.webp`}
+        aria-label={`Insights Marketers video ${at + 1} of ${reels.length}`}
+        controls
+        playsInline
+        preload={preload}
+        className="absolute inset-0 h-full w-full object-contain"
+      />
       </div>
       <div className="flex justify-center pt-2">
           {reels.map((r, i) => (
@@ -64,6 +88,7 @@ function ReelViewer() {
           ))}
       </div>
       </div>
+    </div>
     </div>
   );
 }
