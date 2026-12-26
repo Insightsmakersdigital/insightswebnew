@@ -77,7 +77,7 @@ export const webAppContent: LandingContent = {
   ],
   serviceFacts,
   // Videos shown in "Our Services", in this order: public/videos/<name>.mp4 + .webp poster.
-  reels: ["web-1", "web-2", "web-3", "web-4"],
+  reels: ["web-5", "web-1", "web-2", "web-3"],
   caseIntro:
     "If your website feels like everyone else’s, your audience will treat you like everyone else. We help you cross that line. Growth needs something sharp",
   caseStudies: caseStudies.map((c) => ("heroFit" in c ? { ...c, heroFit: "bg-[#0b3a2d] object-contain" } : c)),
