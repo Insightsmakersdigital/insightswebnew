@@ -7,7 +7,7 @@ export default function Footer() {
       <div className="wrap footer-inner">
         <div className="footer-brand">
           <Link href="/" className="brand">
-            <img src="/logo.png" alt={SITE_SHORT} className="brand-logo" width={400} height={120} />
+            <img src="/logo.webp" alt={SITE_SHORT} className="brand-logo" width={400} height={120} />
           </Link>
           <p>Digital marketing, branding & web development studio, based in Kerala.</p>
         </div>
