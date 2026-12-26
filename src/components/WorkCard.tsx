@@ -48,6 +48,9 @@ export default function WorkCard({ href, image, fallbackImage, title, services, 
           ref={imgRef}
           className="work-media-fill"
           src={src}
+          // Home covers ship a small copy too; every other cover has one size.
+          srcSet={src.startsWith("/images/home-projects/") ? `${src.replace(".webp", "-800.webp")} 800w, ${src} 1600w` : undefined}
+          sizes="(min-width: 768px) 50vw, 100vw"
           alt={title}
           loading="lazy"
           onError={() => {

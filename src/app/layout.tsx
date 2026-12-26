@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
+import { Inter } from "next/font/google";
 import "./globals.css";
 import { SITE_NAME, SITE_DESCRIPTION, SITE_SHORT, CONTACT, SOCIAL_LINKS } from "../data/site";
 import SiteChrome from "../components/SiteChrome";
 import IntroLoader from "../components/IntroLoader";
+
+// Downloaded at build time and served from our own domain, so no
+// render-blocking request to Google Fonts.
+const inter = Inter({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-inter" });
 
 const SITE_URL = "https://www.insightsmarketers.com";
 const DEFAULT_OG_IMAGE = "/og-default.jpg";
@@ -59,7 +64,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     // data-scroll-behavior: lets Next switch off the CSS smooth scroll while
     // changing pages, so a new page starts at the top without scrolling there.
-    <html lang="en" data-scroll-behavior="smooth">
+    <html lang="en" data-scroll-behavior="smooth" className={inter.variable}>
       <head>
         {/* The server answers on both hostnames, so send the bare domain to the
             canonical www one. */}
@@ -79,12 +84,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANIZATION) }} />
         {/* Agentic Resource Discovery manifest (public/.well-known/ard.json). */}
         <link rel="ard" href="/.well-known/ard.json" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,500&display=swap"
-          rel="stylesheet"
-        />
         {/* Inter Display isn't on Google Fonts as its own family, so it's
             self-hosted -- see the @font-face block at the top of global.css
             and the woff2 files in public/fonts/. Preloading the weight the

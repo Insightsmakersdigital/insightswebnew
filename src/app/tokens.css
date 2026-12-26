@@ -115,8 +115,8 @@
      it's self-hosted from the official rsms/inter release -- see the
      @font-face block at the top of global.css. --font-body stays on Inter
      via Google Fonts, unchanged. */
-  --font-body: "Inter", system-ui, sans-serif;
-  --font-display: "Inter Display", "Inter", sans-serif;
+  --font-body: var(--font-inter), system-ui, sans-serif;
+  --font-display: "Inter Display", var(--font-inter), sans-serif;
 
   /* type scale — measured px at 1440 / 810 / 390, clamp()-interpolated.
      --fs-hero was clamping too high on narrow phones for a single word

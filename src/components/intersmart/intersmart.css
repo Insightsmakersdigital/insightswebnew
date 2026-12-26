@@ -2,7 +2,7 @@
 .ism {
   --ism-yellow: #ffcb02;
   --ism-bg: #f5f7fb;
-  font-family: "Inter Display", "Inter", "Helvetica Neue", Arial, sans-serif;
+  font-family: "Inter Display", var(--font-inter), "Helvetica Neue", Arial, sans-serif;
   background: var(--ism-bg);
   color: #000;
   letter-spacing: 0.005em;

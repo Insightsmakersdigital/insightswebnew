@@ -9,7 +9,7 @@ export const APPLY_WHATSAPP = `${CONTACT.whatsapp}?text=${encodeURIComponent("Hi
 // message us. The logo links home only on the thank-you page.
 export default function ApplyTopbar({ logoHome = false }: { logoHome?: boolean }) {
   const phone = CONTACT.phones[0];
-  const logo = <img src="/logo.png" alt={SITE_SHORT} width={400} height={120} className={styles.logo} />;
+  const logo = <img src="/logo.webp" alt={SITE_SHORT} width={400} height={120} className={styles.logo} />;
 
   return (
     <header className={styles.topbar}>

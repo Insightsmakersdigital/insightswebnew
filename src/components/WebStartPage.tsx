@@ -90,7 +90,7 @@ export default function WebStartPage({ sites }: { sites: SiteItem[] }) {
 
       <div className={styles.home}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className={styles.logo} src="/logo.png" alt={SITE_SHORT} width={400} height={120} />
+        <img className={styles.logo} src="/logo.webp" alt={SITE_SHORT} width={400} height={120} />
 
         <form
           className={styles.search}
