@@ -121,8 +121,9 @@ export function Services() {
             <div className="card flex items-center gap-6 px-5 py-4">
               <div><b className="block text-[22px]">60+</b>Brands</div>
               <div className="border-l border-[#ddd] pl-4">
-                <b className="block text-[22px]">{page === "web-app" ? "2" : "6"}</b>
-                {page === "web-app" ? "App platforms" : "Channels"}
+                <b className="block text-[22px]">{page === "web-app" ? "Multiple" : "6"}</b>
+                {page === "web-app" ? "platform apps" : "Channels"}
+                {page === "web-app" && <span className="block text-[12px] text-black/55">iOS, Android etc.</span>}
               </div>
             </div>
           </div>
@@ -248,6 +249,71 @@ function Spotlight() {
 
 const stag = (i: number) => ({ "--i": i }) as React.CSSProperties;
 
+/** Six client logos; one cell at a time swaps to a logo that isn't on screen. */
+function LogoShuffle() {
+  const { partners } = useLanding();
+  const [shown, setShown] = useState(() => partners.slice(0, 6));
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let timer: ReturnType<typeof setTimeout>;
+    let last = -1;
+    const swap = () => {
+      // Never the same box twice in a row, so the changes jump around the grid.
+      let cell = Math.floor(Math.random() * (last < 0 ? 6 : 5));
+      if (last >= 0 && cell >= last) cell++;
+      last = cell;
+      const pick = Math.random();
+      setShown((now) => {
+        const rest = partners.filter((l) => !now.includes(l));
+        if (!rest.length) return now;
+        const next = [...now];
+        next[cell] = rest[Math.floor(pick * rest.length)];
+        return next;
+      });
+      timer = setTimeout(swap, 400 + Math.random() * 700);
+    };
+    timer = setTimeout(swap, 600);
+    return () => clearTimeout(timer);
+  }, [partners]);
+  return (
+    <div className="wc-item grid h-[365px] grid-cols-2 grid-rows-3 overflow-hidden rounded-[10px] border border-[#e6e6e6]" style={stag(3)}>
+      {shown.map((l, i) => (
+        <div key={i} className={`grid place-items-center border-[#e6e6e6] p-6 ${i % 2 === 0 ? "border-r" : ""} ${i < 4 ? "border-b" : ""}`}>
+          <img key={l} src={I(l)} alt="" className="wc-fade max-h-[70px] max-w-[110px] object-contain opacity-80" />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** Quote card with arrows, beside the shuffling client logos. */
+function QuoteAndLogos() {
+  const { testimonials } = useLanding();
+  const [t, setT] = useState(0);
+  const q = testimonials[t];
+  const next = () => setT((t + 1) % testimonials.length);
+  const prev = () => setT((t - 1 + testimonials.length) % testimonials.length);
+  return (
+    <div className="mt-8 grid gap-5 lg:grid-cols-[270px_1fr]">
+      <div className="wc-item wc-card relative h-[365px] rounded-[10px] border border-[#e6e6e6] bg-white p-5" style={stag(2)}>
+        <div className="flex items-start justify-between">
+          <span className="text-[64px] font-black leading-[0.8]">”</span>
+          <span className="flex gap-3">
+            <button type="button" aria-label="Previous testimonial" onClick={prev} className="grid h-[30px] w-[42px] place-items-center rounded-full bg-[#e6e6e6] transition-all duration-200 hover:bg-[#d6d6d6] active:scale-90">←</button>
+            <button type="button" aria-label="Next testimonial" onClick={next} className="grid h-[30px] w-[42px] place-items-center rounded-full bg-[#e6e6e6] transition-all duration-200 hover:bg-[#d6d6d6] active:scale-90">→</button>
+          </span>
+        </div>
+        <p key={t} className="wc-fade mt-4 h-[196px] overflow-y-auto text-[12px] font-light leading-[1.5]">“{q.quote}”</p>
+        <div key={`a${t}`} className="wc-fade absolute bottom-4 left-5 flex items-center gap-3 text-[13px] leading-tight">
+          <img src={q.logo} alt="" className="h-9 w-9 rounded-full bg-[#eee] object-contain" />
+          <span>{q.name}<br /><span className="text-[#555]">{q.company}</span></span>
+        </div>
+      </div>
+      <LogoShuffle />
+    </div>
+  );
+}
+
 export function WhyChoose() {
   const c = useLanding();
   const { pillars, trust, whyTabs, results, different, industries } = c;
@@ -279,7 +345,7 @@ export function WhyChoose() {
               <p className="wc-item mt-4 max-w-[560px] text-[13px] font-light leading-[1.6]" style={stag(1)}>
                 {trust}
               </p>
-              <Spotlight />
+              {c.page === "web-app" ? <QuoteAndLogos /> : <Spotlight />}
             </>
           )}
           {tab === 1 && (

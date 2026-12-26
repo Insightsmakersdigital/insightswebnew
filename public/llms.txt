@@ -10,6 +10,7 @@
 - [Services](https://www.insightsmarketers.com/services/): all services across marketing, branding and build
 - [Work](https://www.insightsmarketers.com/work/): client case studies by discipline
 - [Contact](https://www.insightsmarketers.com/contact/): start a project or book a call
+- [Web & App Development in Kochi](https://www.insightsmarketers.com/landing/web-app/): websites, iOS and Android apps and custom software, with recent projects and a free quote form
 
 ## Services
 

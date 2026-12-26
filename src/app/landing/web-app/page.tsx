@@ -6,13 +6,12 @@ import { Header, Hero, Partners, WhyFails } from "../../../components/intersmart
 import { Services, CaseStudies, WhyChoose, Advantage } from "../../../components/intersmart/mid";
 import { SpeakExperts, Faq, Company, Footer, FloatingCta } from "../../../components/intersmart/bottom";
 
-// Paid-traffic landing page: kept out of search results and the sitemap.
+// Ad landing page, also open to search engines and listed in the sitemap.
 export const metadata: Metadata = {
   alternates: { canonical: "/landing/web-app/" },
   title: "Web & App Development Company in Kochi",
   description:
     "Kochi web design and mobile app development: custom websites, iOS and Android apps and online stores for businesses in Kerala and the Gulf. Get a free quote.",
-  robots: { index: false, follow: false },
 };
 
 export default function WebAppLandingPage() {

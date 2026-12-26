@@ -56,6 +56,7 @@ export type LandingContent = {
   faqBanner: string;
   seoCopy: readonly { tag: string; text: string }[];
   legalLinks: boolean;
+  privacyUrl?: string; // page-specific policy; unset: the site-wide one
   thankYouUrl?: string; // set: send the lead to this page; unset: thank them in the form
 };
 

@@ -51,7 +51,34 @@ export default function PrivacyPolicyPage() {
                 <li>To deliver the work, if you become a client</li>
                 <li>To find and prevent fraud</li>
               </ul>
-              <p>We do not sell or share your information with third parties for marketing purposes.</p>
+              <p>We do not sell your information.</p>
+
+              <h2>Enquiry forms</h2>
+              <p>
+                Details you submit through our forms are sent to us by email through Web3Forms, a form delivery
+                service. With your enquiry we also receive the page you sent it from, the site that referred you, and
+                any campaign details in the link you followed (such as UTM tags or a Google Ads click ID), so we know
+                which advertisement or page brought you to us.
+              </p>
+
+              <h2>Cookies, analytics and advertising</h2>
+              <p>
+                We use Google Tag Manager to load measurement and advertising tags, including those from Google
+                Analytics and Google Ads. These may set cookies or use similar technology to record visits, measure
+                whether an advertisement led to an enquiry, and show our advertisements to people who have visited
+                this website. Google processes this data under its own{" "}
+                <a className="text-link" href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">
+                  privacy terms
+                </a>
+                .
+              </p>
+              <p>
+                You can turn off personalised ads in{" "}
+                <a className="text-link" href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">
+                  Google Ads Settings
+                </a>
+                , and you can block or delete cookies in your browser settings.
+              </p>
 
               <h2>Data retention</h2>
               <p>

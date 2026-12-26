@@ -7,7 +7,7 @@ import { LEAD_FLAG } from "../ApplyForm";
 import { WEB3FORMS_ACCESS_KEY, isValidPhone, leadSource, pushEvent, readAttribution } from "../webapp/leadUtils";
 
 function ExpertForm({ submitLabel = "Submit Now", compact = false }: { submitLabel?: string; compact?: boolean }) {
-  const { page, thankYouUrl, aboutLabel } = useLanding();
+  const { page, thankYouUrl, aboutLabel, legalLinks, privacyUrl = "/privacy-policy/" } = useLanding();
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
@@ -103,6 +103,11 @@ function ExpertForm({ submitLabel = "Submit Now", compact = false }: { submitLab
       >
         {sending ? "Sending..." : submitLabel}
       </button>
+      {legalLinks && (
+        <p className="text-[11px] text-white/55">
+          By submitting, you agree to our <a href={privacyUrl} target="_blank" className="underline">privacy policy</a>.
+        </p>
+      )}
     </form>
   );
 }
@@ -228,7 +233,7 @@ export function Company() {
 }
 
 export function Footer() {
-  const { whatsapp, legalLinks } = useLanding();
+  const { whatsapp, legalLinks, privacyUrl = "/privacy-policy/" } = useLanding();
   const head = "text-[12px] text-white/45";
   const link = "w-fit text-[14px] text-white transition-colors hover:text-[#ffcb02]";
   return (
@@ -265,7 +270,7 @@ export function Footer() {
         <p className="mt-8 border-t border-white/15 py-5 text-[12px] text-white/45">© 2026 {BRAND}. All rights reserved.
           {legalLinks && (
             <>
-              {" "}<a href="/privacy-policy/" className="ml-3 underline">Privacy policy</a>
+              {" "}<a href={privacyUrl} className="ml-3 underline">Privacy policy</a>
               <a href="/terms-of-service/" className="ml-3 underline">Terms of service</a>
             </>
           )}
