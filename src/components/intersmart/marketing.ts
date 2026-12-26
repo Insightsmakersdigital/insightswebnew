@@ -130,6 +130,12 @@ export const marketingContent: LandingContent = {
     form: "Get Your 360° Plan",
   },
   failsLine: ["We connect every channel into one ", "360° plan", "."],
+  // Instagram reels shown in "Our Services", in this order.
+  reels: [
+    "reel/Dgm9zb-BXor",
+    "reel/DcLP73vzbxd",
+    "reel/DfcSvvqhhKA",
+  ],
   serviceFacts: [
     ["One plan", "social, ads and brand"],
     ["Founder-led", "no account managers"],

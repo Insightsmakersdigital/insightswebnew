@@ -1,7 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
 import { useEffect, useState } from "react";
-import { A, I, reels } from "./data";
+import { A, I } from "./data";
 import { useLanding } from "./landing";
 import SpotlightCard from "./SpotlightCard";
 import CardArt from "./CardArt";
@@ -30,6 +30,7 @@ const tabIcons = {
 
 /** One Instagram embed at a time, so the page never loads them all at once. */
 function ReelViewer() {
+  const { reels } = useLanding();
   const [at, setAt] = useState(0);
   const go = (step: number) => setAt((v) => (v + step + reels.length) % reels.length);
   const arrow = "absolute top-[calc(50%-36px)] z-10 grid h-[40px] w-[40px] place-items-center rounded-full border border-[#cfd3da] bg-white text-[18px] shadow-md transition-colors hover:border-black hover:bg-black hover:text-white";

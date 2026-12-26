@@ -40,6 +40,7 @@ export type LandingContent = {
   fails: readonly { n: string; a: string; b: string }[];
   services: readonly { tab: string; title: string; icon: "web" | "brand" | "social" | "seo" | "video" | "ads" | "app"; items: readonly (readonly [string, string])[] }[];
   serviceFacts: readonly (readonly [string, string])[];
+  reels: readonly string[]; // Instagram permalink paths, e.g. reel/<code>
   caseIntro: string;
   caseStudies: readonly {
     title: string; blurb: string; hero: string; heroFit?: string; thumbs: readonly string[]; logo: string;
