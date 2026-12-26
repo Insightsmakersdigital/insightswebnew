@@ -107,14 +107,6 @@ export const services = [
   },
 ] as const;
 
-/** Instagram posts shown in "Our Services", in this order. Add a link's code to add one. */
-export const reels = [
-  "reel/Dg-MbXZhO4R",
-  "p/DgAZShEhpa_",
-  "reel/DfcSvvqhhKA",
-  "reel/DfFLBGKht9Z",
-] as const;
-
 export const serviceFacts = [
   ["Mobile-first", "tested on real devices"],
   ["SEO-ready", "structured to rank"],

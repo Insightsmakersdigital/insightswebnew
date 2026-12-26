@@ -76,6 +76,13 @@ export const webAppContent: LandingContent = {
     { ...services[4], icon: "seo" },
   ],
   serviceFacts,
+  // Instagram reels shown in "Our Services", in this order.
+  reels: [
+    "reel/DWgNYUtk_iK",
+    "reel/DPgF9iQDnGd",
+    "reel/DfcSvvqhhKA",
+    "reel/DhNrs-gILLd",
+  ],
   caseIntro:
     "If your website feels like everyone else’s, your audience will treat you like everyone else. We help you cross that line. Growth needs something sharp",
   caseStudies: caseStudies.map((c) => ("heroFit" in c ? { ...c, heroFit: "bg-[#0b3a2d] object-contain" } : c)),
