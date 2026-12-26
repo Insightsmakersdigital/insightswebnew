@@ -130,12 +130,8 @@ export const marketingContent: LandingContent = {
     form: "Get Your 360° Plan",
   },
   failsLine: ["We connect every channel into one ", "360° plan", "."],
-  // Instagram reels shown in "Our Services", in this order.
-  reels: [
-    "reel/Dgm9zb-BXor",
-    "reel/DcLP73vzbxd",
-    "reel/DfcSvvqhhKA",
-  ],
+  // Videos shown in "Our Services", in this order: public/videos/<name>.mp4 + .webp poster.
+  reels: ["mkt-1", "mkt-2", "web-3"],
   serviceFacts: [
     ["One plan", "social, ads and brand"],
     ["Founder-led", "no account managers"],
@@ -243,5 +239,6 @@ export const marketingContent: LandingContent = {
     { tag: "p", text: "Every project follows four steps: we listen, we plan, we build, we measure." },
   ],
   legalLinks: true,
+  privacyUrl: "/landing/marketing/privacy-policy/",
   thankYouUrl: "/landing/marketing/thank-you/",
 };
