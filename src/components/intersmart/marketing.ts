@@ -131,7 +131,7 @@ export const marketingContent: LandingContent = {
   },
   failsLine: ["We connect every channel into one ", "360° plan", "."],
   // Videos shown in "Our Services", in this order: public/videos/<name>.mp4 + .webp poster.
-  reels: ["mkt-1", "mkt-2", "web-3"],
+  reels: ["web-4", "mkt-1", "mkt-2", "web-3"],
   serviceFacts: [
     ["One plan", "social, ads and brand"],
     ["Founder-led", "no account managers"],
