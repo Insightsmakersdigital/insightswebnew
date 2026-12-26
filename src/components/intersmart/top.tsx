@@ -92,8 +92,8 @@ export function Hero() {
         <div className={orbit ? "grid items-center gap-x-10 gap-y-8 lg:grid-cols-[1.05fr_1fr]" : ""}>
         <div>
         <div className="relative">
-          <h1 className="hero-rise relative mt-5 whitespace-nowrap font-normal leading-[1.05] tracking-[-0.035em]" style={{ fontSize: "clamp(36px, 6.4vw, 92px)", ...rise(0.12) }}>
-            {c.headline[0]} <span className="yw">{c.headline[1]}</span>
+          <h1 className={`hero-rise relative mt-5 font-normal leading-[1.05] tracking-[-0.035em] ${orbit ? "whitespace-nowrap" : ""}`} style={{ fontSize: orbit ? "clamp(36px, 6.4vw, 92px)" : "clamp(32px, 5.6vw, 80px)", ...rise(0.12) }}>
+            {c.headline[0]} <span className={`yw ${orbit ? "" : "block"}`}>{c.headline[1]}</span>
           </h1>
           {!orbit && <HeroGrowth />}
           {orbit && <div className="hero-rise" style={rise(0.18)}><Rotator words={c.rotating} /></div>}

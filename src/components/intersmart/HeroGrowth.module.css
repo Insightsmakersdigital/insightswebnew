@@ -10,7 +10,7 @@
 .wide {
   position: absolute;
   left: 0;
-  top: -52px;
+  top: 0;
 }
 .narrow {
   max-width: 440px;

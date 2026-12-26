@@ -5,8 +5,8 @@ import { faqs, testimonials } from "./content.generated";
 export const webAppContent: LandingContent = {
   page: "web-app",
   whatsapp: WA,
-  eyebrow: "Website & app studio · Kochi, Kerala",
-  headline: ["Growth starts", "here"],
+  eyebrow: "Growth starts here",
+  headline: ["Web & App Development", "in Kochi"],
   intro: "Websites and apps that turn visitors into enquiries, designed and built in Kochi around how your customers actually buy.",
   cta: "Get a free quote",
   hero: "growth",
@@ -25,7 +25,7 @@ export const webAppContent: LandingContent = {
   whyTabs: whyTabs.map((t) => (t === "Services & Pillars" ? "What We Build" : t)),
   resultsNote: "Every number here is one we can put our name to.",
   results: [...results.slice(0, 2), ["100%", "custom-built", "websites and apps, designed around your business."]],
-  pillarsNote: "Websites, mobile apps and web software, designed, built and supported by one team.",
+  pillarsNote: "Websites, mobile apps and custom software, designed, built and supported by one team.",
   differentNote: "A Kerala-based studio, founded in 2024 and led directly by its two founders.",
   different: [
     different[0],
@@ -63,8 +63,8 @@ export const webAppContent: LandingContent = {
     { ...services[0], icon: "web" },
     { ...services[1], icon: "app" },
     {
-      tab: "Web Apps & Software",
-      title: "Web Apps",
+      tab: "Custom Software",
+      title: "Custom Software",
       icon: "web",
       items: [
         ["Dashboards & Portals", "Your students, orders or customers in one place your team can use."],
@@ -83,14 +83,14 @@ export const webAppContent: LandingContent = {
   pillars: [
     ["Websites", ["Business Websites", "E-Commerce Stores", "Landing Pages", "Technical & On-Page SEO"]],
     ["Apps", ["iOS & Android Apps", "App UX/UI Design", "Store Launch & Updates"]],
-    ["Web Software", ["Dashboards & Portals", "Backend & API Integration", "Maintenance & Support"]],
+    ["Custom Software", ["Dashboards & Portals", "Backend & API Integration", "Maintenance & Support"]],
   ],
   // Web and app clients speak first.
   testimonials: [...testimonials].sort((a, b) => Number(/web|app/i.test(b.service)) - Number(/web|app/i.test(a.service))),
   advantages: ([
     advantages[0],
     advantages[1],
-    ["2", "App Platforms, iOS & Android", "Native or one cross-platform codebase, with store submission handled."],
+    ["", "Multiple Platform Apps", "iOS, Android and more. Native or one cross-platform codebase, with store submission handled."],
     ["100%", "Custom-Built Websites & Apps", "Designed and coded around your business, not a template with your logo on it."],
     advantages[4],
     advantages[5],
@@ -101,19 +101,33 @@ export const webAppContent: LandingContent = {
   popupLine: "Tell us about your website or app. We will call you back with ideas and a free quote.",
   faqs: faqs.map((f) =>
     f.q === "Do you build apps?"
-      ? { q: f.q, a: "Yes. iOS and Android apps, plus web apps and software like the student and loan tracker we made for Beyond Borders." }
+      ? { q: f.q, a: "Yes. iOS and Android apps, plus custom software like the student and loan tracker we made for Beyond Borders." }
       : f,
   ),
   faqBanner: "Get Expert Support to Grow Your Business Online",
   seoCopy: [
     { tag: "h2", text: "Website and Mobile App Development Company in Kochi, Kerala" },
-    { tag: "p", text: "Insights Marketers is a Kochi-based studio building websites, mobile apps and web software for businesses in Kerala and the Gulf. Founded in 2024, it is led directly by founders Nived A. Sumithran (Chief Executive Officer) and Nuhman Daris (Chief Marketing Officer)." },
-    { tag: "h2", text: "Web design and development" },
-    { tag: "p", text: "Mobile-first, SEO-ready business websites and e-commerce stores, covering UX/UI design, front-end and back-end development, testing on real devices and support after launch." },
-    { tag: "h2", text: "App development" },
-    { tag: "p", text: "iOS and Android apps, dashboards and custom business software, including app design, backend and API integration, store submission and updates." },
+    { tag: "p", text: "Insights Marketers is a Kochi-based studio building websites, mobile apps and custom software for businesses in Kerala and the Gulf. Founded in 2024, it is led directly by founders Nived A. Sumithran (Chief Executive Officer) and Nuhman Daris (Chief Marketing Officer). We have worked with more than 60 brands, and you deal with the founders, not an account manager." },
+    { tag: "h2", text: "Website design and development in Kochi" },
+    { tag: "p", text: "We design and build business websites, e-commerce stores and landing pages. Every build is custom, designed mobile-first and tested on real devices. The work covers UX/UI design, front-end and back-end development, payment integration for online stores, and technical and on-page SEO, so the site is structured for search from the start." },
+    { tag: "h2", text: "Mobile app development for iOS and Android" },
+    { tag: "p", text: "We build iOS and Android apps, either native or from one cross-platform codebase. This includes app UX/UI design, backend and API integration, store submission and updates after launch." },
+    { tag: "h2", text: "Custom software, dashboards and portals" },
+    { tag: "p", text: "For businesses still running on scattered spreadsheets, we build custom software around the way they already work: dashboards and portals that keep students, orders or customers in one place, with payments recorded and dues tracked." },
+    { tag: "h2", text: "Industries we build for" },
+    { tag: "p", text: "Education, hospitality, events, adventure and travel, engineering, retail and e-commerce, food and FMCG, professional services, fashion, and fitness and wellness." },
+    { tag: "h2", text: "Recent web and app projects" },
+    { tag: "p", text: "Beyond Borders: a student and loan tracking app that keeps every student, loan and payment in one place." },
+    { tag: "p", text: "IKON Engineering: a website for a machine shop and engineering workshop in Sharjah." },
+    { tag: "p", text: "Dezwell: a website for a refurbished laptop seller in Dubai." },
+    { tag: "p", text: "Arena Animation: one identity system across three campuses and a website rebuilt around the enquiry flow." },
     { tag: "h2", text: "Our process" },
-    { tag: "p", text: "Every project follows four steps: we listen, we plan, we build, we measure." },
+    { tag: "p", text: "Every project follows four steps: we listen, we plan, we build, we measure. You get a timeline in the quote before you commit, and the quote lists everything included: design, build, call, form and WhatsApp tracking, testing on real phones, and launch. Anything that costs extra is raised before it is added." },
+    { tag: "h2", text: "Support after launch" },
+    { tag: "p", text: "We stay on after go-live to fix, maintain and improve what we built." },
+    { tag: "h2", text: "Get a free quote" },
+    { tag: "p", text: "Call +91 70121 51014, message us on WhatsApp or fill in the form on this page. We work with businesses in Kochi, across Kerala and in the Gulf." },
   ],
-  legalLinks: false,
+  legalLinks: true,
+  privacyUrl: "/landing/web-app/privacy-policy/",
 };
