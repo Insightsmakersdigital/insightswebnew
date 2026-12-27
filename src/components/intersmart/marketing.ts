@@ -13,12 +13,12 @@ const MARKETING_VOICES = ["rafeek", "arena-thrissur", "arvind", "govind", "anas"
 export const marketingContent: LandingContent = {
   page: "marketing",
   whatsapp: "https://wa.me/917012151014?text=" + encodeURIComponent("Hi, I'm interested in marketing for my business."),
-  eyebrow: "360° marketing studio · Kochi, Kerala",
+  eyebrow: "Digital marketing studio · Kochi, Kerala",
   hero: "orbit",
   headline: ["Digital Marketing", "in Kochi"],
   rotating: ["followed", "found", "remembered", "enquiries"],
   intro: "Social media marketing, search engine marketing, SEO and branding, built to bring enquiries you can actually close.",
-  cta: "Get my 360° plan",
+  cta: "Get my marketing plan",
   arrivals: [],
   heroShots: [],
   heroStats: [
@@ -138,9 +138,9 @@ export const marketingContent: LandingContent = {
     line: "Tell us who you want to reach. We will tell you how we would reach them.",
     card: "Your next campaign starts with one message.",
     hurry: "Send us your page or website on WhatsApp and we will take a look.",
-    form: "Get Your 360° Plan",
+    form: "Get Your Marketing Plan",
   },
-  failsLine: ["We connect every channel into one ", "360° plan", "."],
+  failsLine: ["We connect every channel into one ", "marketing plan", "."],
   // Videos shown in "Our Services", in this order: public/videos/<name>.mp4 + .webp poster.
   reels: ["web-4", "mkt-1", "mkt-2", "web-3"],
   serviceFacts: [
@@ -231,7 +231,7 @@ export const marketingContent: LandingContent = {
   aboutLabel: "About your business",
   popupLine: "Tell us about your business. We will call you back and show you how we would reach your buyers.",
   faqs: [
-    { q: "What does 360 degree marketing mean?", a: "Social media, search, paid ads, content, video and branding planned as one, so each channel supports the others instead of being run by separate vendors." },
+    { q: "What does your digital marketing cover?", a: "Social media, search, paid ads, content, video and branding planned as one, so each channel supports the others instead of being run by separate vendors." },
     { q: "What happens after I send my details?", a: "Someone from our team calls or messages you on WhatsApp within one business day, asks about your business, and tells you what we would do first." },
     { q: "Which social platforms will you manage?", a: "Only the ones your audience uses. We find where your buyers spend time during the social audit and put budget and content there." },
     { q: "Do you run paid ads, or only organic content?", a: "Both. Organic content builds the brand and community; paid campaigns target the people most likely to convert." },
@@ -242,7 +242,7 @@ export const marketingContent: LandingContent = {
   ],
   faqBanner: "Get Expert Support to Market Your Business",
   seoCopy: [
-    { tag: "h2", text: "360 Degree Digital Marketing and Branding in Kerala" },
+    { tag: "h2", text: "Digital Marketing and Branding in Kerala" },
     { tag: "p", text: "Insights Marketers is a Kerala-based digital marketing, branding and web development studio led directly by founders Nived A. Sumithran (Chief Executive Officer) and Nuhman Daris (Chief Marketing Officer). Founded in 2024, the studio works on a simple rule: you work with us, not an account manager." },
     { tag: "h2", text: "Social media, performance marketing and branding" },
     { tag: "p", text: "Social media marketing covers content strategy, paid social campaigns, community engagement and performance audits. Performance marketing covers Google Ads and paid social, with conversion tracking and ongoing optimisation. Branding covers research, positioning, identity design, style guides and packaging." },
