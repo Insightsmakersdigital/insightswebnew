@@ -92,8 +92,8 @@ export function Hero() {
         <div className={orbit ? "grid items-center gap-x-10 gap-y-8 lg:grid-cols-[1.05fr_1fr]" : ""}>
         <div>
         <div className="relative">
-          <h1 className={`hero-rise relative mt-5 font-normal leading-[1.05] tracking-[-0.035em] ${orbit ? "whitespace-nowrap" : ""}`} style={{ fontSize: orbit ? "clamp(36px, 6.4vw, 92px)" : "clamp(32px, 5.6vw, 80px)", ...rise(0.12) }}>
-            {c.headline[0]} <span className={`yw ${orbit ? "" : "block"}`}>{c.headline[1]}</span>
+          <h1 className={`hero-rise relative mt-5 font-normal leading-[1.05] tracking-[-0.035em] `} style={{ fontSize: orbit ? "clamp(34px, 5.2vw, 72px)" : "clamp(32px, 5.6vw, 80px)", ...rise(0.12) }}>
+            {c.headline[0]} <span className="yw block">{c.headline[1]}</span>
           </h1>
           {!orbit && <HeroGrowth />}
           {orbit && <div className="hero-rise" style={rise(0.18)}><Rotator words={c.rotating} /></div>}
@@ -128,7 +128,9 @@ export function Hero() {
                 <div key={st.label} className={`card p-3 ${cardArt.box}`}>
                   <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center">
                     <CardArt index={st.art} className="!mb-0 !h-[36px] !w-[36px] shrink-0" />
-                    <b className="block text-[32px] font-normal leading-none"><CountUp to={st.to} suffix={st.suffix} delay={0.7} /></b>
+                    {st.to === undefined
+                      ? <b className="block text-[15px] font-medium leading-[1.15]">{st.title}</b>
+                      : <b className="block text-[32px] font-normal leading-none"><CountUp to={st.to} suffix={st.suffix} delay={0.7} /></b>}
                   </div>
                   <span className="mt-2 block text-[12px] leading-[1.3] text-black/60">{st.label}</span>
                 </div>
