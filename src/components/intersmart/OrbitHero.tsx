@@ -2,7 +2,7 @@
 /* eslint-disable @next/next/no-img-element */
 // The marketing hero's right side: the six channels sit on a wheel that turns
 // one step at a time. Whichever channel reaches the top shows its work in the
-// middle. Full circle = 360° marketing.
+// middle.
 import { useEffect, useState } from "react";
 import { I } from "./data";
 import s from "./OrbitHero.module.css";
