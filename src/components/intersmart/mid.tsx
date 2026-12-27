@@ -25,6 +25,7 @@ const tabIcons = {
   brand: <svg {...ico}><path d="M12 19l7-7 3 3-7 7-3-3zM18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5zM2 2l7.5 7.5" /><circle cx="11" cy="11" r="2" /></svg>,
   social: <svg {...ico}><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z" /></svg>,
   seo: <svg {...ico}><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4M8 12.5l2-2 2 1.5 2.5-3" /></svg>,
+  ai: <svg {...ico}><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 16v4M17 18h4" /></svg>,
   video: <svg {...ico}><rect x="3" y="5" width="18" height="14" rx="3" /><path d="m10 9 5.5 3-5.5 3z" /></svg>,
 };
 
@@ -167,7 +168,7 @@ export function Services() {
 }
 
 export function CaseStudies() {
-  const { caseStudies, caseIntro, casesTitle } = useLanding();
+  const { page, caseStudies, caseIntro, casesTitle } = useLanding();
   return (
     <section id="caseStudies" className="bg-[#f5f7fb] py-[90px]">
       <div className="ism-wrap">
@@ -206,6 +207,14 @@ export function CaseStudies() {
             </article>
           ))}
         </div>
+        {page === "marketing" && (
+          <div className="mt-10 text-center">
+            <a href="/work/" className="hero-btn group inline-flex h-[52px] items-center gap-3 rounded-full bg-black px-7 text-[15px] text-white">
+              See more work
+              <img src={A("hire-arrow.svg")} alt="" className="h-[14px] w-auto invert transition-transform duration-200 group-hover:translate-x-1" />
+            </a>
+          </div>
+        )}
       </div>
     </section>
   );
@@ -231,46 +240,6 @@ function Num({ text, delay = 0 }: { text: string; delay?: number }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [text, delay]);
   return <>{hit ? `${v}${hit[2]}` : text}</>;
-}
-
-/** One large quote at a time; the client logos below show whose turn it is. */
-function Spotlight() {
-  const { testimonials } = useLanding();
-  const [at, setAt] = useState(0);
-  const [hold, setHold] = useState(false);
-  useEffect(() => {
-    if (hold || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = setTimeout(() => setAt((at + 1) % testimonials.length), 6000);
-    return () => clearTimeout(timer);
-  }, [at, hold, testimonials.length]);
-  const q = testimonials[at];
-  return (
-    <div className="mt-8" onPointerEnter={() => setHold(true)} onPointerLeave={() => setHold(false)} onFocus={() => setHold(true)} onBlur={() => setHold(false)}>
-      <figure key={at} className="wc-fade grid items-center gap-8 rounded-[14px] bg-[#f3f4f7] p-6 sm:p-10 md:grid-cols-[220px_1fr]">
-        <div className="grid h-[140px] place-items-center rounded-[14px] bg-white p-6 md:h-[220px]">
-          <img src={q.logo} alt="" className="max-h-full max-w-full object-contain" />
-        </div>
-        <div className="min-h-[220px] content-center">
-          <blockquote className="text-[clamp(18px,2.2vw,28px)] font-light leading-[1.35]">“{q.quote}”</blockquote>
-          <figcaption className="mt-5 text-[15px]"><b>{q.name}</b>, <span className="text-[#555]">{q.company}</span></figcaption>
-        </div>
-      </figure>
-      <div className="mt-4 flex flex-wrap justify-center gap-2">
-        {testimonials.map((v, i) => (
-          <button
-            key={v.name + v.company}
-            type="button"
-            onClick={() => setAt(i)}
-            aria-label={`${v.name}, ${v.company}`}
-            aria-current={i === at}
-            className={`grid h-[52px] w-[76px] place-items-center rounded-[12px] border bg-white p-2 transition-all ${i === at ? "border-black" : "border-[#e6e6e6] opacity-45 hover:opacity-100"}`}
-          >
-            <img src={v.logo} alt="" className="max-h-full max-w-full object-contain" />
-          </button>
-        ))}
-      </div>
-    </div>
-  );
 }
 
 const stag = (i: number) => ({ "--i": i }) as React.CSSProperties;
@@ -371,7 +340,7 @@ export function WhyChoose() {
               <p className="wc-item mt-4 max-w-[560px] text-[13px] font-light leading-[1.6]" style={stag(1)}>
                 {trust}
               </p>
-              {c.page === "web-app" ? <QuoteAndLogos /> : <Spotlight />}
+              <QuoteAndLogos />
             </>
           )}
           {tab === 1 && (

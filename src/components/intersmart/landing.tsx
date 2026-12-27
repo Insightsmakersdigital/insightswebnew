@@ -18,7 +18,8 @@ export type LandingContent = {
   rotating: readonly string[]; // words cycling under the headline (orbit hero)
   arrivals: readonly string[]; // five bubbles on the hero growth line
   heroShots: readonly { src: string; label: string; fit: string }[];
-  heroStats: readonly { to: number; suffix: string; label: string; art: number }[];
+  // Either a counting number (`to`) or a short `title`.
+  heroStats: readonly { to?: number; suffix?: string; title?: string; label: string; art: number }[];
   founderLine: readonly [string, string, string];
   partnersTitle: string;
   failsLine: readonly [string, string, string];
@@ -38,7 +39,7 @@ export type LandingContent = {
   partners: readonly string[];
   failsTitle: readonly [string, string];
   fails: readonly { n: string; a: string; b: string }[];
-  services: readonly { tab: string; title: string; icon: "web" | "brand" | "social" | "seo" | "video" | "ads" | "app"; items: readonly (readonly [string, string])[] }[];
+  services: readonly { tab: string; title: string; icon: "web" | "brand" | "social" | "seo" | "video" | "ads" | "app" | "ai"; items: readonly (readonly [string, string])[] }[];
   serviceFacts: readonly (readonly [string, string])[];
   reels: readonly string[]; // video names in public/videos
   caseIntro: string;
