@@ -86,15 +86,12 @@
   border: 0; border-radius: 12px; background: none; color: var(--ink); cursor: pointer;
 }
 .close:hover { background: #d4d4d1; }
-.tabs { display: flex; gap: 4px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
-.tabs button {
-  flex: none; min-width: 112px; min-height: 44px; padding: 0 20px;
-  border: 0; border-radius: 12px 12px 0 0; background: none; color: #4d4d4d;
-  font: inherit; font-size: 14px; font-weight: 500; white-space: nowrap; cursor: pointer;
+.tab {
+  display: flex; align-items: center; min-width: 0; max-width: 280px; min-height: 44px; padding: 0 20px;
+  overflow: hidden; border-radius: 12px 12px 0 0; background: var(--paper);
+  font-size: 14px; font-weight: 500; white-space: nowrap;
 }
-.tabs button:hover { background: #d9d9d6; }
-.tabs button[aria-pressed="true"] { background: var(--paper); color: var(--ink); }
-.close:focus-visible, .tabs button:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+.close:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
 
 .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px; }
 .address {
@@ -111,19 +108,32 @@
 }
 .devices button[aria-pressed="true"], .action.primary { border-color: var(--ink); background: var(--ink); color: var(--paper); }
 
-.page { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; background: var(--ink); }
-.page:focus { outline: 0; }
-.page img { display: block; width: 100%; height: auto; }
-.pageDesktop { max-width: 1920px; margin-inline: auto; }
-.pageMobile { width: min(430px, 100%); margin-inline: auto; }
+.page { position: relative; display: flex; justify-content: center; flex: 1; min-height: 0; background: var(--ink); }
+/* covers the frame until the site is ready, then fades */
+.loading {
+  position: absolute; inset: 0; z-index: 1; display: grid; place-items: center;
+  transition: opacity 400ms ease, visibility 400ms;
+}
+.loading[data-ready="true"] { opacity: 0; visibility: hidden; }
+.loaderLogo { position: relative; width: min(360px, 70%); max-height: 60%; }
+.loaderLogo img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  animation: assemble 2400ms cubic-bezier(0.16, 1, 0.3, 1) infinite both;
+}
+@keyframes assemble {
+  0% { opacity: 0; transform: var(--from); }
+  35%, 82% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: none; }
+}
+.frame, .frameMobile { width: 100%; height: 100%; border: 0; }
+.frameMobile { width: min(390px, 100%); }
 
-/* A phone already gets the mobile capture; the switch would only take room,
-   and a desktop page is unreadable at that width. */
+/* A phone already gets the site's own mobile layout. */
 @media (max-width: 809px) {
   .devices { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .full { animation: none; }
+  .full, .loaderLogo img { animation: none; }
   .shortcuts button { transition: none; }
 }

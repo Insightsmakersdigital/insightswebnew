@@ -971,10 +971,19 @@ export interface WorkItem {
   website?: {
     icon: string; // square, shown on the start page shortcut
     summary: string;
-    url?: string; // the live site; omit to hide "Visit live site"
-    // One entry per page of the client's site, in tab order. Each list is
-    // that page's full-length screenshot, cut into top-to-bottom pieces.
-    pages: { label: string; desktop: string[]; mobile?: string[] }[];
+    // The live site, shown in a frame: must be https and must not block
+    // embedding (no X-Frame-Options / frame-ancestors).
+    url: string;
+    // Shown while the site loads: the client's logo, rebuilt piece by piece.
+    loader: {
+      src: string;
+      width: number;
+      height: number;
+      bg: string; // whatever the logo is drawn to sit on
+      // `clip` cuts one piece out of the logo, `from` is the transform it
+      // arrives from, `origin` the point it turns around.
+      parts: { clip: string; from: string; origin?: string }[];
+    };
   };
 }
 
@@ -1593,47 +1602,6 @@ export const WORK_ITEMS: WorkItem[] = [
   // Beyond Borders each also have a separate SMM entry above -- same
   // client, different engagement, different section.
   {
-    slug: "arena-animation-thrissur-web-app",
-    name: "Arena Animation",
-    cardName: "Arena Animation Thrissur",
-    project: "Website & app work — Thrissur campus",
-    services: ["website-development", "app-development"],
-    result: "Case study write-up coming soon",
-    tint: "266 60% 55%",
-    category: "web-app",
-    caseStudy: {
-      challenge: "Case study details to be added.",
-      approach: "Case study details to be added.",
-      outcome: "Case study details to be added.",
-    },
-  },
-  {
-    slug: "beyond-borders-web-app",
-    name: "Beyond Borders",
-    project: "Website & app work for Beyond Borders",
-    services: ["website-development", "app-development"],
-    result: "Case study write-up coming soon",
-    tint: "168 55% 40%",
-    category: "web-app",
-    caseStudy: {
-      challenge: "Case study details to be added.",
-      approach: "Case study details to be added.",
-      outcome: "Case study details to be added.",
-    },
-    app: {
-      icon: "/images/work-webapp/beyond-borders-web-app/icon.webp",
-      summary: "Manage student loans, track payments and stay on top of dues.",
-      screens: [
-        appScreen("beyond-borders-web-app", "dashboard", "Dashboard"),
-        appScreen("beyond-borders-web-app", "students", "Students"),
-        appScreen("beyond-borders-web-app", "add-student", "Add student"),
-        appScreen("beyond-borders-web-app", "student-details", "Student details"),
-        appScreen("beyond-borders-web-app", "payments", "Payments"),
-        appScreen("beyond-borders-web-app", "notifications", "Notifications"),
-      ],
-    },
-  },
-  {
     slug: "ikon-engineering",
     name: "IKON Engineering",
     project: "Website development for IKON Engineering",
@@ -1648,13 +1616,22 @@ export const WORK_ITEMS: WorkItem[] = [
     },
     website: {
       icon: "/images/work-webapp/ikon-engineering/icon.webp",
+      url: "https://ikonuae.com/",
       summary: "Website for a machine shop and engineering workshop in Sharjah.",
-      pages: [
-        { label: "Home", desktop: webPage("ikon-engineering", "home", 4), mobile: webPage("ikon-engineering", "home-m", 9) },
-        { label: "About", desktop: webPage("ikon-engineering", "about", 6), mobile: webPage("ikon-engineering", "about-m", 14) },
-        { label: "Capabilities", desktop: webPage("ikon-engineering", "capabilities", 3), mobile: webPage("ikon-engineering", "capabilities-m", 5) },
-        { label: "Industries", desktop: webPage("ikon-engineering", "industries", 3), mobile: webPage("ikon-engineering", "industries-m", 6) },
-      ],
+      loader: {
+        src: "/images/work-webapp/ikon-engineering/loader.webp",
+        width: 720,
+        height: 112,
+        bg: "#fff",
+        parts: [
+          { clip: "inset(0 84% 0 0)", from: "translateX(-24%) rotate(-12deg)" },
+          { clip: "inset(0 68% 19% 16%)", from: "translateY(-40%)" },
+          { clip: "inset(0 43% 19% 45.6%)", from: "translateY(40%)" },
+          { clip: "ellipse(6.6% 43% at 38.8% 42%)", from: "rotate(-270deg) scale(1.8)", origin: "38.8% 42%" },
+          { clip: "inset(0 0 0 57%)", from: "translateX(8%)" },
+          { clip: "inset(81% 43% 0 16%)", from: "translateY(16%)" },
+        ],
+      },
     },
   },
   {
@@ -1672,13 +1649,92 @@ export const WORK_ITEMS: WorkItem[] = [
     },
     website: {
       icon: "/images/work-webapp/dezwell-website/icon.webp",
+      url: "https://dezwellprofile.insightsmarketers.com/",
       summary: "Website for a refurbished laptop seller in Dubai.",
-      // No mobile captures yet: add `mobile` per page when they exist.
-      pages: [
-        { label: "Home", desktop: webPage("dezwell-website", "home", 7) },
-        { label: "About", desktop: webPage("dezwell-website", "about", 4) },
-        { label: "Quality", desktop: webPage("dezwell-website", "quality", 4) },
-        { label: "Services", desktop: webPage("dezwell-website", "services", 3) },
+      loader: {
+        src: "/images/work-webapp/dezwell-website/loader.webp",
+        width: 720,
+        height: 129,
+        bg: "#fff",
+        parts: [
+          { clip: "polygon(0 0, 21.3% 0, 11.5% 100%, 0 100%)", from: "translateX(-10%)" },
+          { clip: "polygon(21.3% 0, 28.6% 0, 19% 100%, 11.5% 100%)", from: "translate(5%, -70%)" },
+          { clip: "polygon(28.6% 0, 37% 0, 28% 100%, 19% 100%)", from: "translate(-5%, 70%)" },
+          { clip: "inset(0 0 0 38%)", from: "translateX(8%)" },
+        ],
+      },
+    },
+  },
+  {
+    slug: "arena-animation-thrissur-web-app",
+    name: "Arena Animation",
+    cardName: "Arena Animation Thrissur",
+    project: "Website & app work — Thrissur campus",
+    services: ["website-development", "app-development"],
+    result: "Case study write-up coming soon",
+    tint: "266 60% 55%",
+    category: "web-app",
+    caseStudy: {
+      challenge: "Case study details to be added.",
+      approach: "Case study details to be added.",
+      outcome: "Case study details to be added.",
+    },
+    website: {
+      icon: "/images/instagram/arena-animation-thrissur/logo.webp",
+      url: "https://arenathrissur.insightsmarketers.com/",
+      summary: "Website for an animation, VFX and game design institute in Thrissur.",
+      loader: {
+        src: "/images/work-webapp/arena-animation-thrissur-web-app/loader.webp",
+        width: 720,
+        height: 443,
+        bg: "#fff",
+        parts: [
+          { clip: "inset(0 0 58.5% 0)", from: "translateY(-30%)" },
+          { clip: "inset(41.5% 0 25% 0)", from: "translateX(-30%)" },
+          { clip: "inset(75% 0 0 0)", from: "translateY(30%)" },
+        ],
+      },
+    },
+  },
+  {
+    slug: "beyond-borders-web-app",
+    name: "Beyond Borders",
+    project: "Website & app work for Beyond Borders",
+    services: ["website-development", "app-development"],
+    result: "Case study write-up coming soon",
+    tint: "168 55% 40%",
+    category: "web-app",
+    caseStudy: {
+      challenge: "Case study details to be added.",
+      approach: "Case study details to be added.",
+      outcome: "Case study details to be added.",
+    },
+    website: {
+      icon: "/images/work-webapp/beyond-borders-web-app/icon.webp",
+      url: "https://beyondbordersstudy.com/",
+      summary: "Website for an education consultancy in Kochi.",
+      loader: {
+        src: "/images/work-webapp/beyond-borders-web-app/loader.webp",
+        width: 532,
+        height: 202,
+        bg: "#07666d",
+        parts: [
+          { clip: "inset(0 61% 56% 0)", from: "translateX(-20%)" },
+          { clip: "inset(45% 61% 0 0)", from: "translateX(20%)" },
+          { clip: "inset(0 0 0 41%)", from: "translateY(14%)" },
+        ],
+      },
+    },
+    app: {
+      icon: "/images/work-webapp/beyond-borders-web-app/icon.webp",
+      summary: "Manage student loans, track payments and stay on top of dues.",
+      screens: [
+        appScreen("beyond-borders-web-app", "dashboard", "Dashboard"),
+        appScreen("beyond-borders-web-app", "students", "Students"),
+        appScreen("beyond-borders-web-app", "add-student", "Add student"),
+        appScreen("beyond-borders-web-app", "student-details", "Student details"),
+        appScreen("beyond-borders-web-app", "payments", "Payments"),
+        appScreen("beyond-borders-web-app", "notifications", "Notifications"),
       ],
     },
   },
@@ -1719,12 +1775,6 @@ export function performGallery(slug: string, count: number) {
 // public/images/work-branding/{slug}/ -- branding case-study photos.
 export function brandingGallery(slug: string, count: number) {
   return workGallery("work-branding", slug, count);
-}
-
-// public/images/work-webapp/{slug}/{page}-1.webp..{page}-N.webp -- one
-// website page, top to bottom.
-export function webPage(slug: string, page: string, count: number) {
-  return Array.from({ length: count }, (_, i) => `/images/work-webapp/${slug}/${page}-${i + 1}.webp`);
 }
 
 // public/images/work-webapp/{slug}/{file}.webp -- one app screen.
