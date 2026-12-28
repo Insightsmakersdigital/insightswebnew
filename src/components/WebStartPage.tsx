@@ -10,15 +10,13 @@ export type SiteItem = WorkItem & { website: NonNullable<WorkItem["website"]> };
 // History-state key: opening a site pushes one entry, so the phone's Back
 // button closes the site instead of leaving the page.
 const HISTORY_KEY = "openWebsite";
-// Placeholder shape for a screenshot piece until its file arrives.
-const PIECE = { desktop: { width: 1920, height: 1400 }, mobile: { width: 786, height: 1400 } };
 
 const siteName = (site: SiteItem) => site.cardName ?? site.name;
 const prettyUrl = (url: string) => url.replace(/^https?:\/\/|\/$/g, "");
 
 // The websites half of /work/web-app: a browser start page with one pinned
-// shortcut per client. Opening one fills the whole window with that site's
-// captured pages. A new site is images plus WorkItem.website in data/site.ts.
+// shortcut per client. Opening one fills the whole window with the live
+// site in a frame. A new site is an icon plus WorkItem.website in data/site.ts.
 export default function WebStartPage({ sites }: { sites: SiteItem[] }) {
   const [query, setQuery] = useState("");
   const [openSlug, setOpenSlug] = useState<string | null>(null);
@@ -47,7 +45,14 @@ export default function WebStartPage({ sites }: { sites: SiteItem[] }) {
   }, []);
 
   useEffect(() => {
-    if (!openSlug && lastOpened.current) shortcutRefs.current[lastOpened.current]?.focus({ preventScroll: true });
+    if (openSlug || !lastOpened.current) return;
+    shortcutRefs.current[lastOpened.current]?.focus({ preventScroll: true });
+    // Go back only after the frame is gone: links followed inside it add
+    // history entries, and back() would otherwise just navigate the frame.
+    if (pushed.current) {
+      pushed.current = false;
+      window.history.back();
+    }
   }, [openSlug]);
 
   function open(slug: string, from: HTMLElement | null) {
@@ -68,14 +73,7 @@ export default function WebStartPage({ sites }: { sites: SiteItem[] }) {
     setOpenSlug(slug);
   }
 
-  const close = useCallback(() => {
-    // Going back removes the entry we added; onPop then clears the state.
-    if (pushed.current) {
-      pushed.current = false;
-      window.history.back();
-    }
-    setOpenSlug(null);
-  }, []);
+  const close = useCallback(() => setOpenSlug(null), []);
 
   return (
     <div className={styles.window}>
@@ -160,20 +158,18 @@ export default function WebStartPage({ sites }: { sites: SiteItem[] }) {
 // A modal <dialog>: sits above the site header, traps focus and handles
 // Escape without extra code.
 function FullScreenSite({ site, origin, onClose }: { site: SiteItem; origin: CSSProperties; onClose: () => void }) {
-  const [pageIndex, setPageIndex] = useState(0);
-  // Handsets start on the mobile capture, where one exists. Read up front
-  // (this only ever renders in the browser) so a phone never starts
-  // downloading the desktop image first.
-  const [device, setDevice] = useState<"desktop" | "mobile">(() =>
-    window.matchMedia("(max-width: 809px)").matches ? "mobile" : "desktop"
-  );
+  const [device, setDevice] = useState<"desktop" | "mobile">("desktop");
+  const [loaded, setLoaded] = useState(false);
+  // The loader stays long enough to assemble the logo once, and gives way
+  // after 8s even if a slow asset still hasn't fired the frame's load event.
+  const [elapsed, setElapsed] = useState<"none" | "min" | "max">("none");
+  // Bumped by Reload: a new key remounts the frame.
+  const [visit, setVisit] = useState(0);
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const scrollRef = useRef<HTMLDivElement>(null);
 
-  const { pages, url } = site.website;
-  const page = pages[pageIndex];
-  const mobile = device === "mobile" && !!page.mobile?.length;
-  const images = (mobile ? page.mobile : page.desktop) ?? [];
+  const { url, loader } = site.website;
+  const ready = elapsed === "max" || (loaded && elapsed === "min");
+  const mobile = device === "mobile";
   const name = siteName(site);
 
   useEffect(() => {
@@ -190,8 +186,13 @@ function FullScreenSite({ site, origin, onClose }: { site: SiteItem; origin: CSS
   }, []);
 
   useEffect(() => {
-    scrollRef.current?.focus({ preventScroll: true });
-  }, [pageIndex, mobile]);
+    const min = window.setTimeout(() => setElapsed("min"), 1600);
+    const max = window.setTimeout(() => setElapsed("max"), 8000);
+    return () => {
+      window.clearTimeout(min);
+      window.clearTimeout(max);
+    };
+  }, [visit]);
 
   return (
     <dialog
@@ -211,59 +212,67 @@ function FullScreenSite({ site, origin, onClose }: { site: SiteItem; origin: CSS
               <path d="M6 6l12 12M18 6L6 18" />
             </svg>
           </button>
-          <div className={styles.tabs} role="group" aria-label={`${name} pages`}>
-            {pages.map((p, i) => (
-              <button type="button" key={p.label} aria-pressed={i === pageIndex} onClick={() => setPageIndex(i)}>
-                {p.label}
-              </button>
-            ))}
-          </div>
+          <span className={styles.tab}>{name}</span>
         </div>
         <div className={styles.toolbar}>
+          <button
+            type="button"
+            className={styles.close}
+            aria-label="Reload website"
+            onClick={() => {
+              setLoaded(false);
+              setElapsed("none");
+              setVisit((v) => v + 1);
+            }}
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" />
+            </svg>
+          </button>
           <span className={styles.address}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={site.website.icon} alt="" width={20} height={20} />
-            <span>{url ? prettyUrl(url) : name}</span>
+            <span>{prettyUrl(url)}</span>
           </span>
-          {!!page.mobile?.length && (
-            <span className={styles.devices} role="group" aria-label="Screen size">
-              <button type="button" aria-pressed={!mobile} onClick={() => setDevice("desktop")}>
-                Desktop
-              </button>
-              <button type="button" aria-pressed={mobile} onClick={() => setDevice("mobile")}>
-                Mobile
-              </button>
-            </span>
-          )}
-          {url && (
-            <a className={styles.action} href={url} target="_blank" rel="noopener noreferrer">
-              Visit live site
-            </a>
-          )}
+          <span className={styles.devices} role="group" aria-label="Screen size">
+            <button type="button" aria-pressed={!mobile} onClick={() => setDevice("desktop")}>
+              Desktop
+            </button>
+            <button type="button" aria-pressed={mobile} onClick={() => setDevice("mobile")}>
+              Mobile
+            </button>
+          </span>
+          <a className={styles.action} href={url} target="_blank" rel="noopener noreferrer">
+            Open in new tab
+          </a>
           <Link href="/contact" className={`${styles.action} ${styles.primary}`}>
             Start a project
           </Link>
         </div>
       </div>
 
-      {/* Keyed so switching page or screen size starts at the top. */}
-      <div key={`${pageIndex}-${mobile}`} ref={scrollRef} className={styles.page} tabIndex={0} role="region" aria-label={`${name} ${page.label} page, scrollable`}>
-        <div className={mobile ? styles.pageMobile : styles.pageDesktop}>
-          {images.map((src, i) => (
-            // width/height only reserve space until the file arrives (its real
-            // shape then wins). Without them every unloaded piece is 0px tall,
-            // so they would all load at once.
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              key={src}
-              src={src}
-              width={PIECE[mobile ? "mobile" : "desktop"].width}
-              height={PIECE[mobile ? "mobile" : "desktop"].height}
-              loading={i === 0 ? "eager" : "lazy"}
-              alt={i === 0 ? `${name} ${page.label} page, ${mobile ? "mobile" : "desktop"} view` : ""}
-            />
-          ))}
+      <div className={styles.page}>
+        <div className={styles.loading} data-ready={ready} style={{ background: loader.bg }} role="status" aria-label={ready ? "" : `Loading ${name}`}>
+          {/* Keyed so Reload replays it from the start. */}
+          <div key={visit} className={styles.loaderLogo} style={{ aspectRatio: `${loader.width} / ${loader.height}` }} aria-hidden="true">
+            {loader.parts.map((part, i) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                key={part.clip}
+                src={loader.src}
+                alt=""
+                style={{ clipPath: part.clip, transformOrigin: part.origin, animationDelay: `${i * 120}ms`, "--from": part.from } as CSSProperties}
+              />
+            ))}
+          </div>
         </div>
+        <iframe
+          key={visit}
+          className={mobile ? styles.frameMobile : styles.frame}
+          src={url}
+          title={`${name} live website`}
+          onLoad={() => setLoaded(true)}
+        />
       </div>
     </dialog>
   );
