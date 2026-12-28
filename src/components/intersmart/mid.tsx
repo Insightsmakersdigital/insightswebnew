@@ -207,14 +207,12 @@ export function CaseStudies() {
             </article>
           ))}
         </div>
-        {page === "marketing" && (
-          <div className="mt-10 text-center">
-            <a href="/work/" className="hero-btn group inline-flex h-[52px] items-center gap-3 rounded-full bg-black px-7 text-[15px] text-white">
-              See more work
-              <img src={A("hire-arrow.svg")} alt="" className="h-[14px] w-auto invert transition-transform duration-200 group-hover:translate-x-1" />
-            </a>
-          </div>
-        )}
+        <div className="mt-10 text-center">
+          <a href="/work/" className="hero-btn group inline-flex h-[52px] items-center gap-3 rounded-full bg-black px-7 text-[15px] text-white">
+            See more work
+            <img src={A("hire-arrow.svg")} alt="" className="h-[14px] w-auto invert transition-transform duration-200 group-hover:translate-x-1" />
+          </a>
+        </div>
       </div>
     </section>
   );
