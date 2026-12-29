@@ -12,8 +12,8 @@ const WEB3FORMS_ACCESS_KEY = "f5543978-3e6a-486b-8d3a-69fea2f8023f";
 // and the dedicated /contact page. Row hairlines arm once the form scrolls
 // into view (IntersectionObserver, one-shot); submit posts straight to
 // Web3Forms (static export has no backend of its own to receive it).
-// variant="compact" (homepage) drops Email/Message for just Name + Number
-// -- a lower-friction ask than the full form on the dedicated /contact page.
+// Both variants ask for Email (overseas leads can't always be reached by
+// phone). variant="compact" keeps Message optional.
 export default function ContactForm({ variant = "full" }: { variant?: "full" | "compact" }) {
   const compact = variant === "compact";
   const formRef = useRef<HTMLFormElement>(null);
@@ -95,6 +95,12 @@ export default function ContactForm({ variant = "full" }: { variant?: "full" | "
           Name*
         </label>
       </div>
+      <div className="contact-field-wrap">
+        <input className="contact-field" id="email" name="email" type="email" placeholder=" " autoComplete="email" required />
+        <label className="contact-field-label" htmlFor="email">
+          Email*
+        </label>
+      </div>
       {compact ? (
         <>
           <div className="contact-field-wrap">
@@ -112,12 +118,6 @@ export default function ContactForm({ variant = "full" }: { variant?: "full" | "
         </>
       ) : (
         <>
-          <div className="contact-field-wrap">
-            <input className="contact-field" id="email" name="email" type="email" placeholder=" " autoComplete="email" required />
-            <label className="contact-field-label" htmlFor="email">
-              Email*
-            </label>
-          </div>
           <div className="contact-field-wrap contact-field-wrap-message">
             <textarea className="contact-field contact-field-message" id="message" name="message" placeholder=" " required></textarea>
             <label className="contact-field-label contact-field-label-message" htmlFor="message">
