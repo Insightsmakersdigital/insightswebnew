@@ -31,7 +31,7 @@ function ExpertForm({ submitLabel = "Submit Now", compact = false }: { submitLab
     data.append("phone", phone);
     const email = String(f.get("email") ?? "").trim();
     const about = String(f.get("about") ?? "").trim();
-    if (email) data.append("email", email);
+    data.append("email", email);
     if (about) data.append("brief", about);
     data.append("lead_source", source);
     Object.entries(attribution).forEach(([k, v]) => data.append(k, v));
@@ -84,12 +84,10 @@ function ExpertForm({ submitLabel = "Submit Now", compact = false }: { submitLab
         {compact ? "Name" : "Full Name"}
         <input required type="text" name="name" className="field" />
       </label>
-      {!compact && (
-        <label className="block text-[13px] text-white">
-          Business Email
-          <input type="email" name="email" className="field" />
-        </label>
-      )}
+      <label className="block text-[13px] text-white">
+        {compact ? "Email" : "Business Email"} <span className="text-[#ff5a5a]">*</span>
+        <input required type="email" name="email" autoComplete="email" className="field" />
+      </label>
       <label className="block text-[13px] text-white">
         {aboutLabel}
         <textarea name="about" rows={2} className="field resize-none" />
