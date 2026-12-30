@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { LEAD_FLAG } from "./ApplyForm";
+import { trackAdsLead } from "./webapp/leadUtils";
 
 // Runs on the thank-you page only. Pushes one `generate_lead` event to
 // Google Tag Manager for each real form submission: the flag is set by
@@ -19,6 +20,7 @@ export default function LeadConversion() {
     if (!pending) return;
     const w = window as unknown as { dataLayer?: unknown[] };
     (w.dataLayer = w.dataLayer || []).push({ event: "generate_lead", form_id: "apply" });
+    trackAdsLead();
   }, []);
 
   return null;

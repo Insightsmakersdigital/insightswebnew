@@ -48,3 +48,14 @@ export function pushEvent(event: string, params: Record<string, unknown> = {}) {
   const w = window as unknown as { dataLayer?: unknown[] };
   (w.dataLayer = w.dataLayer || []).push({ event, ...params });
 }
+
+// Google Ads "Submit lead forms" conversion. Call once per successful
+// submission; gtag is defined in the <head> (app/layout.tsx).
+export function trackAdsLead() {
+  const w = window as unknown as { gtag?: (...args: unknown[]) => void };
+  w.gtag?.("event", "conversion", {
+    send_to: "AW-18650198698/VfiACLmA9tIdEKrljb1F",
+    value: 1.0,
+    currency: "INR",
+  });
+}

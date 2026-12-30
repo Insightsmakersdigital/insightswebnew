@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { A, I, TEL, BRAND, EMAIL, PHONES, socials } from "./data";
 import { useLanding } from "./landing";
 import { LEAD_FLAG } from "../ApplyForm";
-import { WEB3FORMS_ACCESS_KEY, isValidPhone, leadSource, pushEvent, readAttribution } from "../webapp/leadUtils";
+import { WEB3FORMS_ACCESS_KEY, isValidPhone, leadSource, pushEvent, readAttribution, trackAdsLead } from "../webapp/leadUtils";
 
 function ExpertForm({ submitLabel = "Submit Now", compact = false }: { submitLabel?: string; compact?: boolean }) {
   const { page, thankYouUrl, aboutLabel, legalLinks, privacyUrl = "/privacy-policy/" } = useLanding();
@@ -48,11 +48,13 @@ function ExpertForm({ submitLabel = "Submit Now", compact = false }: { submitLab
           sessionStorage.setItem(LEAD_FLAG, "1");
         } catch {
           pushEvent("generate_lead", { form_id: "apply", lead_source: source });
+          trackAdsLead();
         }
         window.location.assign(thankYouUrl);
         return;
       }
       pushEvent("generate_lead", { form_id: page, lead_source: source });
+      trackAdsLead();
       setSent(true);
     } catch {
       setError("Something went wrong. Please call or WhatsApp us instead.");
