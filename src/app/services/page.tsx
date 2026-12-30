@@ -5,8 +5,10 @@ import PageHero from "../../components/PageHero";
 import ServiceHoverList from "../../components/ServiceHoverList";
 import { SERVICES } from "../../data/site";
 import styles from "./services.module.css";
+import { shareCard } from "../../data/shareCard";
 
 export const metadata: Metadata = {
+  ...shareCard("services"),
   alternates: { canonical: "/services/" },
   title: "Services",
   description: `Social media, SEO, ads, branding, packaging, websites, apps and automation: ${SERVICES.length} services from one founder-led studio in Kerala.`,

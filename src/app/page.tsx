@@ -114,6 +114,14 @@ const faqItems = [
   },
 ];
 
+const WEBSITE = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Insights Marketers",
+  alternateName: "INSIGHTS",
+  url: "https://www.insightsmarketers.com/",
+};
+
 export default function HomePage() {
   return (
     // .home-page scopes the decorative column-guide grid lines (see
@@ -130,6 +138,8 @@ export default function HomePage() {
       />
       <Header />
 
+      {/* Tells Google the site name to show in results. */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(WEBSITE) }} />
       <main id="main">
         <Hero
           brand={SITE_SHORT}

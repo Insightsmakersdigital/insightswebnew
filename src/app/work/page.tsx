@@ -7,8 +7,10 @@ import RevealHeading from "../../components/RevealHeading";
 import FlowingMenu from "../../components/FlowingMenu";
 import DriftWall from "../../components/DriftWall";
 import { WORK_ITEMS, WORK_CATEGORIES, seededImage } from "../../data/site";
+import { shareCard } from "../../data/shareCard";
 
 export const metadata: Metadata = {
+  ...shareCard("work"),
   alternates: { canonical: "/work/" },
   title: "Work",
   description: "Real work, for real clients, organized by discipline -- pick one to see the case studies.",

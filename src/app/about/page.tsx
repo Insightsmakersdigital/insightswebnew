@@ -7,8 +7,10 @@ import PillarAccordion from "../../components/PillarAccordion";
 import StatsCascade from "../../components/StatsCascade";
 import { PILLARS, PILLAR_HEADLINES, servicesByPillar } from "../../data/site";
 import styles from "./about.module.css";
+import { shareCard } from "../../data/shareCard";
 
 export const metadata: Metadata = {
+  ...shareCard("about"),
   alternates: { canonical: "/about/" },
   title: "About",
   description: "A Kerala-based studio running marketing, branding, and web development as one system, not three separate vendors.",

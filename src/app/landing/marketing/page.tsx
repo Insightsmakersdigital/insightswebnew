@@ -6,9 +6,11 @@ import { LandingProvider } from "../../../components/intersmart/landing";
 import { Header, Hero, Partners, WhyFails } from "../../../components/intersmart/top";
 import { Services, CaseStudies, WhyChoose, Advantage } from "../../../components/intersmart/mid";
 import { SpeakExperts, Faq, Company, Footer, FloatingCta } from "../../../components/intersmart/bottom";
+import { shareCard } from "../../../data/shareCard";
 
 // Ad landing page, also open to search engines and listed in the sitemap.
 export const metadata: Metadata = {
+  ...shareCard("marketing"),
   alternates: { canonical: "/landing/marketing/" },
   title: "Digital Marketing Company in Kochi",
   description:

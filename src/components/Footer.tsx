@@ -19,6 +19,8 @@ export default function Footer() {
             <Link href="/work">Work</Link>
             <Link href="/services">Services</Link>
             <Link href="/contact">Contact</Link>
+            <Link href="/landing/marketing">Digital marketing in Kochi</Link>
+            <Link href="/landing/web-app">Web &amp; app development in Kochi</Link>
           </div>
           <div>
             <p className="footer-nav-heading">Socials</p>

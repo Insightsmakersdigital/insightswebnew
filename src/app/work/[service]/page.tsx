@@ -111,11 +111,7 @@ export default async function WorkServicePage({ params }: { params: Promise<{ se
               <p className="eyebrow reveal">Case studies</p>
               <RevealHeading as="h1" text={category.label} className="work-hero-heading" />
             </div>
-            <p className="work-hero-sub reveal">
-              {category.slug === "web-app"
-                ? "Apps and websites we've worked on. Open one and look through its screens."
-                : "Real case studies from this discipline. Click any of them for the full story."}
-            </p>
+            <p className="work-hero-sub reveal">{category.intro}</p>
           </div>
         </section>
 
