@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/services/",
     "/work/",
     "/landing/web-app/",
+    "/landing/marketing/",
   ];
 
   const serviceRoutes = SERVICES.map((s) => `/services/${s.slug}/`);

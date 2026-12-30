@@ -7,13 +7,12 @@ import { Header, Hero, Partners, WhyFails } from "../../../components/intersmart
 import { Services, CaseStudies, WhyChoose, Advantage } from "../../../components/intersmart/mid";
 import { SpeakExperts, Faq, Company, Footer, FloatingCta } from "../../../components/intersmart/bottom";
 
-// Paid-traffic landing page: kept out of search results and the sitemap.
+// Ad landing page, also open to search engines and listed in the sitemap.
 export const metadata: Metadata = {
   alternates: { canonical: "/landing/marketing/" },
   title: "Digital Marketing Company in Kochi",
   description:
     "Kochi digital marketing agency: social media, performance ads, SEO, video and branding for businesses in Kerala and the Gulf, run by the founders.",
-  robots: { index: false, follow: false },
 };
 
 export default function MarketingLandingPage() {
