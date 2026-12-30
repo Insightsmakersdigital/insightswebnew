@@ -1146,32 +1146,46 @@ section { padding-block: var(--space-16); background: var(--bg); color: var(--te
   .case-result-value .stat-suffix { font-size: 36px; }
 }
 
-/* homepage "How we work" -- copy on the left, the four process steps as
-   a swapping card stack (CardSwap, React Bits) on the right, so "four
-   steps, every time" is shown happening rather than just listed in a
-   static grid. */
-.process-wrap {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-10);
-  padding-block: var(--space-16);
-}
-.process-intro, .process-stage { grid-column: 1 / -1; }
+/* homepage "How we work" -- centred heading over the four process steps,
+   shown as an auto-advancing liquid carousel (LiquidDrag, React Bits). The
+   carousel takes the same box as the "Selected work" images: 2/1 on small
+   screens, the two middle columns at 26vw tall on wide ones. */
+.process-wrap { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: var(--space-8); padding-block: var(--space-16); }
+.process-intro { text-align: center; }
+.process-intro .eyebrow-row { justify-content: center; }
+.process-title { text-align: center; }
+.process-stage { min-width: 0; }
+.process-slides { aspect-ratio: 2/1; overflow: hidden; }
 @media (min-width: 810px) {
-  .process-wrap { grid-template-columns: 1.1fr 1fr; align-items: center; gap: var(--space-12); }
-  .process-intro { grid-column: 1 / 2; }
-  .process-stage { grid-column: 2 / 3; }
+  .process-wrap { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .process-intro, .process-stage { grid-column: 2 / 4; }
+  .process-intro { grid-row: 1; }
+  .process-stage { grid-row: 2; }
+  /* Shares the carousel's row: FOUR in the first column, STEPS in the last. */
+  .process-title { grid-column: 1 / -1; grid-row: 2; align-self: start; height: 26vw; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: center; font-size: 6.2vw; pointer-events: none; }
+  .process-title span:first-child { grid-column: 1; }
+  .process-title span:last-child { grid-column: 4; }
+  .process-slides { aspect-ratio: auto; height: 26vw; }
 }
+.process-captions { display: grid; margin-top: var(--space-5); text-align: center; }
+.process-captions p { grid-area: 1 / 1; opacity: 0; transition: opacity 0.25s; color: var(--text-dim); line-height: 1.6; }
+.process-captions p[data-active] { opacity: 1; transition: opacity 0.35s 0.25s; }
+.process-captions span { margin-right: var(--space-2); color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
 
-.process-lead { margin-top: var(--space-5); max-width: 42ch; color: var(--text-dim); font-size: var(--fs-body); line-height: 1.6; }
-
-/* CardSwap.css positions its own container as position:relative (not
-   corner-anchored), so all this box has to do is give it room and
-   center it -- same pattern as the React Bits reference demo. */
-.process-stage { display: flex; align-items: center; justify-content: center; height: 320px; }
-@media (min-width: 810px) {
-  .process-stage { height: 380px; }
-}
+/* LiquidDrag */
+.liquid-drag { position: relative; width: 100%; height: 100%; overflow: hidden; user-select: none; container-type: size; }
+.liquid-drag:focus-visible { outline: 2px solid #3478ed; outline-offset: -3px; }
+.liquid-drag-layer { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.liquid-drag-fallback { background: radial-gradient(circle at 50% 30%, #ffffff99, transparent 75%); }
+.liquid-drag-title { position: absolute; left: 50%; top: 20.5%; transform: translate(-50%, -50%); white-space: nowrap; line-height: 1; letter-spacing: -0.04em; }
+.liquid-drag-image { position: absolute; left: 50%; top: 59%; width: min(71cqw, 88cqh); height: 59%; object-fit: contain; filter: drop-shadow(0 3cqh 2.5cqh #0004); }
+.liquid-drag-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.liquid-drag-arrow { position: absolute; top: 51%; transform: translateY(-50%); display: grid; place-items: center; width: clamp(30px, 7.5cqh, 48px); aspect-ratio: 1; padding: 0; border: 0; border-radius: 50%; background: linear-gradient(#fff, #eee); color: #333; box-shadow: 0 2px 4px #0002, 0 1px 1px #0001; cursor: pointer; transition: transform 0.15s; }
+.liquid-drag-arrow::before { content: ""; position: absolute; width: max(44px, 100%); height: max(44px, 100%); }
+.liquid-drag-arrow:enabled:hover { transform: translateY(-50%) scale(1.05); }
+.liquid-drag-arrow:enabled:active { transform: translateY(-50%) scale(0.96); }
+.liquid-drag__prev { left: 2.4%; }
+.liquid-drag__next { right: 2.4%; }
 
 /* Accordion rows -- 01/02/03, title, "+"/"x" icon. Animation exactly per
    spec: grid-template-rows 0fr->1fr on the panel (cubic-bezier(0.16,1,0.3,1),

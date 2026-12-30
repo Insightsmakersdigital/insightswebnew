@@ -4,16 +4,15 @@ import Header from "../components/Header";
 import Footer from "../components/Footer";
 import Hero from "../components/Hero";
 import SectionHead from "../components/SectionHead";
-import RevealHeading from "../components/RevealHeading";
 import WorkCard from "../components/WorkCard";
 import FaqAccordion from "../components/FaqAccordion";
 import ClientVoices from "../components/ClientVoices";
 import ServiceWheelSection from "../components/ServiceWheelSection";
-import CardSwap, { Card } from "../components/CardSwap";
+import ProcessSlides from "../components/ProcessSlides";
 import SplitLineHeading from "../components/SplitLineHeading";
 import ContactForm from "../components/ContactForm";
 import AnimatedTooltip from "../components/AnimatedTooltip";
-import { SITE_SHORT, WORK_ITEMS, SERVICES, CONTACT, FOUNDERS, PROCESS, ROSTER, TESTIMONIALS, seededLogo, seededImage } from "../data/site";
+import { SITE_SHORT, WORK_ITEMS, SERVICES, CONTACT, FOUNDERS, ROSTER, TESTIMONIALS, seededLogo, seededImage } from "../data/site";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -175,28 +174,15 @@ export default function HomePage() {
                 <span className="section-index">03</span>
                 <p className="eyebrow">How we work</p>
               </div>
-              <RevealHeading as="h2" text="Four steps, every time." />
-              <p className="process-lead">
-                Every project moves through the same four stages, in order, so nothing gets skipped and nothing
-                gets guessed.
-              </p>
             </div>
 
+            {/* One heading; on wide screens its two words sit either side of the carousel. */}
+            <h2 className="process-title reveal">
+              <span>FOUR</span> <span>STEPS</span>
+            </h2>
+
             <div className="process-stage reveal">
-              <CardSwap width={340} height={240} cardDistance={45} verticalDistance={20} dropDistance={200} skewAmount={4} delay={2800} pauseOnHover={false}>
-                {PROCESS.map((p, i) => (
-                  <Card key={p.step}>
-                    <div className="card-top">
-                      <span className="card-tag">Step</span>
-                      <span className="card-num">{String(i + 1).padStart(2, "0")}</span>
-                    </div>
-                    <div className="card-bottom">
-                      <h3>{p.step}</h3>
-                      <p>{p.body}</p>
-                    </div>
-                  </Card>
-                ))}
-              </CardSwap>
+              <ProcessSlides />
             </div>
           </div>
         </section>
