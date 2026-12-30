@@ -993,14 +993,35 @@ export interface WorkItem {
 export interface WorkCategory {
   slug: "smm" | "performance-marketing" | "branding" | "web-app" | "package-designing";
   label: string;
+  intro: string; // shown on /work/<slug>
 }
 
 export const WORK_CATEGORIES: WorkCategory[] = [
-  { slug: "smm", label: "Social Media Marketing" },
-  { slug: "performance-marketing", label: "Performance Marketing" },
-  { slug: "branding", label: "Branding" },
-  { slug: "web-app", label: "Web + App Development" },
-  { slug: "package-designing", label: "Package Designing" },
+  {
+    slug: "smm",
+    label: "Social Media Marketing",
+    intro: "Social media we have run for clients such as Arena Animation, Zica Calicut, La Via Deux, D-Hub and Golden Hill: the content plan, the posts and reels, and the day-to-day running of each page. Open a project to scroll through the feed as it was published.",
+  },
+  {
+    slug: "performance-marketing",
+    label: "Performance Marketing",
+    intro: "Paid campaigns on social and search for education and service businesses, including Arena Animation, Zica Calicut, Educ Kshetra, Beyond Borders and La Via Deux. The goal in each was enquiries worth following up, not just reach. Open a project to see the work behind it.",
+  },
+  {
+    slug: "branding",
+    label: "Branding",
+    intro: "Brand identity work for businesses such as Vadakara Events, Slot IT, Dezwell, Fanpoll and Verdè: logos, colour, type and the rules that keep them consistent. Open a project to see how each identity looks in use.",
+  },
+  {
+    slug: "web-app",
+    label: "Web + App Development",
+    intro: "Websites and app work for clients including IKON Engineering, Dezwell, Arena Animation and Beyond Borders, designed for phones first and built to bring in enquiries. Open a project to look through its screens or visit the site.",
+  },
+  {
+    slug: "package-designing",
+    label: "Package Designing",
+    intro: "Packaging design for Golden Hill across its dairy range, keeping each product easy to tell apart on the shelf while still reading as one family. Open the project to see the packs.",
+  },
 ];
 
 // Deliberately not grouped by discipline: a young studio doesn't have proof

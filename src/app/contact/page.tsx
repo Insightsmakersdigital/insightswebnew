@@ -4,8 +4,10 @@ import Footer from "../../components/Footer";
 import PageHero from "../../components/PageHero";
 import ContactForm from "../../components/ContactForm";
 import { CONTACT } from "../../data/site";
+import { shareCard } from "../../data/shareCard";
 
 export const metadata: Metadata = {
+  ...shareCard("contact"),
   alternates: { canonical: "/contact/" },
   title: "Contact",
   description: "Message Insights Marketers on WhatsApp, phone, or email. A strategist replies within one business day.",

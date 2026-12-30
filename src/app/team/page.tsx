@@ -7,8 +7,10 @@ import TeamHero from "../../components/TeamHero";
 import { FOUNDERS, ROSTER } from "../../data/site";
 import FamilySection from "./FamilySection";
 import styles from "./team.module.css";
+import { shareCard } from "../../data/shareCard";
 
 export const metadata: Metadata = {
+  ...shareCard("team"),
   alternates: { canonical: "/team/" },
   title: "Team",
   description: "The people at Insights Marketers: founders and specialists you work with directly, no account manager in between.",
