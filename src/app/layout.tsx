@@ -78,9 +78,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WMW55T7S"></script>
         <script
           dangerouslySetInnerHTML={{
-            __html: "window.dataLayer = window.dataLayer || [];\nfunction gtag(){dataLayer.push(arguments);}\ngtag('js', new Date());",
+            __html: "window.dataLayer = window.dataLayer || [];\nfunction gtag(){dataLayer.push(arguments);}\ngtag('js', new Date());\ngtag('config', 'GTM-M2WPVJLF');\ngtag('config', 'AW-18650198698');",
           }}
         />
+        {/* Google tag for Google Ads (account AW-18650198698). The conversion
+            event itself is in components/webapp/leadUtils.ts. */}
+        <script async src="https://www.googletagmanager.com/gtag/js?id=GTM-M2WPVJLF"></script>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANIZATION) }} />
         {/* Agentic Resource Discovery manifest (public/.well-known/ard.json). */}
         <link rel="ard" href="/.well-known/ard.json" />
