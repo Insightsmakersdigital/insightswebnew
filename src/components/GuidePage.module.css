@@ -1,0 +1,66 @@
+.byline { font-size: 0.9rem; color: var(--text-dim); margin-bottom: var(--space-6); }
+
+.note {
+  margin-top: var(--space-6);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--border);
+  background: rgba(0, 0, 0, 0.03);
+  font-size: 0.95rem;
+  line-height: 1.55;
+  max-width: 60ch;
+}
+
+.list {
+  display: grid;
+  gap: var(--space-3);
+  padding-left: 1.2em;
+  max-width: 70ch;
+  line-height: 1.55;
+  list-style: disc;
+}
+
+.tableWrap { overflow-x: auto; border: 1px solid var(--border); }
+.tableWrap:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  text-align: left;
+}
+.table th, .table td { padding: var(--space-4); border-bottom: 1px solid var(--border); vertical-align: top; }
+.table thead th { font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-faint); }
+.table tbody th { font-family: var(--font-display); font-weight: 700; width: 30%; }
+.table tbody tr:last-child th, .table tbody tr:last-child td { border-bottom: 0; }
+
+.entry {
+  display: grid;
+  grid-template-columns: 3.5em 1fr;
+  gap: var(--space-6);
+  padding-block: var(--space-8);
+  border-top: 1px solid var(--border);
+}
+.entry:last-child { border-bottom: 1px solid var(--border); }
+.entryNum {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+  padding-top: 0.2em;
+}
+.entryTitle { font-family: var(--font-display); font-weight: 700; font-size: 1.5rem; line-height: 1.2; }
+.entryText { margin-top: var(--space-3); max-width: 62ch; line-height: 1.6; }
+.entryAsk { margin-top: var(--space-3); max-width: 62ch; font-size: 0.92rem; line-height: 1.55; color: var(--text-dim); }
+
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: var(--space-8); }
+.cols h3 { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; margin-bottom: var(--space-3); }
+
+.related { padding-block: var(--space-12); }
+.relatedLinks { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-8); font-weight: 600; }
+.relatedLinks a { text-decoration: underline; text-underline-offset: 0.2em; }
+
+@media (max-width: 640px) {
+  .entry { grid-template-columns: 2.5em 1fr; gap: var(--space-4); }
+}

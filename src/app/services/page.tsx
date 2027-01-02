@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import PageHero from "../../components/PageHero";
@@ -34,6 +35,12 @@ export default function ServicesPage() {
         <section>
           <div className="wrap">
             <ServiceHoverList rows={rows} />
+            <p className="reveal" style={{ marginTop: "var(--space-8)", fontSize: "0.85rem", opacity: 0.6 }}>
+              Based in Kochi:{" "}
+              <Link href="/landing/marketing" style={{ textDecoration: "underline", textUnderlineOffset: "0.2em" }}>digital marketing</Link>{" "}
+              and{" "}
+              <Link href="/landing/web-app" style={{ textDecoration: "underline", textUnderlineOffset: "0.2em" }}>web &amp; app development</Link>.
+            </p>
           </div>
         </section>
       </main>

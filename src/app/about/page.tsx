@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import PageHero from "../../components/PageHero";
@@ -62,6 +63,12 @@ export default function AboutPage() {
               Insights Marketers is a Kerala-based digital marketing, branding, and web development studio, founded
               in 2024. Marketing, branding, and build sit under one roof here, planned and delivered by the same
               team from the first call to the last file handed over.
+            </p>
+            <p className="reveal" style={{ marginTop: "var(--space-5)", fontSize: "0.85rem", opacity: 0.6 }}>
+              Based in Kochi:{" "}
+              <Link href="/landing/marketing" style={{ textDecoration: "underline", textUnderlineOffset: "0.2em" }}>digital marketing</Link>{" "}
+              and{" "}
+              <Link href="/landing/web-app" style={{ textDecoration: "underline", textUnderlineOffset: "0.2em" }}>web &amp; app development</Link>.
             </p>
           </div>
         </section>

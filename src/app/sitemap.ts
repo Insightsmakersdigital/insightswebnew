@@ -1,6 +1,7 @@
 import { execSync } from "node:child_process";
 import type { MetadataRoute } from "next";
 import { SERVICES, WORK_CATEGORIES } from "../data/site";
+import { KOCHI_SLUGS } from "../data/kochiServices";
 
 export const dynamic = "force-static";
 
@@ -23,7 +24,7 @@ function lastModified(...files: string[]) {
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const DATA = "src/data/site.ts";
-  const LANDING = "src/components/intersmart";
+  const LANDING = "src/components/landing-page";
 
   // [path, the files its content comes from]. Trailing slashes match
   // next.config's trailingSlash: true, so every listed URL is the canonical
@@ -35,7 +36,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ),
     ["/landing/web-app/", ["src/app/landing/web-app/page.tsx", LANDING]],
     ["/landing/marketing/", ["src/app/landing/marketing/page.tsx", LANDING]],
+    ["/guides/digital-marketing-agency-in-kochi/", ["src/app/guides/digital-marketing-agency-in-kochi/page.tsx", "src/components/GuidePage.tsx"]],
+    ["/guides/web-development-company-in-kochi/", ["src/app/guides/web-development-company-in-kochi/page.tsx", "src/components/GuidePage.tsx"]],
     ...SERVICES.map((s): [string, string[]] => [`/services/${s.slug}/`, ["src/app/services/[slug]/page.tsx", DATA]]),
+    ...KOCHI_SLUGS.map((slug): [string, string[]] => [
+      `/services/${slug}/kochi/`,
+      ["src/app/services/[slug]/kochi/page.tsx", "src/data/kochiServices.ts"],
+    ]),
     // One page per work category; individual projects open as popups on
     // these pages, so they have no URL of their own to list.
     ...WORK_CATEGORIES.map((c): [string, string[]] => [`/work/${c.slug}/`, ["src/app/work/[service]/page.tsx", DATA]]),

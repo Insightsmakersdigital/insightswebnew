@@ -1,10 +1,10 @@
 /* eslint-disable @next/next/no-img-element */
 import type { Metadata } from "next";
-import "../../../../components/intersmart/tw.css";
-import "../../../../components/intersmart/intersmart.css";
-import { BRAND, EMAIL, I, PHONES } from "../../../../components/intersmart/data";
-import { Footer } from "../../../../components/intersmart/bottom";
-import { LandingProvider } from "../../../../components/intersmart/landing";
+import "../../../../components/landing-page/tw.css";
+import "../../../../components/landing-page/landing-page.css";
+import { BRAND, EMAIL, I, PHONES } from "../../../../components/landing-page/data";
+import { Footer } from "../../../../components/landing-page/bottom";
+import { LandingProvider } from "../../../../components/landing-page/landing";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/landing/marketing/privacy-policy/" },
@@ -20,15 +20,15 @@ const out = { className: a, target: "_blank", rel: "noopener noreferrer" };
 
 export default function MarketingPrivacyPage() {
   return (
-    <main className="ism relative min-h-screen bg-[#f5f7fb] text-black">
-      <header className="ism-wrap flex h-[90px] items-center justify-between">
+    <main className="lpg relative min-h-screen bg-[#f5f7fb] text-black">
+      <header className="lpg-wrap flex h-[90px] items-center justify-between">
         <a href="/landing/marketing/" aria-label={BRAND}>
           <img src={I("logo.png")} alt={BRAND} className="h-[44px] w-auto brightness-0" />
         </a>
         <a href="/landing/marketing/" className="text-[13px] underline">Back to marketing</a>
       </header>
 
-      <article className="ism-wrap max-w-[800px] pb-[70px] pt-[30px]">
+      <article className="lpg-wrap max-w-[800px] pb-[70px] pt-[30px]">
         <h1 className="text-[clamp(34px,5vw,56px)] font-normal leading-[1.05]">Privacy Policy</h1>
         <p className={p}>Last updated: 26 December 2026</p>
         <p className={p}>
