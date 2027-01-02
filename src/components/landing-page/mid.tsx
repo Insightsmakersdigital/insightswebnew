@@ -103,7 +103,7 @@ export function Services() {
       id="Services"
       className="bg-services relative overflow-hidden pb-[130px] pt-[80px]"
     >
-      <div className="ism-wrap relative">
+      <div className="lpg-wrap relative">
         <Title>{servicesTitle}</Title>
         <div className="lg:flex lg:items-start lg:gap-[39px]">
         <ReelViewer />
@@ -171,7 +171,7 @@ export function CaseStudies() {
   const { page, caseStudies, caseIntro, casesTitle } = useLanding();
   return (
     <section id="caseStudies" className="bg-[#f5f7fb] py-[90px]">
-      <div className="ism-wrap">
+      <div className="lpg-wrap">
         <Title>{casesTitle}</Title>
         <p className="mt-6 max-w-[620px] text-[18px] font-light leading-[1.3]">
           {caseIntro}
@@ -313,7 +313,7 @@ export function WhyChoose() {
   const [tab, setTab] = useState(0);
   return (
     <section id="WhyChoose" className="bg-[#faf8f6] py-[80px]">
-      <div className="ism-wrap">
+      <div className="lpg-wrap">
         <div className="text-center"><Title>{c.whyTitle}</Title></div>
         <div role="tablist" className="mt-10 flex flex-wrap gap-3 rounded-[10px] bg-[#e6e6e6] p-[10px]">
           {whyTabs.map((n, i) => (
@@ -412,7 +412,7 @@ export function Advantage() {
   const { advantages, advantageTitle } = useLanding();
   return (
     <section id="Advantage" className="bg-[#faf8f6] pb-[80px]">
-      <div className="ism-wrap">
+      <div className="lpg-wrap">
         <Title>{advantageTitle}</Title>
         <div className="mt-10 grid gap-[20px] sm:grid-cols-2 lg:grid-cols-4">
           {advantages.map(([n, h, p, art]) => (

@@ -1,7 +1,7 @@
-// Layout comes from the Inter Smart landing page; every word and picture below
+// Layout comes from the landing-page template; every word and picture below
 // is Insights Marketers content (see insightswebnew/content.txt and src/data/site.ts).
 
-export const A = (name: string) => `/sites/intersmart/images/${encodeURIComponent(name)}`; // layout assets (icons, backgrounds)
+export const A = (name: string) => `/sites/landing-page/images/${encodeURIComponent(name)}`; // layout assets (icons, backgrounds)
 export const I = (path: string) => `/sites/insights/${path.split("/").map(encodeURIComponent).join("/")}`; // Insights content
 
 export const BRAND = "Insights Marketers";

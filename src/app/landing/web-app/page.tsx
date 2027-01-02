@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import "../../../components/intersmart/tw.css";
-import "../../../components/intersmart/intersmart.css";
+import "../../../components/landing-page/tw.css";
+import "../../../components/landing-page/landing-page.css";
 import WebEffects from "../../../components/webapp/WebEffects";
-import { Header, Hero, Partners, WhyFails } from "../../../components/intersmart/top";
-import { Services, CaseStudies, WhyChoose, Advantage } from "../../../components/intersmart/mid";
-import { SpeakExperts, Faq, Company, Footer, FloatingCta } from "../../../components/intersmart/bottom";
+import { Header, Hero, Partners, WhyFails } from "../../../components/landing-page/top";
+import { Services, CaseStudies, WhyChoose, Advantage } from "../../../components/landing-page/mid";
+import { SpeakExperts, Faq, Company, Footer, FloatingCta } from "../../../components/landing-page/bottom";
 import { shareCard } from "../../../data/shareCard";
 
 // Ad landing page, also open to search engines and listed in the sitemap.
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 
 export default function WebAppLandingPage() {
   return (
-    <main id="top" className="ism relative min-h-screen">
+    <main id="top" className="lpg relative min-h-screen">
       <WebEffects page="web-app" />
       <Header />
       <Hero />

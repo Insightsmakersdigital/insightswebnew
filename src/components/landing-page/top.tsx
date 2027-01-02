@@ -11,7 +11,7 @@ import cardArt from "./CardArt.module.css";
 export function Header() {
   return (
     <header id="LandingHeader" className="absolute inset-x-0 top-0 z-30 h-[90px]">
-      <div className="ism-wrap relative flex h-full items-center justify-between">
+      <div className="lpg-wrap relative flex h-full items-center justify-between">
         <a href="#top" aria-label={BRAND}>
           <img src={I("logo.png")} alt={BRAND} className="h-[44px] w-auto brightness-0" />
         </a>
@@ -83,7 +83,7 @@ export function Hero() {
   const rise = (d: number) => ({ animationDelay: `${d}s` }) as React.CSSProperties;
   return (
     <section id="LandingBanner" className="relative overflow-hidden bg-[#f5f7fb] text-black">
-      <div className="ism-wrap pb-[60px] pt-[130px]">
+      <div className="lpg-wrap pb-[60px] pt-[130px]">
         <p className="hero-rise flex items-center gap-1 text-[15px] text-black/60" style={rise(0.05)}>
           {c.eyebrow}
           <span className="dots"><i /><i /><i /></span>
@@ -184,7 +184,7 @@ export function WhyFails() {
   const { fails, failsTitle, failsLine } = useLanding();
   return (
     <section id="Holding" className="bg-[#f5f7fb] py-[40px]">
-      <div className="ism-wrap">
+      <div className="lpg-wrap">
         <div className="flex flex-wrap items-center gap-y-6 border-b border-[#d4d7dd] pb-[26px]">
           <h2 className="w-full text-[42px] font-normal leading-[54px] lg:w-[325px]">
             {failsTitle[0]} <br />

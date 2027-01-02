@@ -116,7 +116,7 @@ export function SpeakExperts() {
   const { whatsapp, expert } = useLanding();
   return (
     <section id="SheduleMeeting" className="bg-[#faf8f6] pb-[80px] pt-[110px]">
-      <div className="ism-wrap grid items-end gap-10 lg:grid-cols-[1fr_1fr]">
+      <div className="lpg-wrap grid items-end gap-10 lg:grid-cols-[1fr_1fr]">
         <div>
           <h2 className="text-[clamp(56px,6.7vw,96px)] font-normal leading-[0.95]">
             {expert.heading[0]} <br />
@@ -161,7 +161,7 @@ export function Faq() {
       id="Faq"
       className="bg-faq relative pb-[90px] pt-[80px]"
     >
-      <div className="ism-wrap">
+      <div className="lpg-wrap">
         <h2 className="mTle">
           Frequently <br />
           Asked Questions<span className="dots"><i /><i /><i /></span>
@@ -210,7 +210,7 @@ export function Company() {
   const [more, setMore] = useState(false);
   return (
     <section id="company" className="bg-[#f5f7fb] py-[24px]">
-      <div className="ism-wrap">
+      <div className="lpg-wrap">
         <div className={more ? "" : "max-h-[64px] overflow-hidden"}>
           {seoCopy.map((b, i) =>
             b.tag === "h1" ? (
@@ -238,7 +238,7 @@ export function Footer() {
   const link = "w-fit text-[14px] text-white transition-colors hover:text-[#ffcb02]";
   return (
     <footer id="LandingFooter" className="bg-[#0c0c0c] pt-[40px] text-white max-md:pb-[86px]">
-      <div className="ism-wrap">
+      <div className="lpg-wrap">
         <div className="grid grid-cols-2 items-start gap-x-6 gap-y-8 lg:grid-cols-[1.6fr_1fr_1.3fr_0.7fr]">
           <div className="col-span-2 lg:col-span-1">
             <img src={I("logo.png")} alt={BRAND} className="h-auto w-[120px] brightness-0 invert" />
@@ -267,7 +267,7 @@ export function Footer() {
             ))}
           </div>
         </div>
-        <p className="mt-8 border-t border-white/15 py-5 text-[12px] text-white/45">© 2026 {BRAND}. All rights reserved.
+        <p className="mt-8 border-t border-white/15 py-5 text-[12px] text-white/45">© 2027 {BRAND}. All rights reserved.
           {legalLinks && (
             <>
               {" "}<a href={privacyUrl} className="ml-3 underline">Privacy policy</a>
